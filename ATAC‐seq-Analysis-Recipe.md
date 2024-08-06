@@ -1,5 +1,15 @@
 The **ATAC-seq Analysis Recipe** takes you from unaligned (raw) BAM files to enrichment analysis results of your differentially accessible genomic regions while providing unsupervised analyses and genome browser tracks for quality control.
 
+```mermaid
+flowchart LR;
+    ngs_fetch-->atacseq_pipeline;
+    atacseq_pipeline-->genome_tracks;
+    atacseq_pipeline-->spilterlize_integrate;
+    spilterlize_integrate-->unsupervised_analysis;
+    spilterlize_integrate-->dea_limma;
+    dea_limma-->enrichment_analysis;
+```
+
 # Modules
 The following Modules are used in this Recipe:
 
@@ -11,6 +21,10 @@ The following Modules are used in this Recipe:
 6. [Differential Analysis with limma](https://github.com/epigen/dea_limma) to identify and visualize statistically significant genomic regions that differ between sample groups using linear models.
 7.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis) for biomedical interpretation of differential analysis results using prior knowledge.
 
-# Tutorial
+# Code & Configuration
+
+--- COMING SOON ---
+
+# Results
 
 --- COMING SOON ---
