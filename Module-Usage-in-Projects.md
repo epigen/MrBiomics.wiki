@@ -1,6 +1,15 @@
 As a concrete example, we will apply the [`unsupervised_analysis`](https://github.com/epigen/unsupervised_analysis) module to `MyData` stored on [data/MyData](https://github.com/epigen/mr.pareto/tree/main/data/myData). 
 
 # Data
+We provide a minimal example of the analysis of the [UCI ML hand-written digits datasets](https://archive.ics.uci.edu/ml/datasets/Optical+Recognition+of+Handwritten+Digits) imported from [sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html):
+- config
+    - configuration: `config/MyData/MyData_unsupervised_analysis_config.yaml`
+    - annotation: `config/MyData/MyData_unsupervised_analysis_annotation.csv`
+- data
+    - dataset (1797 observations, 64 features): data/MyData/digits_data.csv
+    - metadata (consisting only of the ground truth label "target"): data/MyData/digits_labels.csv
+- results will be generated in the configured results folder `results/MyData/`
+- performance: on an HPC it took less than 7 minutes to complete a full run (with up to 32GB of memory per task).
 
 # Code
 
