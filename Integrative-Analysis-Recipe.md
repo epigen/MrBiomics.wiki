@@ -1,4 +1,4 @@
-The **Integrative ATAC-seq & RNA-seq Analysis Recipe** takes you from unaligned (raw) BAM files derived from matched bulk RNA-seq and bulk ATAC-seq experiments to enrichment analysis results of deviating genes between the modalities (termed epigenetic potential vs relative transcriptional surplus) while providing unsupervised analyses of the integrated dataset and genome browser tracks for quality control.
+The **Integrative ATAC-seq & RNA-seq Analysis Recipe** takes you from unaligned (raw) BAM files derived from matched bulk RNA-seq and bulk ATAC-seq experiments to enrichment analysis results of deviating genes between the modalities (termed epigenetic potential vs relative transcriptional abundance) while providing unsupervised analyses of the integrated dataset and genome browser tracks for quality control.
 
 ```mermaid
 flowchart LR;
@@ -24,6 +24,31 @@ The following Modules are used in this Recipe:
 6. [Unsupervised Analysis](https://github.com/epigen/unsupervised_analysis) for quality control and to understand and visualize similarities and variations between samples of the integrated dataset in the shared feature space.
 7. [Differential Analysis with limma](https://github.com/epigen/dea_limma) to identify and visualize statistically significant gene-promoter-pairs (deviating genes) that differ between modalities despite computational integration.
 8.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis) for biomedical interpretation of differential analysis results using prior knowledge.
+
+# Strategy
+(only notes)
+- Input
+    - matched bulk RNA-seq and bulk ATAC-seq samples
+- Output
+    - integrated dataset using spilterlize_integrate
+    - deviating genes (epigenetic potential vs relative transcriptional abundance) using dea_limma
+    - differential programs and TFs  using enrichment_analysis
+- Features
+    - integrate into the same feature space (eg by mapping of ATAC-seq reads to promoters, normalization, assay effect removal,…)
+    - determination of deviating genes ie epigenetic potential and relative transcriptional abundance by differential analysis between assays
+- Provide integrated analysis of RNA and ATACseq as a recipe
+    - first, RNA and ATAC seq pipelines are run
+    - put into split, filter, normalized and integrate → especially integrating across the differential modalities.
+    - unsupervised analysis of data set to show/check integration
+    - Then differential analysis module limma is used for finding deviating genes ie epigenetic potential and relative transcription abundance
+    - genome track plots of RNA & ATAC for top hits, visually explaining epigenetic potential and relative transcriptional abundance
+    - finally, enrichment analysis (including TFBS) for biological interpretation and gene regulation
+
+Templates for a Methods section of a scientific publication can be found in each Module's README.
+
+# Data
+
+--- COMING SOON ---
 
 # Code & Configuration
 
