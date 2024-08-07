@@ -21,6 +21,16 @@ The following Modules are used in this Recipe:
 6. [Differential Analysis with limma](https://github.com/epigen/dea_limma) to identify and visualize statistically significant genomic regions that differ between sample groups using linear models.
 7.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis) for biomedical interpretation of differential analysis results using prior knowledge.
 
+# Description/Strategy
+(just notes currently)
+- Generate a consensus region set for all (QC'd) samples to cover all potential signals within your feature space e.g., across cell types.
+- Subset data for each analysis (e.g., cell type A analysis -> subset to cell type A samples).
+- Remove lowly accessible regions in each subset to improve statistical power and reduce statistical estimation issues.
+- Perform the desired analysis (e.g., differential accessibility) on the processed subset datasets.
+- This approach facilitates integrating common signals across cell types while not losing cell type-specific signals in the respective analyses.
+
+Templates for a Methods section of a scientific publication can be found in each Module's README.
+
 # Code & Configuration
 
 --- COMING SOON ---
