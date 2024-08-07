@@ -1,4 +1,4 @@
-The **ATAC-seq Analysis Recipe** takes you from unaligned (raw) BAM files to enrichment analysis results of your differentially accessible genomic regions while providing unsupervised analyses and genome browser tracks for quality control.
+The **ATAC-seq Analysis Recipe** takes you from unaligned (raw) BAM files derived from a bulk ATAC-seq to enrichment analysis results of your differentially accessible genomic regions while providing unsupervised analyses and genome browser tracks for quality control.
 
 ```mermaid
 flowchart LR;
@@ -13,7 +13,7 @@ flowchart LR;
 # Modules
 The following Modules are used in this Recipe:
 
-1. (optional) Fetch publicly available NGS data (coming soon).
+1. (optional) Fetch publicly available bulk ATAC-seq data (coming soon).
 2. [ATAC-seq pipeline](https://github.com/epigen/atacseq_pipeline) to quantify chromatin accessibility, resulting in count matrices and annotations.
 3. [Genome Browser Track Visualization](https://github.com/epigen/genome_tracks/) for quality control and visual analysis of genomic regions of interest or top hits.
 4. [<ins>Sp</ins>lit, F<ins>ilter</ins>, Norma<ins>lize</ins> and <ins>Integrate</ins> Sequencing Data](https://github.com/epigen/spilterlize_integrate/) for downstream analysis.
