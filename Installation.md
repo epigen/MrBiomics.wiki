@@ -27,4 +27,5 @@ The following instructions should take less than 10 minutes to execute and hold 
      git clone git@github.com:user/{module}.git
       ```
 
-**Note**: All software dependencies are installed and managed automatically via Snakemake and conda. They are installed upon the first run of the module.
+> [!NOTE]
+> All software dependencies are installed and managed automatically via Snakemake and conda. They are installed upon the first run of the module.
