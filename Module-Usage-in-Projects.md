@@ -1,15 +1,15 @@
-As a concrete example, we will apply the [`unsupervised_analysis`](https://github.com/epigen/unsupervised_analysis) module to `MyData` stored on [data/MyData](https://github.com/epigen/mr.pareto/tree/main/data/myData). 
+As a concrete example, we will apply the [`unsupervised_analysis`](https://github.com/epigen/unsupervised_analysis) module to `MyData` stored in [data/MyData](https://github.com/epigen/mr.pareto/tree/main/data/myData). 
 
 # Data
 We provide a minimal example of the analysis of the [UCI ML hand-written digits datasets](https://archive.ics.uci.edu/ml/datasets/Optical+Recognition+of+Handwritten+Digits) imported from [sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html):
-- config
+- Configuration
     - configuration: `config/MyData/MyData_unsupervised_analysis_config.yaml`
     - annotation: `config/MyData/MyData_unsupervised_analysis_annotation.csv`
-- data
-    - dataset (1797 observations, 64 features): data/MyData/digits_data.csv
-    - metadata (consisting only of the ground truth label "target"): data/MyData/digits_labels.csv
-- results will be generated in the configured results folder `results/MyData/`
-- performance: on an HPC it took less than 7 minutes to complete a full run (with up to 32GB of memory per task).
+- Data
+    - dataset (1797 observations, 64 features): `data/MyData/digits_data.csv`
+    - metadata (consisting only of the ground truth label "target"): `data/MyData/digits_labels.csv`
+- Results will be generated in the configured results folder `results/MyData/`
+- Performance: on an HPC it took less than 7 minutes to complete a full run (with up to 32GB of memory per task).
 
 # Code
 
@@ -37,7 +37,7 @@ Second, within the main Snakefile ([`workflow/Snakefile`](https://github.com/epi
               except yaml.YAMLError as exc:
                   print(exc)
   ```
-- include the `MyData` analysis snakfile from the rule subfolder (see last step).
+- include the `workflow/rules/MyData.smk` analysis snakefile from the rule subfolder (see last step).
   ```python
   ##### load rules (one per dataset) #####
   include: os.path.join("rules", "MyData.smk")
@@ -51,7 +51,7 @@ Second, within the main Snakefile ([`workflow/Snakefile`](https://github.com/epi
           rules.MyData_unsupervised_analysis_all.input,
           ...
   ```
-Finally, within the dedicated snakefile for the analysis of `MyData`, [`workflow/rules/MyData.smk`](https://github.com/epigen/mr.pareto/tree/main//workflow/rules/MyData.smk) we load the specified version of the `unsupervised_analysis` module directly from GitHub, provide it with the previously loaded configuration and use a prefix for all (`*`) loaded rules. 
+Finally, within the dedicated snakefile for the analysis of `MyData` ([`workflow/rules/MyData.smk`](https://github.com/epigen/mr.pareto/tree/main//workflow/rules/MyData.smk)) we load the specified version of the `unsupervised_analysis` module directly from GitHub, provide it with the previously loaded configuration and use a prefix for all (`*`) loaded rules. 
 ```python
 # MyData Analysis
 
@@ -66,9 +66,10 @@ use rule * from MyData_unsupervised_analysis as MyData_unsupervised_analysis_*
 ```
 
 > [!TIP]
-> Recommended file name for the analysis-specific snakefile:  `workflow/rules/{dataset_name}.smk`.
->
-> Recommended prefix for the loaded rules: `{dataset_name}_{module}_`.
+> Recommendations:
+> - module name: `{dataset_name}_{module}`
+> - file name for the analysis-specific snakefile:  `workflow/rules/{dataset_name}.smk`.
+> - prefix for the loaded rules: `{dataset_name}_{module}_`.
 
 # Results
 ====================== COMING SOON ======================
