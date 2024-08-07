@@ -1,0 +1,3 @@
+Configure your analysis:
+1. this depends on the module and is always described in a separate `README.md` located in the module's `config` folder (i.e., `{module}/config/README.md`).
+2. most often it is 1 configuration file (`.yaml`) for configuring the analysis (e.g., parameters) and 1-2 annotation files (`.csv`) describing the data or data-specific configurations (e.g., file paths or metadata).
