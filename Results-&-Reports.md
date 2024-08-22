@@ -2,12 +2,12 @@ Finally, you can inspect the results directly and/or create a [Snakemake report]
 In the following, `{project}` refers to a dataset and its potential subsets/analyses that are analyzed by a `{module}`.
 
 ### Results
-Next to the expected `{module}` outputs (i.e., results), a complete conda export of the actually used software as `.yaml` files (environments) and copies of all provided configuration and annotation files (configurations), are provided within the `{project}` `{result_directory}`.
+Next to the expected `{module}` outputs (i.e., results), a complete conda export of the used software as `.yaml` files (environments) and copies of all provided configuration and annotation files (configurations), are provided within the `{project}` `{result_directory}`.
 
-`{result_directory}/` (e.g., `myProject`)
+`{result_directory}/` (e.g., `myProject/`)
   - `{module}/` contains all result files with subfolders for each subset/analysis (e.g., `unsupervised_analysis/`).
-  - `envs/{module}/` (e.g., `envs/unsupervised_analysis/sklearn.yaml`)
-  - `configs/{module}/` (e.g., `configs/unsupervised_analysis/myProject_unsupervised_analyis_config.yaml`)
+  - `{module}/envs/` (e.g., `unsupervised_analysis/envs/sklearn.yaml`)
+  - `{module}/configs/` (e.g., `unsupervised_analysis/configs/myProject_config.yaml`)
 
 It is recommended to make this part of the module by including [a separate Snakemake rule](https://gist.github.com/sreichl/c6bda9e4193329ead05e5f2a39b22709) to export environment specifications, configuration, and annotation files.
 
@@ -23,8 +23,8 @@ The command creates a self-contained HTML-based report in a ZIP archive with the
     - Workflow: interactive rulegraph recapitulating individual steps, used software and concrete code of the `{module}`
     - Statistics: duration and timing of individual steps
     - About: information on the "Embedded Packages" used by the report
-- RESULT (module specific result section)
-    - Configuration/`{project}_{module}/` (e.g., `Configuration/myProject_unsupervised_analysis/myProject_unsupervised_analyis_config.yaml`)
+- RESULT (module-specific result section)
+    - Configuration/`{project}_{module}/` (e.g., `Configuration/myProject_unsupervised_analysis/myProject_config.yaml`)
     - Software/`{project}_{module}/` (e.g., `Software/myProject_unsupervised_analysis/sklearn.yaml`)
     - `{project}_{module}`: one top-level **category**, and **subcategories** for subsets/analyses containing results of all respective analysis steps (e.g., `myProject_unsupervised_analysis`).
 
