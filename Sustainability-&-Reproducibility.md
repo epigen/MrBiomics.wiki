@@ -20,9 +20,9 @@ To ensure sustainable development, implicit documentation, and reproducibility e
     - via [automated GitHub hook](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content) 
     - every GitHub release will trigger the creation of a new release in the Zenodo repository, and thereby a new DOI
     - the Zenodo repository will be annotated using the provided information in the CITATION.cff file in your GitHub repository
-    - there is one permanent DOI that can be used to reference/cite all releases/versions of a given repository -> we recommend using this DOI and the release version for referencing e.g., in publications
+    - there is one permanent DOI that can be used to reference/cite all releases/versions of a given repository. We recommend using this DOI and the release version for referencing e.g., in publications
     - add the dynamic DOI badge to the GitHub repository
-    - add the permanent project DOI to the README in the introduction, in the methods, at the bottom (Zenodo link), and add it to the CITATION.cff.
+    - add the permanent project DOI to the README in the introduction, in the methods, at the bottom (Zenodo link), and to the CITATION.cff.
 - [Snakemake Workflow Catalog](https://snakemake.github.io/snakemake-workflow-catalog/) entry
    - increase visibility by fulfilling the requirements for [Standardized Usage](https://snakemake.github.io/snakemake-workflow-catalog/?rules=true)
    - every GitHub release will trigger the entry to be updated
@@ -36,4 +36,13 @@ To ensure sustainable development, implicit documentation, and reproducibility e
     - this final virtualization frontier is to be explored and implemented across all MR.PARETO modules
     - automated containerization has been supported since Snakemake 6.0.0 (released 2021-02-26)
 - Finally, add the `{module}` to the summary table with all modules in this repository's README under [Modules](https://github.com/epigen/mr.pareto?tab=readme-ov-file#modules).
+
+# Checklist
+- [ ] GitHub repository with README, LICENSE, CITATION.cff, [Snakemake Workflow Catalog entry](https://snakemake.github.io/snakemake-workflow-catalog/), conda `YAML`specifications with exact versions
+- [ ] Zenodo repository via GitHub webhook
+- [ ] GitHub release to trigger Zenodo DOI generation
+- [ ] Add general and version-specific DOI to the GitHub README, CITATION.cff and MR.PARETO [Modules](https://github.com/epigen/mr.pareto?tab=readme-ov-file#modules)
+- [ ] Final GitHub release with minor version bump including generated DOI
+
+
 
