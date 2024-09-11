@@ -25,7 +25,7 @@ The following instructions should take less than 10 minutes to execute and hold 
 		 # add this to your ~/.bashrc profile
 		 export SNAKEMAKE_PROFILE = path/to/your/global/profile
 		 ```
-	3. If you work on a cluster and/or cloud provider you should install the respective [Snakemake executor and storage plugins](https://snakemake.github.io/snakemake-plugin-catalog/index.html), which serve as the interface between Snakemake and your infrastructure e.g., workload managers such as [SLURM](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html) or data providers such as [Azure](https://snakemake.github.io/snakemake-plugin-catalog/plugins/storage/azure.html). You can use the global Snakemake profile to set default resources and more.
+	3. If you work on a cluster and/or cloud provider you should install the respective [Snakemake executor and storage plugins](https://snakemake.github.io/snakemake-plugin-catalog/index.html), which serve as the interface between Snakemake and your infrastructure e.g., workload managers such as [SLURM](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html) or data providers such as [Azure](https://snakemake.github.io/snakemake-plugin-catalog/plugins/storage/azure.html). You can use the global Snakemake profile to configure default behavior e.g., executor or default resources.
 3. Clone the `{module}` repository (only once per module).
      ```console
      git clone git@github.com:user/{module}.git
