@@ -33,4 +33,4 @@ The following instructions should take less than 10 minutes to execute and hold 
 
 
 > [!NOTE]
-> All software dependencies are installed and managed automatically via Snakemake and conda/mamba. They are installed upon the first run of the module.
+> All workflow-specific software dependencies are installed and managed automatically via Snakemake and conda/mamba. They are installed upon the first run of the module.
