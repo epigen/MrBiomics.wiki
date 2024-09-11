@@ -3,12 +3,12 @@ Here you find:
 * Detailed instructions, including code snippets, on how to use individual MR.PARETO [**Modules**](https://github.com/epigen/mr.pareto/blob/main/README.md#-modules).
 * A tutorial on how to use modules within your Snakemake workflows or projects. 
 * Module specifications that ensure compatibility, reproducibility, and sustainability.
-* [**Recipes**](https://github.com/epigen/mr.pareto/blob/main/README.md#recipes) for the most conceivable standard analyses, including tutorials (coming soon). 
+* [**Recipes**](https://github.com/epigen/mr.pareto/blob/main/README.md#-recipes) for the most conceivable standard analyses, including tutorials (coming soon). 
 
 > [!TIP]
 > Use the sidebar for easier navigation.
 
-## Motivation
+## 🌟 Motivation
 Three (subjective) key observations at the end of 2021 motivated me to start this project.
   * Increased demand, but limited resources.
     * The balance between data generators and data analysts is getting worse and communication suffers.
