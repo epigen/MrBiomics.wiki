@@ -20,7 +20,7 @@ The following instructions should take less than 10 minutes to execute and hold 
 	 	# add this to your ~/.bashrc profile
 	 	export SNAKEMAKE_CONDA_PREFIX = path/to/conda/directory
 	 	```
-	2. Create a [global Snakemake profile](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) to with default command line arguments (CLI). Set the location of your **global** Snakemake profile.
+	2. Create a [global Snakemake profile](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) to configure default command line arguments (CLI). Set the location of your **global** Snakemake profile.
 		 ```bash
 		 # add this to your ~/.bashrc profile
 		 export SNAKEMAKE_PROFILE = path/to/your/global/profile
