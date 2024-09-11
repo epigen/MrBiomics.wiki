@@ -1,6 +1,6 @@
 # Welcome to the MR.PARETO wiki!
 Here you find: 
-* Detailed instructions, including code snippets, on how to use individual MR.PARETO [**Modules**](https://github.com/epigen/mr.pareto/blob/main/README.md#modules).
+* Detailed instructions, including code snippets, on how to use individual MR.PARETO [**Modules**](https://github.com/epigen/mr.pareto/blob/main/README.md#-modules).
 * A tutorial on how to use modules within your Snakemake workflows or projects. 
 * Module specifications that ensure compatibility, reproducibility, and sustainability.
 * [**Recipes**](https://github.com/epigen/mr.pareto/blob/main/README.md#recipes) for the most conceivable standard analyses, including tutorials (coming soon). 
