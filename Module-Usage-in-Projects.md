@@ -66,10 +66,10 @@ use rule * from MyData_unsupervised_analysis as MyData_unsupervised_analysis_*
 ```
 
 > [!TIP]
-> Recommendations:
-> - module name: `{dataset_name}_{module}`
-> - file name for the analysis-specific snakefile:  `workflow/rules/{dataset_name}.smk`.
-> - prefix for the loaded rules: `{dataset_name}_{module}_`.
+> Recommended nomenclature:
+> - Filename for the analysis/dataset-specific rule file:  `./workflow/rules/{dataset_name}.smk`.
+> - Module name: `{dataset_name}_{module}`
+> - Prefix for the loaded rules: `{dataset_name}_{module}_`.
 
 # Results
 ====================== COMING SOON ======================
