@@ -16,9 +16,9 @@ If you have been a MR.PARETO user for a long time, here are the steps to migrate
 3. Pull the latest changes from [cemm.slurm.sm](https://github.com/epigen/cemm.slurm.sm).
     ```shell
     cd cemm.slurm.sm
-    git pull --autostash --rebase
+    git pull
     ```
-4. If you have local clones of MR.PARETO modules pull the latest changes from GitHub.
+4. If you have local clones of MR.PARETO modules pull the latest changes from GitHub, while stashing your modifications.
     ```shell
     cd {module}
     git pull --autostash --rebase
