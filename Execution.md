@@ -18,4 +18,4 @@ Run the `{module}` from within the Snakemake conda environment and the module's 
        ```
 
 > [!NOTE]
-> Snakemake global profiles configure default command line arguments (CLI), including resource usage configuration for the relevant [executor and storage plugins](https://snakemake.github.io/snakemake-plugin-catalog/index.html). They are the interface between an OS-agnostic Snakemake workflow and the system it is executed on (e.g., SLURM HPC).
+> Snakemake global profiles configure default command line arguments (CLI), including resource usage for the relevant [executor and storage plugins](https://snakemake.github.io/snakemake-plugin-catalog/index.html). They are the interface between an OS-agnostic Snakemake workflow and the infrastructure it is executed on (e.g., SLURM HPC).
