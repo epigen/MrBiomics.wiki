@@ -11,7 +11,7 @@ We provide a minimal example of the analysis of the [UCI ML hand-written digits 
 - Results will be generated in the configured results folder `results/MyData/`
 - Performance: on an HPC it took less than 7 minutes to complete a full run (with up to 32GB of memory per task).
 
-# Code
+# Code & Configuration
 
 First, we provide the configuration file for the application of the `unsupervised_analysis module` to `MyData` using this specific and predefined structure within your project's [config/config.yaml](https://github.com/epigen/mr.pareto/tree/main/config/config.yaml#L12-L15).
 ```yaml
