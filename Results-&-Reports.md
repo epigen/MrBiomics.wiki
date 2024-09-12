@@ -9,7 +9,7 @@ Next to the expected `{module}` outputs (i.e., results), a complete conda export
   - `{module}/envs/` (e.g., `unsupervised_analysis/envs/sklearn.yaml`)
   - `{module}/configs/` (e.g., `unsupervised_analysis/configs/myProject_config.yaml`)
 
-It is recommended to make this part of the module by including [a separate Snakemake rule](https://gist.github.com/sreichl/c6bda9e4193329ead05e5f2a39b22709) to export environment specifications, configuration, and annotation files.
+It is required to make this part of the module by including [a separate Snakemake rule](https://gist.github.com/sreichl/c6bda9e4193329ead05e5f2a39b22709) to export environment specifications, configuration, and annotation files.
 
 ### Report
 The files contained in the report are most of the time a subset of all results focusing on visualizations.
