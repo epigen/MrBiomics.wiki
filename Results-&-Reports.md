@@ -23,15 +23,15 @@ snakemake --report /absolute/path/to/report.zip
 
 The command creates a self-contained HTML-based report in a ZIP archive with the following sections:
 - GENERAL (automatically filled by Snakemake)
-    - Workflow: interactive rulegraph recapitulating individual steps, used software and concrete code of the `{module}`
-    - Statistics: duration and timing of individual steps
-    - About: information on the "Embedded Packages" used by the report
+    - Workflow: An interactive rulegraph recapitulating individual steps, used software and concrete code of the `{module}`.
+    - Statistics: Duration and timing of individual steps.
+    - About: Information on the "Embedded Packages" used by the report.
 - RESULT (module-specific result section)
     - Configuration/`{project}_{module}/` (e.g., `Configuration/myProject_unsupervised_analysis/myProject_config.yaml`)
     - Software/`{project}_{module}/` (e.g., `Software/myProject_unsupervised_analysis/sklearn.yaml`)
-    - `{project}_{module}`: one top-level **category**, and **subcategories** for subsets/analyses containing results of all respective analysis steps (e.g., `myProject_unsupervised_analysis`).
+    - `{project}_{module}`: One top-level **category**, and many **subcategories** for subsets/analyses containing results of all respective analysis steps (e.g., `myProject_unsupervised_analysis`).
 
 > [!IMPORTANT]
-> **Both, the `{project}` result-directory and the report, deliberately follow the same structure for every module to enable the (repetitive) usage of different modules within one project with multiple data sets (see the [[Module usage in Projects|Module-Usage-in-Projects]] wiki page for details).**
+> **Both, the `{project}` result-directory and the report, deliberately follow the same structure for every module to enable the (repetitive) usage of different modules within one project with multiple data sets without interference (see the [[Module usage in Projects|Module-Usage-in-Projects]] wiki page for details).**
 
 
