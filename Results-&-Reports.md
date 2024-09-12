@@ -6,8 +6,11 @@ Next to the expected `{module}` outputs (i.e., results), a complete conda export
 
 `{result_directory}/` (e.g., `myProject/`)
   - `{module}/` contains all result files with subfolders for each subset/analysis (e.g., `unsupervised_analysis/`).
-  - `{module}/envs/` (e.g., `unsupervised_analysis/envs/sklearn.yaml`)
-  - `{module}/configs/` (e.g., `unsupervised_analysis/configs/myProject_config.yaml`)
+  - `{module}/envs/` (e.g., `unsupervised_analysis/envs/sklearn.yaml`) contains complete exports of all used conda environments, including all software, their version and build information.
+  - `{module}/configs/` (e.g., `unsupervised_analysis/configs/myProject_config.yaml`) contains copies of all used configuration and annotation files.
+
+> [!Note]
+> This ensures that the `{module}` output is self-contained regarding results and documentation to ensure reproducibility. It enables running many experiments with different configurations, annotations, or even software versions to determine the best course of action.
 
 It is required to make this part of the module by including [a separate Snakemake rule](https://gist.github.com/sreichl/c6bda9e4193329ead05e5f2a39b22709) to export environment specifications, configuration, and annotation files.
 
