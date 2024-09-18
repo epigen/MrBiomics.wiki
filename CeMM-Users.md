@@ -10,7 +10,7 @@ If you have been a MR.PARETO user for a long time, here are the steps to migrate
     ```
 2. Install the [SLURM executor plugin](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html) (tested `v0.10.0`).
     ```shell
-    conda activate snakemake
+    conda activate snakemake8_20_1
     conda install snakemake-executor-plugin-slurm
     ```
 3. Pull the latest changes from [cemm.slurm.sm](https://github.com/epigen/cemm.slurm.sm).
