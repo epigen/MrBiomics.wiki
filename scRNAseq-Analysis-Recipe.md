@@ -6,6 +6,7 @@ flowchart LR;
     scrnaseq_processing_seurat-->genome_tracks;
     scrnaseq_processing_seurat-->unsupervised_analysis;
     scrnaseq_processing_seurat-->dea_seurat;
+    unsupervised_analysis-->dea_seurat;
     dea_seurat-->enrichment_analysis;
 ```
 
