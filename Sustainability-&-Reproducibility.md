@@ -1,4 +1,4 @@
-To ensure sustainable development, implicit documentation, and reproducibility each `{module}` has to fulfill the following requirements:
+To ensure sustainable development, implicit documentation, and reproducibility each `{module}` has to fulfill the following requirements/specifications:
 - **GitHub repository** for development and version control.
     - Descriptive name (i.e., what it does and its purpose e.g, `dea_limma`) using Snakecase i.e., split by underscores `_`.
     - `README` according to the provided [template](https://github.com/epigen/mr.pareto/blob/main/README_template.md).
@@ -32,6 +32,14 @@ To ensure sustainable development, implicit documentation, and reproducibility e
     - Follow the specified [[Result|Results-&-Reports]] structure to enhance reproducibility (via export of used software and configuration) and to ensure module compatibility.
 - **Software Management with [conda](https://docs.conda.io/en/latest/)** for reproducibility and portability.
   - Specify the exact version of every entry in your conda environment specification files (`workflow/envs/*.yaml`).
+  - For maximal compatibility define your [global workflow dependencies](https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html#global-workflow-dependencies) in `workflow/envs/global.yaml` containing all required software for the execution of the `Snakefile`.
+- **Workflow specific profile**
+  - Provide a [workflow specific profile](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) in `workflow/profiles/default/config.yaml` for workflow-specific parameters or resources.
+- Use the `min_version` directive in your `Snakefile`
+  ```python
+  ##### set minimum snakemake version #####
+  min_version("8.20.1")
+  ```
 - (COMING SOON) Containerization with Docker/Singularity for OS-level virtualization.
     - This final virtualization frontier will be explored and implemented across all MR.PARETO modules in the future.
     - Automated containerization has been supported since Snakemake 6.0.0 (released 2021-02-26).
