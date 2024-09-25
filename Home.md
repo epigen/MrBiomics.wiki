@@ -8,6 +8,14 @@ Here you find:
 > [!TIP]
 > Use the sidebar for easier navigation.
 
+<a href="https://github.com/epigen/mr.pareto/blob/main/docs/2024-09-20_MR.PARETO.pdf">
+    <img src="https://github.com/epigen/mr.pareto/blob/main/docs/2024-09-20_MR.PARETO.gif" alt="Slide Deck" width="600"/>
+</a>
+
+*Click to view the latest project slide deck.*
+
+
+
 ## 🌟 Motivation
 Three (subjective) key observations at the end of 2021 motivated me to start this project.
   * Increased demand, but limited resources.
