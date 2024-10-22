@@ -22,7 +22,15 @@ The following Modules are used in this Recipe:
 
 # Strategy
 
---- COMING SOON ---
+
+## Cell type assignment strategy
+- Gene expression and marker signatures (UMAP, violin-, dot plots).
+- Dimensionality reduction and clustering results, distance ~ similarity (UMAP). In combination with clustree results other resultions, i.e., splitting the data in more clusters, could be warranted.
+- DEGs between clusters, especially up-regulated compared to all others are good indicators of cell type.
+- preranked GSEA of DEG profiles, especially using databases that relate to your data are useful e.g., Allen Brain Atlas for neurscience.
+- GPTCelltype: AI models from OpenAI (e.g., GPT-4o) ore predict cell types based on genes per cluster (e.g., top most significant up-regulated genes) and tissue of origin (optional). The o1-preview model is claimed to be the most comprehensive one and performed well in our hands, but we recommend running multiple models and use consistency between their predictions as confidence measure.
+
+--- MORE COMING SOON ---
 
 Templates for a Methods section of a scientific publication can be found in each Module's README.
 
