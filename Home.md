@@ -8,8 +8,8 @@ Here you find:
 > [!TIP]
 > Use the sidebar for easier navigation.
 
-<a href="https://github.com/epigen/MrBiomics/blob/main/docs/2024-09-20_MrBiomics.pdf">
-    <img src="https://github.com/epigen/MrBiomics/blob/main/docs/2024-09-20_MrBiomics.gif" alt="Slide Deck" width="600"/>
+<a href="https://github.com/epigen/MrBiomics/blob/main/docs/2024-11-06_MrBiomics.pdf">
+    <img src="https://github.com/epigen/MrBiomics/blob/main/docs/2024-11-06_MrBiomics.gif" alt="Slide Deck" width="600"/>
 </a>
 
 *Click to view the latest project slide deck.*
