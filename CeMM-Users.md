@@ -2,7 +2,7 @@
 We created a Snakemake profile and job conductor script for the HPC at [CeMM](https://cemm.at/). You can find the repository including documentation and instructions here [cemm.slurm.sm](https://github.com/epigen/cemm.slurm.sm).
 
 # Migration to Snakemake 8
-If you have been a MR.PARETO user for a long time, here are the steps to migrate your setup to Snakemake 8.
+If you have been a **MrBiomics** user for a long time, here are the steps to migrate your setup to Snakemake 8.
 
 1. Install the latest Snakemake version (tested `v8.20.1`) in a new `conda` environment.
     ```shell
@@ -18,7 +18,7 @@ If you have been a MR.PARETO user for a long time, here are the steps to migrate
     cd cemm.slurm.sm
     git pull
     ```
-4. If you have local clones of MR.PARETO modules pull the latest changes from GitHub, while stashing your modifications.
+4. If you have local clones of MrBiomics modules pull the latest changes from GitHub, while stashing your modifications.
     ```shell
     cd {module}
     git pull --autostash --rebase
