@@ -1,15 +1,15 @@
-# Welcome to the MR.PARETO wiki!
+# Welcome to the MrBiomics wiki!
 Here you find: 
-* Detailed instructions, including code snippets, on how to use individual MR.PARETO [**Modules**](https://github.com/epigen/mr.pareto/blob/main/README.md#-modules).
+* Detailed instructions, including code snippets, on how to use individual MrBiomics [**Modules**](https://github.com/epigen/MrBiomics/blob/main/README.md#-modules).
 * A tutorial on how to use modules within your Snakemake workflows or projects. 
 * Module specifications that ensure compatibility, reproducibility, and sustainability.
-* [**Recipes**](https://github.com/epigen/mr.pareto/blob/main/README.md#-recipes) for the most conceivable standard analyses, including tutorials (coming soon). 
+* [**Recipes**](https://github.com/epigen/MrBiomics/blob/main/README.md#-recipes) for the most conceivable standard analyses, including tutorials (coming soon). 
 
 > [!TIP]
 > Use the sidebar for easier navigation.
 
-<a href="https://github.com/epigen/mr.pareto/blob/main/docs/2024-09-20_MR.PARETO.pdf">
-    <img src="https://github.com/epigen/mr.pareto/blob/main/docs/2024-09-20_MR.PARETO.gif" alt="Slide Deck" width="600"/>
+<a href="https://github.com/epigen/MrBiomics/blob/main/docs/2024-09-20_MrBiomics.pdf">
+    <img src="https://github.com/epigen/MrBiomics/blob/main/docs/2024-09-20_MrBiomics.gif" alt="Slide Deck" width="600"/>
 </a>
 
 *Click to view the latest project slide deck.*
