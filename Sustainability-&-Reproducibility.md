@@ -1,7 +1,7 @@
 To ensure sustainable development, implicit documentation, and reproducibility each `{module}` has to fulfill the following requirements/specifications:
 - **GitHub repository** for development and version control.
     - Descriptive name (i.e., what it does and its purpose e.g, `dea_limma`) using Snakecase i.e., split by underscores `_`.
-    - `README` according to the provided [template](https://github.com/epigen/mr.pareto/blob/main/README_template.md).
+    - `README` according to the provided [template](https://github.com/epigen/MrBiomics/blob/main/README_template.md).
     - Repository structure according to [Snakemake's best practice](https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html).
     - [Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) (i.e., versions) according to the [semantic versioning scheme](https://semver.org/).
     - Workflow rulegraph in `workflow/dags/rulegraph.svg`
@@ -41,15 +41,15 @@ To ensure sustainable development, implicit documentation, and reproducibility e
   min_version("8.20.1")
   ```
 - (COMING SOON) Containerization with Docker/Singularity for OS-level virtualization.
-    - This final virtualization frontier will be explored and implemented across all MR.PARETO modules in the future.
+    - This final virtualization frontier will be explored and implemented across all MrBiomics modules in the future.
     - Automated containerization has been supported since Snakemake 6.0.0 (released 2021-02-26).
-- **Add the `{module}` to the summary table** with all modules in this repository's README under [Modules](https://github.com/epigen/mr.pareto?tab=readme-ov-file#-modules).
+- **Add the `{module}` to the summary table** with all modules in this repository's README under [Modules](https://github.com/epigen/MrBiomics?tab=readme-ov-file#-modules).
 
 # Checklist
 - [ ] GitHub repository with README, LICENSE, CITATION.cff, [Snakemake Workflow Catalog entry](https://snakemake.github.io/snakemake-workflow-catalog/), and conda `YAML`specifications with exact versions.
 - [ ] Zenodo repository via GitHub webhook.
 - [ ] GitHub release to trigger Zenodo DOI generation.
-- [ ] Add general and version-specific DOI to the GitHub README, CITATION.cff, and MR.PARETO [Modules](https://github.com/epigen/mr.pareto?tab=readme-ov-file#-modules).
+- [ ] Add general and version-specific DOI to the GitHub README, CITATION.cff, and MrBiomics [Modules](https://github.com/epigen/MrBiomics?tab=readme-ov-file#-modules).
 - [ ] Final GitHub release with minor version bump including generated DOI.
 
 
