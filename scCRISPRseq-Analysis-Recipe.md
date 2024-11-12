@@ -22,6 +22,8 @@ The following Modules are used in this Recipe:
 6. [Differential Analysis using Seurat](https://github.com/epigen/dea_seurat) to identify and visualize statistically significantly differentially expressed genes due to perturbations (e.g., KO).
 7.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis) for biomedical interpretation of differential analysis results using prior knowledge.
 
+- [ ] add pseudobulk analysis as orthogonal analysis that adds modeling capabilities
+
 # Strategy
 
 --- COMING SOON ---
