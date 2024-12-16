@@ -101,6 +101,13 @@ To visualize high-dimensional data we employed three different approaches: Princ
 |UMAP <br /> `euclidean`|![UMAP of `digits` colored by metadata target](https://github.com/user-attachments/assets/8b38ff38-606c-4ff8-ae63-91797b1ab211)*UMAP of `digits` colored by metadata target* | ![UMAP of `digits` colored by feature pixel_0_2](https://github.com/user-attachments/assets/dcf9b5db-1c8b-4f2a-b25a-125ea1b56f1f)*UMAP of `digits` colored by feature pixel_0_2* |![UMAP of `digits` colored by clustering](https://github.com/user-attachments/assets/20a1c699-3769-470e-98f3-8818195b513c)*UMAP of `digits` colored by clustering* |
 |densMAP <br /> `euclidean`|![densMAP of `digits` colored by metadata target](https://github.com/user-attachments/assets/222042c4-dd19-40fc-8a77-0010d0776bae)*densMAP of `digits` colored by metadata target* | ![densMAP of `digits` colored by feature pixel_0_2](https://github.com/user-attachments/assets/b4f0207a-84a7-41c6-99b7-baa00ef50976)*densMAP of `digits` colored by feature pixel_0_2* |![densMAP of `digits` colored by clustering](https://github.com/user-attachments/assets/2c704825-8455-42e0-88f2-d725c1ad7a63)*densMAP of `digits` colored by clustering* |
 
-
 ## Cluster Analysis
-For clustering, i.e., grouping data points by similarity with respect to their features, we support Leiden, a graph-based clustering algorithm, applied directly on the UMAP k-nearest neighbors graph.
+For clustering, i.e., grouping data points by similarity with respect to their features, we support `Leiden`, a graph-based clustering algorithm, applied directly on the UMAP k-nearest neighbors graph. For the analysis and validation of clustering results we provide `clustree`, external clustering indices for comparison to metadata (not shown) and internal clustering indices in combination with Multi-Criteria-Decision-Making (MCDM) using `TOPSIS` to find the "best" clustering.
+
+![`clustree` for comparing cluster memberships across clustering results](https://github.com/user-attachments/assets/95d0b9c0-3c5a-490a-aacb-44847ab30ec6)*`clustree` for comparing cluster memberships across clustering results*
+
+![Clustering results ranked by MCDM TOPSIS from best to worst](https://github.com/user-attachments/assets/993cc738-57b4-4324-a3ab-1d8f50b9d93e)*Clustering results ranked by MCDM TOPSIS from best to worst*
+
+## Conclusion
+To visualize the `digits` dataset we used different dimensionality reduction methods, of which UMAP and densMAP captured the structure best. Then we investigated clustering results and found `Leiden_euclidean_15_ModularityVertexPartition` to fit the data the best, according to internal clustering indices.
+Here, we only showed a small selection of results. For a detailed description of all features, e.g., 3D interactive visualizations and diagnostics, check out the [comprehensive module documentation](https://github.com/epigen/unsupervised_analysis#-features).
