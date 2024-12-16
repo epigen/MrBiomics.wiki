@@ -94,11 +94,9 @@ Below we show selected results to illustrate an unsupervised analysis, mirroring
 ## Dimensionality Reduction
 To visualize high-dimensional data we employed three different approaches: Principal Component Analysis (PCA; linear), Uniform/Density-preserving Manifold Approximation and Projection (dens/UMAP; non-linear), and Heatmaps.
 
-![PCA of digits colored by target](https://github.com/epigen/MrBiomics/blob/main/results/digits/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9_2/metadata/target.png)
-------
-
-![target](https://github.com/user-attachments/assets/7cb29509-ee05-4cff-8353-dee69b3bc452)
-*PCA of `digits` colored by target*
+### PCA
+|![PCA of `digits` colored by metadata target](https://github.com/user-attachments/assets/7cb29509-ee05-4cff-8353-dee69b3bc452)
+*PCA of `digits` colored by metadata target*|![pixel_0_2](https://github.com/user-attachments/assets/725c8c79-cefe-447b-be17-f61b370ae81e)*PCA of `digits` colored by feature pixel_0_2*
 
 ## Cluster Analysis
 For clustering, i.e., grouping data points my similarity in their features, we support Leiden, a graph-based clustering algorithm, applied directly to the UMAP knn-graph.
