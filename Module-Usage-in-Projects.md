@@ -1,4 +1,4 @@
-As a concrete example, we will apply the [`unsupervised_analysis`](https://github.com/epigen/unsupervised_analysis) module to the [UCI ML hand-written digits dataset](https://archive.ics.uci.edu/ml/datasets/Optical+Recognition+of+Handwritten+Digits), `digits`, imported from [sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html). 
+As a concrete example, we will apply the [`unsupervised_analysis`](https://github.com/epigen/unsupervised_analysis) module to the [UCI ML hand-written digits dataset](https://archive.ics.uci.edu/ml/datasets/Optical+Recognition+of+Handwritten+Digits) `digits` imported from [sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html). 
 
 # Data
 We provide a minimal example of an unsupervised analysis of the [UCI ML hand-written digits datasets](https://archive.ics.uci.edu/ml/datasets/Optical+Recognition+of+Handwritten+Digits) imported from [sklearn](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html):
@@ -92,7 +92,7 @@ use rule * from digits_unsupervised_analysis as digits_unsupervised_analysis_*
 Below we show selected results to illustrate an unsupervised analysis, mirroring the modules' features.
 
 ## Dimensionality Reduction
-To visualize high-dimensional data we employed three different approaches: Principal Component Analysis (PCA; linear), Uniform/Density-preserving Manifold Approximation and Projection (dens/UMAP; non-linear), and Heatmaps.
+To visualize high-dimensional data we employed three different approaches: Principal Component Analysis (PCA; linear), Uniform/Density-preserving Manifold Approximation and Projection (dens/UMAP; non-linear), and Heatmaps (not shown).
 
 
 | Method | Metadata `target` | Feature `pixel_0_2` | Clustering  <br /> Leiden `ModularityVertexPartition` <br /> `euclidean` with knn=`15` |
