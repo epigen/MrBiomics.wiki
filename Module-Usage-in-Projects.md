@@ -103,4 +103,4 @@ To visualize high-dimensional data we employed three different approaches: Princ
 
 
 ## Cluster Analysis
-For clustering, i.e., grouping data points my similarity in their features, we support Leiden, a graph-based clustering algorithm, applied directly on the UMAP k-nearest neighbors graph.
+For clustering, i.e., grouping data points by similarity with respect to their features, we support Leiden, a graph-based clustering algorithm, applied directly on the UMAP k-nearest neighbors graph.
