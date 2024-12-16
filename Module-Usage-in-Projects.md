@@ -51,9 +51,24 @@ Second, within the main Snakefile ([`workflow/Snakefile`](https://github.com/epi
           rules.digits_unsupervised_analysis_all.input,
           ...
   ```
-Finally, within the dedicated Snakefile for the analysis of `digits` ([`workflow/rules/digits.smk`](https://github.com/epigen/MrBiomics/tree/main//workflow/rules/digits.smk)) we load the specified version of the `unsupervised_analysis` module from your local copy or directly from GitHub, provide it with the previously loaded configuration and use a prefix for all (`*`) loaded rules. 
+Finally, within the dedicated Snakefile for the analysis of `digits` ([`workflow/rules/digits.smk`](https://github.com/epigen/MrBiomics/tree/main//workflow/rules/digits.smk)) we import the `digits` dataset using a custom rule and script before loading the specified version of the `unsupervised_analysis` module from a local copy or directly from GitHub, provide it with the previously prepared configuration and use a prefix for all (`*`) loaded rules. 
 ```python
 # digits Analysis
+
+### digits - Load data with custom rule and script ####
+rule load_digits:
+    output:
+        data = os.path.join('data','digits','digits_data.csv'),
+        labels = os.path.join('data','digits','digits_labels.csv'),
+    resources:
+        mem_mb=1000,
+    threads: 1
+    conda:
+        "../envs/sklearn.yaml"
+    log:
+        os.path.join("logs","rules","load_digits.log"),
+    script:
+        "../scripts/digits/load_digits.py"
 
 ### digits - Unsupervised Analysis ####
 module digits_unsupervised_analysis:
