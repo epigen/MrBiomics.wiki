@@ -18,12 +18,12 @@ The following instructions should take less than 10 minutes to execute and hold 
 	1. Configure a **dedicated Snakemake conda environment folder** (e.g., on a non-backed-up partition of your cluster) to avoid redundant installations and consolidate all conda environments installed by Snakemake in one easy-to-manage location.
 	 	```bash
 	 	# add this to your ~/.bashrc profile
-	 	export SNAKEMAKE_CONDA_PREFIX = path/to/conda/directory
+	 	export SNAKEMAKE_CONDA_PREFIX=path/to/conda/directory
 	 	```
 	2. Create a [global Snakemake profile](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) to configure default command line arguments (CLI) e.g., `--software-deployment-method: conda`. Set the location of your **global** Snakemake profile.
 		 ```bash
 		 # add this to your ~/.bashrc profile
-		 export SNAKEMAKE_PROFILE = path/to/your/global/profile
+		 export SNAKEMAKE_PROFILE=path/to/your/global/profile
 		 ```
 	3. If you work on a cluster and/or cloud provider you should install the respective [Snakemake executor and storage plugins](https://snakemake.github.io/snakemake-plugin-catalog/index.html), which serve as the interface between Snakemake and your infrastructure e.g., workload managers such as [SLURM](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html) or data providers such as [Azure](https://snakemake.github.io/snakemake-plugin-catalog/plugins/storage/azure.html). You can use the global Snakemake profile to configure default behavior e.g., executor or default resources. We are using [this](https://github.com/epigen/cemm.slurm.sm).
 3. Clone the `{module}` repository (only once per module).
