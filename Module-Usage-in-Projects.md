@@ -88,12 +88,14 @@ use rule * from digits_unsupervised_analysis as digits_unsupervised_analysis_*
 > - Module name: `{dataset_name}_{module}`
 > - Prefix for the loaded rules: `{dataset_name}_{module}_`.
 
-# Results
-====================== UNDER CONSTRUCTION ======================
+# Results (_UNDER CONSTRUCTION_)
 Below we show selected results to illustrate an unsupervised analysis, mirroring the modules' features.
 
 ## Dimensionality Reduction
 To visualize high-dimensional data we employed three different approaches: Principal Component Analysis (PCA; linear), Uniform/Density-preserving Manifold Approximation and Projection (dens/UMAP; non-linear), and Heatmaps.
+
+![PCA of digits colored by target](https://github.com/epigen/MrBiomics/blob/main/results/digits/unsupervised_analysis/digits/PCA/plots/PCA_auto_0.9_2/metadata/target.png)
+*PCA of `digits` colored by target*
 
 ## Cluster Analysis
 For clustering, i.e., grouping data points my similarity in their features, we support Leiden, a graph-based clustering algorithm, applied directly to the UMAP knn-graph.
