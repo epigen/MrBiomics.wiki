@@ -74,4 +74,11 @@ use rule * from digits_unsupervised_analysis as digits_unsupervised_analysis_*
 > - Prefix for the loaded rules: `{dataset_name}_{module}_`.
 
 # Results
-====================== COMING SOON ======================
+====================== UNDER CONSTRUCTION ======================
+Below we show selected results to illustrate an unsupervised analysis, mirroring the modules' features.
+
+## Dimensionality Reduction
+To visualize high-dimensional data we employed three different approaches: Principal Component Analysis (PCA; linear), Uniform/Density-preserving Manifold Approximation and Projection (dens/UMAP; non-linear), and Heatmaps.
+
+## Cluster Analysis
+For clustering, i.e., grouping data points my similarity in their features, we support Leiden, a graph-based clustering algorithm, applied directly to the UMAP knn-graph.
