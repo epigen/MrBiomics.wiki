@@ -95,9 +95,12 @@ Below we show selected results to illustrate an unsupervised analysis, mirroring
 To visualize high-dimensional data we employed three different approaches: Principal Component Analysis (PCA; linear), Uniform/Density-preserving Manifold Approximation and Projection (dens/UMAP; non-linear), and Heatmaps.
 
 
-| Method | Metadata `target` | Feature `pixel_0_2` |
-|--------|--------|--------|
-|PCA|![PCA of `digits` colored by metadata target](https://github.com/user-attachments/assets/7cb29509-ee05-4cff-8353-dee69b3bc452)*PCA of `digits` colored by metadata target* | ![pixel_0_2](https://github.com/user-attachments/assets/725c8c79-cefe-447b-be17-f61b370ae81e)*PCA of `digits` colored by feature pixel_0_2* |
+| Method | Metadata `target` | Feature `pixel_0_2` | Clustering  <br /> Leiden `ModularityVertexPartition` <br /> `euclidean` with knn=`15` |
+|--------|--------|--------|--------|
+|PCA|![PCA of `digits` colored by metadata target](https://github.com/user-attachments/assets/7cb29509-ee05-4cff-8353-dee69b3bc452)*PCA of `digits` colored by metadata target* | ![PCA of `digits` colored by feature pixel_0_2](https://github.com/user-attachments/assets/725c8c79-cefe-447b-be17-f61b370ae81e)*PCA of `digits` colored by feature pixel_0_2* |![PCA of `digits` colored by clustering](https://github.com/user-attachments/assets/4d4d4333-cf09-4b8a-9ab3-c8404ea43fd5)*PCA of `digits` colored by clustering* |
+|UMAP <br /> `euclidean`|![UMAP of `digits` colored by metadata target](https://github.com/user-attachments/assets/8b38ff38-606c-4ff8-ae63-91797b1ab211)*UMAP of `digits` colored by metadata target* | ![UMAP of `digits` colored by feature pixel_0_2](https://github.com/user-attachments/assets/dcf9b5db-1c8b-4f2a-b25a-125ea1b56f1f)*UMAP of `digits` colored by feature pixel_0_2* |![UMAP of `digits` colored by clustering](https://github.com/user-attachments/assets/20a1c699-3769-470e-98f3-8818195b513c)*UMAP of `digits` colored by clustering* |
+|densMAP <br /> `euclidean`|![densMAP of `digits` colored by metadata target](https://github.com/user-attachments/assets/222042c4-dd19-40fc-8a77-0010d0776bae)*densMAP of `digits` colored by metadata target* | ![densMAP of `digits` colored by feature pixel_0_2](https://github.com/user-attachments/assets/b4f0207a-84a7-41c6-99b7-baa00ef50976)*densMAP of `digits` colored by feature pixel_0_2* |![densMAP of `digits` colored by clustering](https://github.com/user-attachments/assets/2c704825-8455-42e0-88f2-d725c1ad7a63)*densMAP of `digits` colored by clustering* |
+
 
 ## Cluster Analysis
-For clustering, i.e., grouping data points my similarity in their features, we support Leiden, a graph-based clustering algorithm, applied directly to the UMAP knn-graph.
+For clustering, i.e., grouping data points my similarity in their features, we support Leiden, a graph-based clustering algorithm, applied directly on the UMAP k-nearest neighbors graph.
