@@ -23,7 +23,7 @@ Here are some tips for better understanding and troubleshooting that I found use
     ```console
     snakemake --rulegraph --forceall | dot -Tsvg > workflow/dags/rulegraph.svg
     ```
-- In case of errors during installations, make dure your conda channel priorities are set to "strict"
+- In case of errors during installations, make sure your conda channel priorities are set to "strict"
     ```console
     conda config --set channel_priority strict
     ```
