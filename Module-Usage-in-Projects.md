@@ -74,7 +74,7 @@ rule load_digits:
 module digits_unsupervised_analysis:
     snakefile:
         #"/path/to/clone/unsupervised_analysis/workflow/Snakefile"
-        github("epigen/unsupervised_analysis", path="workflow/Snakefile", tag="v3.0.0")
+        github("epigen/unsupervised_analysis", path="workflow/Snakefile", tag="v3.0.1")
     config:
         config_wf["digits_unsupervised_analysis"]
 
