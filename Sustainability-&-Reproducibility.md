@@ -32,7 +32,7 @@ To ensure sustainable development, implicit documentation, and reproducibility e
     - Follow the specified [[Result|Results-&-Reports]] structure to enhance reproducibility (via export of used software and configuration) and to ensure module compatibility.
 - **Software Management with [conda](https://docs.conda.io/en/latest/)** for reproducibility and portability.
   - Specify the exact version of every entry in your conda environment specification files (`workflow/envs/*.yaml`).
-  - For maximal compatibility define your [global workflow dependencies](https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html#global-workflow-dependencies) in `workflow/envs/global.yaml` containing all required software for the execution of the `Snakefile`.
+  - (CAVEAT: Currently not recommended due to an unresolved [Snakemake issue](https://github.com/snakemake/snakemake/issues/3212)) For maximal compatibility define your [global workflow dependencies](https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html#global-workflow-dependencies) in `workflow/envs/global.yaml` containing all required software for the execution of the `Snakefile`.
 - **Workflow specific profile**
   - Provide a [workflow specific profile](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) in `workflow/profiles/default/config.yaml` for workflow-specific parameters or resources.
 - Use the `min_version` directive in your `Snakefile`
