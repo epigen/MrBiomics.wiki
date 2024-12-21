@@ -14,6 +14,10 @@ The following instructions should take less than 10 minutes to execute and hold 
 	  ```console
 	  mamba create -c conda-forge -c bioconda -n snakemake8_25_3 snakemake=8.25.3
 	  ```
+
+> [!NOTE]
+> **Full** Snakemake installation is required to [load modules directly from GitHub](https://snakemake.readthedocs.io/en/stable/snakefiles/modularization.html#code-hosting-providers). Using the **minimal** version requires including the provided global environment at the top of the `Snakefile`, but disables module loading from GitHub due to an unresolved [Snakemake issue](https://github.com/snakemake/snakemake/issues/3212).
+
 2. Setup Snakemake (**once**), by setting Snakemake environment variables for convenience (optional, but highly recommended).
 	1. Configure a **dedicated Snakemake conda environment folder** (e.g., on a non-backed-up partition of your cluster) to avoid redundant installations and consolidate all conda environments installed by Snakemake in one easy-to-manage location.
 	 	```bash
