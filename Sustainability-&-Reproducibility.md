@@ -27,9 +27,9 @@ To ensure sustainable development, implicit documentation, and reproducibility e
    - By fulfilling the requirements for [Standardized Usage](https://snakemake.github.io/snakemake-workflow-catalog/?rules=true), the workflow will be automatically indexed.
    - Every GitHub release will trigger the catalog entry to be updated.
 - **Snakemake Report** for implicit documentation and presentation of results.
-    - Follow the specified [[Report|Results-&-Reports]] structure to enhance reproducibility (via export of used software and configuration) and to ensure module compatibility.
+    - Follow the specified [[Report|Results-&-Reports]] structure to enhance reproducibility (via [export](https://gist.github.com/sreichl/c6bda9e4193329ead05e5f2a39b22709) of used software and configuration) and to ensure module compatibility.
 - **Result directory**
-    - Follow the specified [[Result|Results-&-Reports]] structure to enhance reproducibility (via export of used software and configuration) and to ensure module compatibility.
+    - Follow the specified [[Result|Results-&-Reports]] structure to enhance reproducibility (via [export](https://gist.github.com/sreichl/c6bda9e4193329ead05e5f2a39b22709) of used software and configuration) and to ensure module compatibility.
 - **Software Management with [conda](https://docs.conda.io/en/latest/)** for reproducibility and portability.
   - Specify the exact version of every entry in your conda environment specification files (`workflow/envs/*.yaml`).
   - (CAVEAT: Currently not recommended due to an unresolved [Snakemake issue](https://github.com/snakemake/snakemake/issues/3212)) For maximal compatibility define your [global workflow dependencies](https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html#global-workflow-dependencies) in `workflow/envs/global.yaml` containing all required software for the execution of the `Snakefile`.
