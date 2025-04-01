@@ -31,7 +31,10 @@ The command creates a self-contained HTML-based report in a ZIP archive with the
     - Software/`{project}_{module}/` (e.g., `Software/myProject_unsupervised_analysis/sklearn.yaml`)
     - `{project}_{module}`: One top-level **category**, and many **subcategories** for subsets/analyses containing results of all respective analysis steps (e.g., `myProject_unsupervised_analysis`).
 
+### Resources
+Some modules download or transform and store resources during their execution. To stay consistent and avoid access conflicts MrBiomics modules have to store resources analogous to **Results** and **Reports** in `resources/{project}/{module}/`.
+
 > [!IMPORTANT]
-> **Both, the `{project}` result-directory and the report, deliberately follow the same structure for every module to enable the (repetitive) usage of different modules within one project with multiple data sets without interference (see the [[Module usage in Projects|Module-Usage-in-Projects]] wiki page for details).**
+> **The `{project}` result-directory, resources and the report, deliberately follow the same structure for every module to enable the (repetitive) usage of different modules within one project with multiple data sets without interference with each other (see the [[Module usage in Projects|Module-Usage-in-Projects]] wiki page for details).**
 
 
