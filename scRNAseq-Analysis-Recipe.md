@@ -26,7 +26,7 @@ The following Modules are used in this Recipe:
 
 
 ## Cell type assignment strategy
-- Gene expression and marker signatures (UMAP, violin-, dot plots).
+- Gene expression and marker signatures (UMAP, violin-, dot plots) from prior knowledge (e.g., literature/AI) and top DEGs (see below).
 - Dimensionality reduction and clustering results, distance ~ similarity (UMAP). In combination with clustree results other resultions, i.e., splitting the data in more clusters, could be warranted.
 - DEGs between clusters, especially up-regulated compared to all others are good indicators of cell type.
 - preranked GSEA of DEG profiles, especially using databases that relate to your data are useful e.g., Allen Brain Atlas for neurscience.
