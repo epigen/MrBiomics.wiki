@@ -13,7 +13,7 @@ flowchart LR;
 # Modules
 The following Modules are used in this Recipe:
 
-1. (optional) Fetch publicly available bulk ATAC-seq data (coming soon).
+1. (optional) Fetch publicly available scRNA-seq data (coming soon).
 2. [scRNA-seq Data Processing & Visualization](https://github.com/epigen/scrnaseq_processing_seurat) for processing and preparing a Seurat object for all downstream analyses.
 3. [Genome Browser Track Visualization](https://github.com/epigen/genome_tracks/) for quality control and visual analysis of genomic regions of interest or top hits.
 4. [Unsupervised Analysis](https://github.com/epigen/unsupervised_analysis) to understand and visualize similarities and variations across cells, including dimensionality reduction and cluster analysis.
