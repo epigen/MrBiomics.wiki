@@ -2,7 +2,7 @@ The **ATAC-seq Analysis Recipe** takes you from unaligned (raw) BAM files derive
 
 ```mermaid
 flowchart LR;
-    ngs_fetch-->atacseq_pipeline;
+    fetch_ngs-->atacseq_pipeline;
     atacseq_pipeline-->genome_tracks;
     atacseq_pipeline-->spilterlize_integrate;
     spilterlize_integrate-->unsupervised_analysis;
@@ -13,7 +13,7 @@ flowchart LR;
 # Modules
 The following Modules are used in this Recipe:
 
-1. (optional) Fetch publicly available bulk ATAC-seq data (coming soon).
+1. (optional) [Fetch publicly available bulk ATAC-seq data](https://github.com/epigen/fetch_ngs).
 2. [ATAC-seq pipeline](https://github.com/epigen/atacseq_pipeline) to quantify chromatin accessibility, resulting in count matrices and annotations.
 3. [Genome Browser Track Visualization](https://github.com/epigen/genome_tracks/) for quality control and visual analysis of genomic regions of interest or top hits.
 4. [<ins>Sp</ins>lit, F<ins>ilter</ins>, Norma<ins>lize</ins> and <ins>Integrate</ins> Sequencing Data](https://github.com/epigen/spilterlize_integrate/) for downstream analysis.
