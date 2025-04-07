@@ -2,7 +2,7 @@ The **RNA-seq Analysis Recipe** takes you from unaligned (raw) BAM files derived
 
 ```mermaid
 flowchart LR;
-    ngs_fetch-->rnaseq_pipeline;
+    fetch_ngs-->rnaseq_pipeline;
     rnaseq_pipeline-->genome_tracks;
     rnaseq_pipeline-->spilterlize_integrate;
     spilterlize_integrate-->unsupervised_analysis;
@@ -13,8 +13,8 @@ flowchart LR;
 # Modules
 The following Modules are used in this Recipe:
 
-1. (optional) Fetch publicly available bulk RNA-seq data (coming soon).
-2.  (coming soon) [RNA-seq pipeline](https://github.com/epigen/rnaseq_pipeline) to quantify gene expression, resulting in count matrices and annotations.
+1. (optional) [Fetch publicly available bulk RNA-seq data](https://github.com/epigen/fetch_ngs).
+2. [RNA-seq pipeline](https://github.com/epigen/rnaseq_pipeline) to quantify gene expression, resulting in count matrices and annotations.
 3. [Genome Browser Track Visualization](https://github.com/epigen/genome_tracks/) for quality control and visual analysis of genomic regions of interest or top hits form downstream analyses.
 4. [<ins>Sp</ins>lit, F<ins>ilter</ins>, Norma<ins>lize</ins> and <ins>Integrate</ins> Sequencing Data](https://github.com/epigen/spilterlize_integrate/) for downstream analysis.
 5. [Unsupervised Analysis](https://github.com/epigen/unsupervised_analysis) for quality control and to understand and visualize similarities and variations between samples.
