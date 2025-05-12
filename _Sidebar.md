@@ -8,11 +8,11 @@
 ### [[Module Usage in Projects|Module-Usage-in-Projects]]
 
 ### [Recipes](https://github.com/epigen/MrBiomics#-recipes)
-+ [[ATAC-seq Analysis|ATACseq-Analysis-Recipe]]
-+ [[RNA-seq Analysis|RNAseq-Analysis-Recipe]]
++ [[ATAC-seq Analysis|ATAC-seq-Analysis-Recipe]]
++ [[RNA-seq Analysis|RNA-seq-Analysis-Recipe]]
 + [[Integrative Analysis|Integrative-Analysis-Recipe]]
-+ [[scRNA-seq Analysis|scRNAseq-Analysis-Recipe]]
-+ [[scCRISPR-seq Analysis|scCRISPRseq-Analysis-Recipe]]
++ [[scRNA-seq Analysis|scRNA-seq-Analysis-Recipe]]
++ [[scCRISPR-seq Analysis|scCRISPR-seq-Analysis-Recipe]]
 
 ### [[Tips|Tips]]
 
