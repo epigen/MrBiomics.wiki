@@ -83,10 +83,10 @@ use rule * from digits_unsupervised_analysis as digits_unsupervised_analysis_*
 
 > [!TIP]
 > Recommended naming scheme:
-> - Datasets/projects always in camelCase (no `_` recommended) e.g. `ATACtreated`.
-> - Filename for the analysis/dataset-specific rule file:  `./workflow/rules/{dataset_name}.smk`.
-> - Module name: `{dataset_name}_{module}`
-> - Prefix for the loaded rules: `{dataset_name}_{module}_`.
+> - `{dataset}`name always in camelCase (no `_` recommended) e.g. `RNAtreated`.
+> - Filename for the analysis/dataset-specific rule file:  `./workflow/rules/{dataset}.smk`.
+> - Module name: `{dataset}_{module}`
+> - Prefix for the loaded rules: `{dataset}_{module}_`.
 
 # Results
 Below we show selected results to illustrate an unsupervised analysis, mirroring the modules' core features.
