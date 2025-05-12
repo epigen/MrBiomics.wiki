@@ -15,7 +15,7 @@ flowchart LR;
 ```
 
 # Strategy & Modules
-To build this [Recipe](https://github.com/epigen/MrBiomics#-recipe) and achieve our goal we build a workflow consisting of MrBiomics [Modules](https://github.com/epigen/MrBiomics#-modules) and custom rules. Concretely, we use ...
+To build this [Recipe](https://github.com/epigen/MrBiomics#-recipe) and achieve our goal we have created a workflow consisting of MrBiomics [Modules](https://github.com/epigen/MrBiomics#-modules) and custom rules. Concretely, we use ...
 
 1. [Fetch NGS](https://github.com/epigen/fetch_ngs) to download publicly available bulk RNA-seq data;
 2. [RNA-seq pipeline](https://github.com/epigen/rnaseq_pipeline) to quantify gene expression, resulting in count matrices and annotations;
