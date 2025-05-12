@@ -1,7 +1,7 @@
 The **RNA-seq Analysis Recipe** takes you from unaligned (raw) BAM files derived from a bulk RNA-seq experiment to enrichment analysis results of your differentially expressed genes while providing genome browser tracks for quality control and unsupervised analyses.
 
 > [!NOTE]  
-> In this tutorial we want to identify gene signatures and biological pathways that characterize human hematopoiesis across 13 cell types.
+> In this tutorial we want to identify gene signatures and biological pathways that characterize human hematopoiesis across 13 cell types. For that we will use a published dataset by [Corces et al.](https://www.nature.com/articles/ng.3646), hence we will call it `CorcesRNA`.
 
 ```mermaid
 flowchart LR;
@@ -27,14 +27,21 @@ To build this [Recipe](https://github.com/epigen/MrBiomics#-recipe) and achieve 
 8. [Crossprediction analysis](https://github.com/epigen/MrBiomics/main/workflow/scripts/crossprediction.py) to computationally reconstruct human hematopoietic lineage.
 
 # Code & Configuration
-All required "code" 
+To achieve our goal we do not need to provide or write any additional code. All required analyses are supported by the modules and custom script listed above.
 
 * Configuration and annotation
-* Dedicated Snakefile for the workflow
-* Custom scripts
-
+  * Workflow's main configuration file pointing to the analysis config files in the section `CorcesRNA` [config/config.yaml](https://github.com/epigen/MrBiomics/tree/main/config/config.yaml)
+  * Dataset and analysis specific configuration and annotation files: [config/CorceRNA/](https://github.com/epigen/MrBiomics/tree/main/config/CorceRNA)
+* Dedicated Snakefile for the workflow [workflow/rules/CorcesRNA.smk](https://github.com/epigen/MrBiomics/tree/main/workflow/rules/CorcesRNA.smk)
+* Custom scripts for ...
+  * lineage reconstruction using crossprediction [workflow/scripts/crossprediction.py](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/crossprediction.py)
+  * beautiful plots [workflow/scripts/CorcesRNA_figures.R](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/CorcesRNA_figures.R)
 
 # Data & Results
 
+We are re-analyzing bulk RNA-seq data from [Corces et al. _Lineage-specific and single-cell chromatin accessibility charts human hematopoiesis and leukemia evolution._ (2016) Nature Genetics](https://doi.org/10.1038/ng.3646) containing XX samples across 13 cell types of human hematopoiesis.
+
+
+[GSE74246 SuperSeries for **unstranded** RNA](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74246)
 
 --- COMING SOON ---
