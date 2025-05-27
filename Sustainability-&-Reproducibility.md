@@ -1,4 +1,7 @@
 To ensure sustainable development, implicit documentation, and reproducibility each `{module}` has to fulfill the following requirements/specifications:
+- **Traceability/Provenance & End-to-End Workflows**
+    - If the workflow uses external resources (i.e., files) that are defined in `configs` they have to be defined as `input` to the respective `rule` (and not `params`) to enable traceability/provenance and end-to-end execution in multi-module workflows.
+    - Never use any `configs` directly in scripts (or shell). Instead always provide them via `params`. Defining `params` for `configs` seems redundant but makes rules more readable/transparent and enables traceability for Snakemake. Otherwise, Snakemake can not notice a change in parameters and trigger a rerun upon changes in the `config`.
 - **GitHub repository** for development and version control.
     - Descriptive name (i.e., what it does and its purpose e.g, `dea_limma`) using Snakecase i.e., split by underscores `_`.
     - `README` according to the provided [template](https://github.com/epigen/MrBiomics/blob/main/README_template.md).
