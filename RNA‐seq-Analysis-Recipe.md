@@ -45,5 +45,9 @@ We are re-analyzing bulk RNA-seq data from [Corces et al. _Lineage-specific and 
 
 [[https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/enrichment_analysis.png|alt=enrichment analysis results]]
 
+[[../blob/main/docs/CorcesRNA/enrichment_analysis.png|alt=enrichment analysis results]]
+
+[[../docs/CorcesRNA/enrichment_analysis.png|alt=enrichment analysis results]]
+
 
 --- COMING SOON ---
