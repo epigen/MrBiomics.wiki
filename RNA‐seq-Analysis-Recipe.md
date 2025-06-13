@@ -37,6 +37,13 @@ To achieve our goal we do not need to provide or write any additional code. All 
   * lineage reconstruction using crossprediction [workflow/scripts/crossprediction.py](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/crossprediction.py)
   * beautiful plots [workflow/scripts/CorcesRNA_figures.R](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/CorcesRNA_figures.R)
 
+> [!NOTE]
+> Running time on HPC: ~2-3 hours
+>
+> Required disk storage: ~600GB (this includes temporary files that can be deleted after successful execution)
+>
+> Prerequisites: Snakemake workflow usage
+
 # Results
 
 We are re-analyzing bulk RNA-seq data from [Corces et al. _Lineage-specific and single-cell chromatin accessibility charts human hematopoiesis and leukemia evolution._ (2016) Nature Genetics](https://doi.org/10.1038/ng.3646) containing 49 healthy donor samples across 13 cell types of human hematopoiesis.
