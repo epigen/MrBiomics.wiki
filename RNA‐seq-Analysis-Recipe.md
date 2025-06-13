@@ -32,10 +32,10 @@ flowchart LR;
 We use the following modules and script:
 1.  [Fetch NGS](https://github.com/epigen/fetch_ngs): Downloads public bulk RNA-seq data.
 2.  [RNA-seq pipeline](https://github.com/epigen/rnaseq_pipeline): Quantifies gene expression to produce count matrices and annotations.
-3.  [Genome Browser Track Visualization](https://github.com/epigen/genome_tracks/):** Creates genome tracks for visual quality control and analysis of genomic regions of interest.
+3.  [Genome Browser Track Visualization](https://github.com/epigen/genome_tracks/): Creates genome tracks for visual quality control and analysis of genomic regions of interest.
 4.  [<ins>Sp</ins>lit, F<ins>ilter</ins>, Norma<ins>lize</ins> & <ins>Integrate</ins>](https://github.com/epigen/spilterlize_integrate/): Filters, normalizes, and integrates data for downstream analysis.
 5.  [Unsupervised Analysis](https://github.com/epigen/unsupervised_analysis): Explores data structure and sample similarity using PCA and UMAP.
-6.  [Differential Analysis with limma](https://github.com/epigen/dea_limma): Identifies statistically significant genes between cell types using linear modelling.
+6.  [Differential Analysis with limma](https://github.com/epigen/dea_limma): Identifies statistically significant genes between cell types using linear modeling.
 7.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis): Provides biomedical interpretation of differential analysis results using prior knowledge.
 8.  [Crossprediction analysis](https://github.com/epigen/MrBiomics/blob/main/workflow/scripts/crossprediction.py): A custom script to computationally reconstruct human hematopoietic lineage.
 
