@@ -31,7 +31,7 @@ To achieve our goal we do not need to provide or write any additional code. All 
 
 * Configuration and annotation
   * The workflow's main configuration file pointing to the analysis config files in the section `CorcesRNA` [config/config.yaml](https://github.com/epigen/MrBiomics/tree/main/config/config.yaml)
-  * Dataset and analysis specific configuration and annotation files: [config/CorceRNA/](https://github.com/epigen/MrBiomics/tree/main/config/CorceRNA)
+  * Dataset and analysis specific configuration and annotation files: [config/CorcesRNA/](https://github.com/epigen/MrBiomics/tree/main/config/CorcesRNA)
 * The dedicated Snakefile for the workflow [workflow/rules/CorcesRNA.smk](https://github.com/epigen/MrBiomics/tree/main/workflow/rules/CorcesRNA.smk)
 * Custom scripts for ...
   * lineage reconstruction using crossprediction [workflow/scripts/crossprediction.py](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/crossprediction.py)
