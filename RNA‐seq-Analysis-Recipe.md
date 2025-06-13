@@ -59,7 +59,7 @@ We are re-analyzing bulk RNA-seq data from [Corces et al. _Lineage-specific and 
 
 [GSE74246 SuperSeries for **unstranded** RNA](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74246)
 
-[[https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/enrichment_analysis.png|alt=enrichment analysis results]]
+[[https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/cell_types_Azimuth_2023_summary.png|alt=enrichment analysis results]]
 
 
 
