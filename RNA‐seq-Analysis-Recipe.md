@@ -12,6 +12,12 @@ At the end of this tutorial, you will have a clear understanding of the scientif
 > [!NOTE]
 > **Checkpoint:** You have looked at the original [Corces et al. paper](https://doi.org/10.1038/ng.3646) and understand the basic principles of human hematopoiesis.
 
+## 2 • Strategy & Modules
+
+
+To achieve our goal, we employ a series of interconnected **MrBiomics** [Modules](https://github.com/epigen/MrBiomics#-modules) into a [Recipe](https://github.com/epigen/MrBiomics#-recipe). Each module performs a specific task, creating a powerful and flexible analysis pipeline. The overall strategy is to first process the raw data, perform quality control, identify differentially expressed genes for each cell type, interpret these gene lists biologically, and finally, reconstruct the hematopoietic lineage computationally using a custom rule.
+
+The recipe is structured as follows:
 ```mermaid
 flowchart LR;
     fetch_ngs-->rnaseq_pipeline;
@@ -23,17 +29,21 @@ flowchart LR;
     spilterlize_integrate-->reconstruct_lineage;
 ```
 
-# Strategy & Modules
-To build this [Recipe](https://github.com/epigen/MrBiomics#-recipe) and achieve our goal we have created a workflow consisting of MrBiomics [Modules](https://github.com/epigen/MrBiomics#-modules) and custom rules. Concretely, we use ...
+We use the following modules and script:
+1.  [Fetch NGS](https://github.com/epigen/fetch_ngs): Downloads public bulk RNA-seq data.
+2.  [RNA-seq pipeline](https://github.com/epigen/rnaseq_pipeline): Quantifies gene expression to produce count matrices and annotations.
+3.  [Genome Browser Track Visualization](https://github.com/epigen/genome_tracks/):** Creates genome tracks for visual quality control and analysis of genomic regions of interest.
+4.  [<ins>Sp</ins>lit, F<ins>ilter</ins>, Norma<ins>lize</ins> & <ins>Integrate</ins>](https://github.com/epigen/spilterlize_integrate/): Filters, normalizes, and integrates data for downstream analysis.
+5.  [Unsupervised Analysis](https://github.com/epigen/unsupervised_analysis): Explores data structure and sample similarity using PCA and UMAP.
+6.  [Differential Analysis with limma](https://github.com/epigen/dea_limma): Identifies statistically significant genes between cell types using linear modelling.
+7.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis): Provides biomedical interpretation of differential analysis results using prior knowledge.
+8.  [Crossprediction analysis](https://github.com/epigen/MrBiomics/blob/main/workflow/scripts/crossprediction.py): A custom script to computationally reconstruct human hematopoietic lineage.
 
-1. [Fetch NGS](https://github.com/epigen/fetch_ngs) to download publicly available bulk RNA-seq data;
-2. [RNA-seq pipeline](https://github.com/epigen/rnaseq_pipeline) to quantify gene expression, resulting in count matrices and annotations;
-3. [Genome Browser Track Visualization](https://github.com/epigen/genome_tracks/) for quality control, visual analysis of genomic regions of interest and top hits form downstream analyses;
-4. [<ins>Sp</ins>lit, F<ins>ilter</ins>, Norma<ins>lize</ins> and <ins>Integrate</ins> Sequencing Data](https://github.com/epigen/spilterlize_integrate/) for downstream analysis steps;
-5. [Unsupervised Analysis](https://github.com/epigen/unsupervised_analysis) for quality control and to understand and visualize similarities and variations between samples;
-6. [Differential Analysis with limma](https://github.com/epigen/dea_limma) to identify and visualize statistically significant genes that differ between sample groups using linear models;
-7.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis) for biomedical interpretation of differential analysis results using prior knowledge;
-8. [Crossprediction analysis](https://github.com/epigen/MrBiomics/blob/main/workflow/scripts/crossprediction.py) to computationally reconstruct human hematopoietic lineage.
+> [!NOTE]
+> **Checkpoint:** You have reviewed the function of each module by visiting their respective GitHub pages. You should have a conceptual map of how raw data is transformed into biological insight.
+
+
+
 
 # Code & Configuration
 To achieve our goal we do not need to provide or write any additional code. All required analyses are supported by the modules and custom script listed above.
