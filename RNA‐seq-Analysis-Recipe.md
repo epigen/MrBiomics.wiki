@@ -24,7 +24,7 @@ To build this [Recipe](https://github.com/epigen/MrBiomics#-recipe) and achieve 
 5. [Unsupervised Analysis](https://github.com/epigen/unsupervised_analysis) for quality control and to understand and visualize similarities and variations between samples;
 6. [Differential Analysis with limma](https://github.com/epigen/dea_limma) to identify and visualize statistically significant genes that differ between sample groups using linear models;
 7.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis) for biomedical interpretation of differential analysis results using prior knowledge;
-8. [Crossprediction analysis](https://github.com/epigen/MrBiomics/main/workflow/scripts/crossprediction.py) to computationally reconstruct human hematopoietic lineage.
+8. [Crossprediction analysis](https://github.com/epigen/MrBiomics/blob/main/workflow/scripts/crossprediction.py) to computationally reconstruct human hematopoietic lineage.
 
 # Code & Configuration
 To achieve our goal we do not need to provide or write any additional code. All required analyses are supported by the modules and custom script listed above.
