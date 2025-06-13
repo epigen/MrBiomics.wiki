@@ -1,7 +1,16 @@
-The **RNA-seq Analysis Recipe** takes you from unaligned (raw) BAM files derived from a bulk RNA-seq experiment to enrichment analysis results of your differentially expressed genes while providing genome browser tracks for quality control, comprehensive reporting on processing and unsupervised analyses.
+The **RNA-seq Analysis Recipe** takes you from unaligned (raw) BAM files derived from a bulk RNA-seq experiment to enrichment analysis results of differentially expressed genes while providing genome browser tracks for quality control, comprehensive reporting on processing and unsupervised analyses.
 
-> [!NOTE]  
-> **Objective**: In this tutorial we want to identify gene signatures and biological pathways that characterize human hematopoiesis across 13 cell types. For that we will use a published dataset by [Corces et al.](https://www.nature.com/articles/ng.3646), which we will call `CorcesRNA`.
+## 1 • Objective
+
+We want to identify the unique **gene signatures** and **biological pathways** that define 13 distinct cell types within the human hematopoietic system. We will re-analyze a published RNA-seq dataset from [Corces et al. (2016)](https://www.nature.com/articles/ng.3646), which we call `CorcesRNA`, to demonstrate a reproducible and modular analysis workflow. Below we provide a complete guide for analyzing this dataset, starting from retrieving raw sequence files and culminating in the identification of cell-type-specific gene signatures, enrichments and the computational reconstruction of hematopoietic lineage.
+
+> [!NOTE]
+> **Why:** Understanding hematopoiesis—the formation of blood cellular components—is crucial for immunology, cancer research, and regenerative medicine. By identifying the key marker genes for each cell type, we can develop better diagnostic markers and therapeutic targets.
+
+At the end of this tutorial, you will have a clear understanding of the scientific goals and the biological context of the analysis.
+
+> [!NOTE]
+> **Checkpoint:** You have looked at the original [Corces et al. paper](https://doi.org/10.1038/ng.3646) and understand the basic principles of human hematopoiesis.
 
 ```mermaid
 flowchart LR;
