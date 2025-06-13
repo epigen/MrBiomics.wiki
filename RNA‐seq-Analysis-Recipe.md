@@ -15,9 +15,7 @@ At the end of this tutorial, you will have a clear understanding of the scientif
 ## 2 • Strategy & Modules
 
 
-To achieve our goal, we employ a series of interconnected **MrBiomics** [Modules](https://github.com/epigen/MrBiomics#-modules) into a [Recipe](https://github.com/epigen/MrBiomics#-recipe). Each module performs a specific task, creating a powerful and flexible analysis pipeline. The overall strategy is to first process the raw data, perform quality control, identify differentially expressed genes for each cell type, interpret these gene lists biologically, and finally, reconstruct the hematopoietic lineage computationally using a custom rule.
-
-The recipe is structured as follows:
+To achieve our goal, we employ a series of interconnected **MrBiomics** [Modules](https://github.com/epigen/MrBiomics#-modules) into a [Recipe](https://github.com/epigen/MrBiomics#-recipe). Each module performs a specific task, creating a powerful and flexible analysis pipeline. The overall strategy is to first process the raw data, perform quality control, identify differentially expressed genes for each cell type, interpret these gene lists biologically, and finally, reconstruct the hematopoietic lineage computationally using a custom rule. The recipe is structured as follows:
 ```mermaid
 flowchart LR;
     fetch_ngs-->rnaseq_pipeline;
@@ -44,24 +42,26 @@ We use the following modules and script:
 
 
 
+## 3 • Code & Configuration
 
-# Code & Configuration
-To achieve our goal we do not need to provide or write any additional code. All required analyses are supported by the modules and custom script listed above.
+A key advantage of this recipe is that it requires **no custom coding**. The entire analysis is orchestrated through Snakemake using pre-existing modules and one custom script, with all parameters controlled by simple configuration files. This approach ensures maximum reproducibility and accessibility for users with varying levels of expertise.
 
-* Configuration and annotation
-  * The workflow's main configuration file pointing to the analysis config files in the section `CorcesRNA` [config/config.yaml](https://github.com/epigen/MrBiomics/tree/main/config/config.yaml)
-  * Dataset and analysis specific configuration and annotation files: [config/CorcesRNA/](https://github.com/epigen/MrBiomics/tree/main/config/CorcesRNA)
-* The dedicated Snakefile for the workflow [workflow/rules/CorcesRNA.smk](https://github.com/epigen/MrBiomics/tree/main/workflow/rules/CorcesRNA.smk)
-* Custom scripts for ...
-  * lineage reconstruction using crossprediction [workflow/scripts/crossprediction.py](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/crossprediction.py)
-  * beautiful plots [workflow/scripts/CorcesRNA_figures.R](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/CorcesRNA_figures.R)
+> [!IMPORTANT]
+> **Prerequisites:** The total disk space required is approximately **600GB** (including temporary files), and the workflow takes **~2-3 hours** to run on a high-performance computing (HPC) cluster. Experience in Snakemake workflow usage is recommended.
+
+The main components are:
+*   **Main Configuration** ([`config/config.yaml`](https://github.com/epigen/MrBiomics/tree/main/config/config.yaml)): The central file that points to all other analysis configurations in the section `CorcesRNA`.
+*   **Dataset/analysis-specific files** ([`config/CorcesRNA/`](https://github.com/epigen/MrBiomics/tree/main/config/CorcesRNA)): A dedicated directory containing all annotation and configuration files for the `CorcesRNA` analysis. This modular organization makes it easy to adapt the recipe for other datasets.
+*   **Workflow logic** ([`workflow/rules/CorcesRNA.smk`](https://github.com/epigen/MrBiomics/tree/main/workflow/rules/CorcesRNA.smk)): The dedicated Snakemake workflow file that defines the rules and connects the modules.
+*   **Custom script** ([`workflow/scripts/crossprediction.py`](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/crossprediction.py)): A Python script for lineage reconstruction using crossprediction 
+
+> [!TIP]
+> **Why:** Separating the code (modules) from the configuration (YAML/CSV files) is a core principle of reproducible research ([separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns)). It allows anyone to re-run the exact analysis by simply using the same configuration files, and it allows others to easily apply the same workflow to new data by creating a new set of configuration files.
 
 > [!NOTE]
-> Running time on HPC: ~2-3 hours
->
-> Required disk storage: ~600GB (this includes temporary files that can be deleted after successful execution)
->
-> Prerequisites: Snakemake workflow usage
+> **Checkpoint:** You have located all the configuration, annotation and Snakemake files mentioned above within the project structure.
+
+---------------------- TODO
 
 # Results
 
@@ -71,6 +71,3 @@ We are re-analyzing bulk RNA-seq data from [Corces et al. _Lineage-specific and 
 
 [[https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/cell_types_Azimuth_2023_summary.png|alt=enrichment analysis results]]
 
-
-
---- COMING SOON ---
