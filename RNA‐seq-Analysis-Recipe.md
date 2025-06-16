@@ -167,16 +167,18 @@ This approach identifies genes that are uniquely up- or down-regulated in a spec
 
 > [!NOTE]
 > **Checkpoint:** The directory `results/CorcesRNA/dea_limma/normCQN_OvA_cell_type/feature_lists/` contains 13 files (e.g., `Mono_featureScores_annot.csv`), one for each comparison/cell type, listing all genes with their associated statistics score for downstream enrichment analysis.
----
-# TODO
+
+### 4.7 • Biological Interpretation with [`enrichment_analysis`](https://github.com/epigen/enrichment_analysis)
+
+To characterize and understand the biological functions underlying our cell-type-specific gene signatures, we perform **enrichment analysis**. Using the ranked gene lists with statistic scores from the previous step, the `enrichment_analysis` module performs a pre-ranked Gene Set Enrichment Analysis (GSEA). We query the Azimuth and Reactome databases to confirm cell types and find biological processes or pathways that are significantly enriched among the differential genes for each cell type.
+
+The results are aggregated and visualized as a heatmap, showing the top enriched terms for each cell type comparison. This provides a high-level biological interpretation of what differentiates or unites cell types.
 
 
+Azimuth 2023            |  Reactome
+:-------------------------:|:-------------------------:
+![Enrichment analysis summary using the Azimuth database](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/cell_types_Azimuth_2023_summary.png)|![Enrichment analysis summary using the Reactome database](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/cell_types_ReactomePathways_summary.png)
 
-
-
-
-
-
-
-[[https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/cell_types_Azimuth_2023_summary.png|alt=enrichment analysis results]]
+> [!NOTE]
+> **Checkpoint:** Summary plots and tables are available in `results/CorcesRNA/enrichment_analysis/cell_types/`. The enrichment results are biologically plausible and align with the known functions of the hematopoietic cell types.
 
