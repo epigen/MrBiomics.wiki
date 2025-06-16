@@ -107,6 +107,32 @@ This visualization serves as a critical sanity check. For example, we expect to 
 > [!NOTE]
 > **Checkpoint:** The directory `results/CorcesRNA/genome_tracks/tracks/` contains PDF/PNG images for all 22 marker genes. Visual inspection confirms that expression patterns align with known hematopoietic biology.
 
+### 4.4 • Normalization and Integration with `spilterlize_integrate`
+
+Raw counts require normalization to account for technical artifacts like library size or gene length/GC-content. The `spilterlize_integrate` module is used for this crucial pre-processing step. A **confounding factor analysis (CFA)** reveals a significant association between Principal Component 1 (PC1) and sample **GC content**.
+
+To address this, we apply **Conditional Quantile Normalization (CQN)**, a method specifically designed to correct for both GC content and gene length biases. After CQN, we use `limma`'s `removeBatchEffect` function to integrate the data, modeling `cell_type` as the variable of interest and removing the `donor` effect as an unwanted batch covariate. The post-integration CFA confirms that `cell_type` is now the dominant source of variation.
+
+> [!TIP]
+> **Why CQN?** Standard normalization methods like CPM or TMM correct for library size but not for feature-specific biases. The CFA plot clearly showed a GC-content bias, which can lead to false positives. CQN addresses this directly, leading to a cleaner signal for biological discovery.
+
+
+**Confounding Factor Analysis (CFA)**
+
+`filtered`            |  `normCQN` |  `normCQN_integrated`
+:-------------------------:|:-------------------------:|:-------------------------:
+![CFA post filtering](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/filtered_CFA.png)  |  ![CFA post normCQN](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_CFA.png)|  ![CFA post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_CFA.png)
+
+**Diagnostic reports**
+
+`filtered`            |  `normCQN` |  `normCQN_integrated`
+:-------------------------:|:-------------------------:|:-------------------------:
+![Diagnostics post filtering](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/filtered.png)  |  ![Diagnostics post normCQN](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN.png)|  ![Diagnostics post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated.png)
+
+> [!NOTE]
+> **Checkpoint:** All configured processing step result files in `results/CorcesRNA/spilterlize_integrate/all/` have been generated. The associated diagnostic plots show that sample distributions are well-aligned and that confounding factors, such as the `GC-content` or `donor` effect have been successfully mitigated.
+
+
 ---
 # TODO
 
