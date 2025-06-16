@@ -182,3 +182,8 @@ Azimuth 2023            |  Reactome
 > [!NOTE]
 > **Checkpoint:** Summary plots and tables are available in `results/CorcesRNA/enrichment_analysis/cell_types/`. The enrichment results are biologically plausible and align with the known functions of the hematopoietic cell types.
 
+
+***
+TODO
+
+![Crossprediction graph reconstruction of human hematopoietic lineage](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/crossprediction_graph.png)
