@@ -66,7 +66,7 @@ The main components are:
 This section details each stage of the analysis, explaining the methods, key decisions, and results.
 We are re-analyzing bulk RNA-seq data from [Corces et al. _Lineage-specific and single-cell chromatin accessibility charts human hematopoiesis and leukemia evolution._ (2016) Nature Genetics](https://doi.org/10.1038/ng.3646) containing 49 healthy donor samples across 13 cell types of human hematopoiesis.
 
-![Figure 1 from Corces et al.](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fng.3646/MediaObjects/41588_2016_Article_BFng3646_Fig1_HTML.jpg)*Figure 1 from [Corces et al.]((https://doi.org/10.1038/ng.3646)) introducing the data*
+![Figure 1 from Corces et al.](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fng.3646/MediaObjects/41588_2016_Article_BFng3646_Fig1_HTML.jpg)*Figure 1 from [Corces et al.](https://doi.org/10.1038/ng.3646) introducing the data*
 
 ### 4.1 • Data Acquisition with [`fetch_ngs`](https://github.com/epigen/fetch_ngs)
 
