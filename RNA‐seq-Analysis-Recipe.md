@@ -68,7 +68,7 @@ We are re-analyzing bulk RNA-seq data from [Corces et al. _Lineage-specific and 
 
 ![Figure 1 from Corces et al.](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fng.3646/MediaObjects/41588_2016_Article_BFng3646_Fig1_HTML.jpg)*Figure 1 from [Corces et al.]((https://doi.org/10.1038/ng.3646)) introducing the data*
 
-### 4.1 • Data Acquisition with `fetch_ngs`
+### 4.1 • Data Acquisition with [`fetch_ngs`](https://github.com/epigen/fetch_ngs)
 
 We begin by downloading the raw sequencing data for the `CorcesRNA` project from the Gene Expression Omnibus (GEO) under accession [GSE74246 SuperSeries for **unstranded** RNA](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74246). We fetch the metadata for all samples in the SuperSeries but selectively download only the 49 runs corresponding to healthy donors, excluding leukemia samples. The data is downloaded and converted to the unaligned BAM (uBAM) format.
 
@@ -89,7 +89,7 @@ SRR2753109.100  77      *       0       0       *       *       0       0       
 > [!NOTE]
 > **Checkpoint:** The `results/CorcesRNA/fetch_ngs/` directory contains 48 subdirectories, each with a `*.bam` file. The sample `SRR2753109` is absent from the final sample annotation file and results used in the next step.
 
-### 4.2 • Read Alignment and Quantification with `rnaseq_pipeline`
+### 4.2 • Read Alignment and Quantification with [`rnaseq_pipeline`](https://github.com/epigen/rnaseq_pipeline)
 
 Using the 48 uBAM files, we quantify gene expression. The `rnaseq_pipeline` module aligns the reads to the human genome (**GRCh38**) using the **STAR aligner** and quantifies read counts per gene. This process generates a **count matrix** (genes × samples), which is the primary input for all subsequent analyses. It also produces comprehensive gene and sample annotation files enriched with QC metrics.
 
@@ -98,8 +98,13 @@ A **MultiQC report** is generated, aggregating QC metrics from all tools. Given 
 > [!NOTE]
 > **Checkpoint:** The `results/CorcesRNA/rnaseq_pipeline/counts/` directory contains three key files: `counts.csv`, `sample_annotation.csv`, and `gene_annotation.csv`. The MultiQC report in `results/CorcesRNA/rnaseq_pipeline/report/` shows consistent, high-quality metrics across all 48 samples.
 
+### 4.3 • Visual Quality Control with [`genome_tracks`](https://github.com/epigen/genome_tracks)
 
+For an intuitive quality check, we visualize the aligned data as genome browser tracks. We use the `genome_tracks` module to generate coverage plots for **22 known hematopoietic marker genes** (e.g., *CD34* for stem cells, *MS4A1*-*CD20*-for B-cells). Samples are grouped by cell type, so all replicates for a given cell type are merged into a single track.
 
+This visualization serves as a critical sanity check. For example, we expect to see high signal for the *MS4A1* gene in the Bcell track and low signal elsewhere. Confirming these known patterns gives us confidence in the cell type labels and the overall quality of our data.
+
+![...](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/MS4A1.pdf)*...*
 
 ---
 # TODO
