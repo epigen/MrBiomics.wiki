@@ -106,6 +106,9 @@ This visualization serves as a critical sanity check. For example, we expect to 
 
 ![...](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/MS4A1.pdf)*...*
 
+> [!NOTE]
+> **Checkpoint:** The directory `results/CorcesRNA/genome_tracks/tracks/` contains PDF/PNG images for all 22 marker genes. Visual inspection confirms that expression patterns align with known hematopoietic biology.
+
 ---
 # TODO
 
