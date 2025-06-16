@@ -142,13 +142,13 @@ The resulting plots show that samples cluster cleanly by their annotated **cell 
 
 `normCQN_integrated`            |  `normCQN_integrated_HVF`
 :-------------------------:|:-------------------------:
-![PCA of post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_cell_types_PCA.png)|![PCA of post normCQN+integration+HVF](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_HVF_cell_types_PCA.png)
+![PCA of post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_PCA.png)|![PCA of post normCQN+integration+HVF](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_HVF_PCA.png)
 
 **Uniform Manifold Approximation and Projection (UMAP)**
 
 `normCQN_integrated`            |  `normCQN_integrated_HVF`
 :-------------------------:|:-------------------------:
-![UMAP of post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_cell_types_UMAP.png)|![UMAP of post normCQN+integration+HVF](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_HVF_cell_types_UMAP.png)
+![UMAP of post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_UMAP.png)|![UMAP of post normCQN+integration+HVF](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_HVF_UMAP.png)
 
 > [!NOTE]
 > **Checkpoint:** Interactive HTML plots in `results/CorcesRNA/unsupervised_analysis/normCQN_integrated{_HVF}/{PCA|UMAP}/plots/` allow for exploration of the UMAP/PCA embeddings. The clustering of samples by `cell_type` is visually evident.
