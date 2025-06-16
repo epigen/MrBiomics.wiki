@@ -163,9 +163,7 @@ To find cell-type-specific gene signatures, we perform a **One-vs-All (OvA)** di
 
 This approach identifies genes that are uniquely up- or down-regulated in a specific cell type relative to the rest of the hematopoietic system. The results are visualized as **volcano plots** per cell type or **heatmaps** across all cell types, where we can confirm that known marker genes are among the top hits for their respective cell types.
 
-Volcano plot for **Monocytes**            |  Heatmap across cell types
-:-------------------------:|:-------------------------:
-![Volcano plot Mono](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/Mono_adjp.png)|![Heatmap across cell types](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/markerGenes.png)
+![Heatmap across cell types](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/markerGenes.png) *Heatmap of marker genes' DEA statistics across cell types (asterisks indicate statistical significance)*
 
 > [!NOTE]
 > **Checkpoint:** The directory `results/CorcesRNA/dea_limma/normCQN_OvA_cell_type/feature_lists/` contains 13 files (e.g., `Mono_featureScores_annot.csv`), one for each comparison/cell type, listing all genes with their associated statistics score for downstream enrichment analysis.
