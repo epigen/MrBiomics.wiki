@@ -153,7 +153,7 @@ The resulting plots show that samples cluster cleanly by their annotated **cell 
 > [!NOTE]
 > **Checkpoint:** Interactive HTML plots in `results/CorcesRNA/unsupervised_analysis/normCQN_integrated{_HVF}/{PCA|UMAP}/plots/` allow for exploration of the UMAP/PCA embeddings. The clustering of samples by `cell_type` is visually evident.
 
-### 4.6 • Differential Expression with [`dea_limma`]()
+### 4.6 • Differential Expression with [`dea_limma`](https://github.com/epigen/dea_limma)
 
 To find cell-type-specific gene signatures, we perform a **One-vs-All (OvA)** differential expression analysis using the `dea_limma` module. For each of the 13 cell types, we compare it against the average of all other cell types. This is achieved automatically by the module using `limma`'s contrast functionality based on the linear model `~ 0 + cell_type + donor`. As we want to use the `CQN` normalized data as input to our modeling, i.e., where we previously removed technical artifacts, we leverage `limma`'s `trend` workflow.
 
