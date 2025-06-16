@@ -107,7 +107,7 @@ This visualization serves as a critical sanity check. For example, we expect to 
 > [!NOTE]
 > **Checkpoint:** The directory `results/CorcesRNA/genome_tracks/tracks/` contains PDF/PNG images for all 22 marker genes. Visual inspection confirms that expression patterns align with known hematopoietic biology.
 
-### 4.4 • Normalization and Integration with `spilterlize_integrate`
+### 4.4 • Normalization and Integration with [`spilterlize_integrate`](https://github.com/epigen/spilterlize_integrate)
 
 Raw counts require normalization to account for technical artifacts like library size or gene length/GC-content. The `spilterlize_integrate` module is used for this crucial pre-processing step. A **confounding factor analysis (CFA)** reveals a significant association between Principal Component 1 (PC1) and sample **GC content**.
 
@@ -131,6 +131,27 @@ To address this, we apply **Conditional Quantile Normalization (CQN)**, a method
 
 > [!NOTE]
 > **Checkpoint:** All configured processing step result files in `results/CorcesRNA/spilterlize_integrate/all/` have been generated. The associated diagnostic plots show that sample distributions are well-aligned and that confounding factors, such as the `GC-content` or `donor` effect have been successfully mitigated.
+
+### 4.5 • Exploratory Data Analysis with [`unsupervised_analysis`](https://github.com/epigen/unsupervised_analysis)
+
+With a clean, normalized data matrix, we use the `unsupervised_analysis` module to explore its structure. **Principal Component Analysis (PCA)** and **Uniform Manifold Approximation and Projection (UMAP)** are applied to visualize the relationships between samples.
+
+The resulting plots show that samples cluster cleanly by their annotated **cell type**. We observe that progenitor cells (e.g., HSC, MPP, LMPP) cluster closely together, while more differentiated cell types (e.g., Erythrocytes, B-cells) form distinct, separate groups. This confirms that our processing has preserved the underlying biological structure. For efficiency in later steps, we have also generated in the previous step a dataset containing only the top 10% **highly variable features (HVFs)**, which sufficiently captures the cell type characteristics.
+
+**Principal Component Analysis (PCA)**
+
+`normCQN_integrated`            |  `normCQN_integrated_HVF`
+:-------------------------:|:-------------------------:
+![PCA of post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_cell_types_PCA.png)|![PCA of post normCQN+integration+HVF](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_HVF_cell_types_PCA.png)
+
+**Uniform Manifold Approximation and Projection (UMAP)**
+
+`normCQN_integrated`            |  `normCQN_integrated_HVF`
+:-------------------------:|:-------------------------:
+![UMAP of post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_cell_types_UMAP.png)|![UMAP of post normCQN+integration+HVF](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_HVF_cell_types_UMAP.png)
+
+> [!NOTE]
+> **Checkpoint:** Interactive HTML plots in `results/CorcesRNA/unsupervised_analysis/normCQN_integrated{_HVF}/{PCA|UMAP}/plots/` allow for exploration of the UMAP/PCA embeddings. The clustering of samples by `cell_type` is visually evident.
 
 
 ---
