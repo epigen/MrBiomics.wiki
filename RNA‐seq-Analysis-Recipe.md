@@ -100,9 +100,13 @@ A **MultiQC report** is generated, aggregating QC metrics from all tools. Given 
 
 ### 4.3 • Visual Quality Control with [`genome_tracks`](https://github.com/epigen/genome_tracks)
 
-For an intuitive quality check, we visualize the aligned data as genome browser tracks. We use the `genome_tracks` module to generate coverage plots for **22 known hematopoietic marker genes** (e.g., *CD34* for stem cells, *MS4A1*-*CD20*-for B-cells). Samples are grouped by cell type, so all replicates for a given cell type are merged into a single track.
+For an intuitive quality check, we visualize the aligned data as genome browser tracks. We use the `genome_tracks` module to generate coverage plots for **22 known hematopoietic marker genes** (e.g., *CD34* for stem cells, *MS4A1*-aka *CD20*-for B-cells). Samples are grouped by cell type, so all replicates for a given cell type are merged into a single track.
 
 This visualization serves as a critical sanity check. For example, we expect to see high signal for the [*MS4A1* gene in the Bcell track](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/MS4A1.pdf) and low signal elsewhere. Confirming these known patterns gives us confidence in the cell type labels and the overall quality of our data.
+
+CD34            |  MS4A1 |  CD4
+:-------------------------:|:-------------------------:|:-------------------------:
+![CD34 genome track](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/CD34.svg)  |  ![MS4A1 genome track](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/MS4A1.svg)|  ![CD4 genome track](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/CD4.svg)
 
 > [!NOTE]
 > **Checkpoint:** The directory `results/CorcesRNA/genome_tracks/tracks/` contains PDF/PNG images for all 22 marker genes. Visual inspection confirms that expression patterns align with known hematopoietic biology.
