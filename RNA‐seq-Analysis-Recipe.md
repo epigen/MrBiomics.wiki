@@ -86,7 +86,8 @@ SRR2753109.100  77      *       0       0       *       *       0       0       
 > [!CAUTION]
 > **Why:** Starting with high-quality data is non-negotiable. The `fetch_ngs` module allows us to programmatically acquire data, but manual inspection of initial QC reports is essential to catch problematic samples like `SRR2753109` early, preventing them from compromising downstream results.
 
-
+> [!NOTE]
+> **Checkpoint:** The `results/CorcesRNA/fetch_ngs/` directory contains 48 subdirectories, each with a `*.bam` file. The sample `SRR2753109` is absent from the final sample annotation file and results used in the next step.
 
 
 
