@@ -89,7 +89,20 @@ SRR2753109.100  77      *       0       0       *       *       0       0       
 > [!NOTE]
 > **Checkpoint:** The `results/CorcesRNA/fetch_ngs/` directory contains 48 subdirectories, each with a `*.bam` file. The sample `SRR2753109` is absent from the final sample annotation file and results used in the next step.
 
+### 4.2 • Read Alignment and Quantification with `rnaseq_pipeline`
 
+Using the 48 uBAM files, we quantify gene expression. The `rnaseq_pipeline` module aligns the reads to the human genome (**GRCh38**) using the **STAR aligner** and quantifies read counts per gene. This process generates a **count matrix** (genes × samples), which is the primary input for all subsequent analyses. It also produces comprehensive gene and sample annotation files enriched with QC metrics.
+
+A **MultiQC report** is generated, aggregating QC metrics from all tools. Given that this is a re-analysis of a published, high-quality dataset, all 48 samples pass our [standard QC thresholds](https://github.com/epigen/rnaseq_pipeline?tab=readme-ov-file#-quality-control) (e.g., >70% alignment rate, >10M mapped reads), so no further samples are removed.
+
+> [!NOTE]
+> **Checkpoint:** The `results/CorcesRNA/rnaseq_pipeline/counts/` directory contains three key files: `counts.csv`, `sample_annotation.csv`, and `gene_annotation.csv`. The MultiQC report in `results/CorcesRNA/rnaseq_pipeline/report/` shows consistent, high-quality metrics across all 48 samples.
+
+
+
+
+---
+# TODO
 
 
 
