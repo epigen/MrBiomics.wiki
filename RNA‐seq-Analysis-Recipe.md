@@ -61,13 +61,42 @@ The main components are:
 > [!NOTE]
 > **Checkpoint:** You have located all the configuration, annotation and Snakemake files mentioned above within the project structure.
 
----------------------- TODO
+## 4 • Step-by-Step Tutorial & Results
 
-# Results
-
+This section details each stage of the analysis, explaining the methods, key decisions, and results.
 We are re-analyzing bulk RNA-seq data from [Corces et al. _Lineage-specific and single-cell chromatin accessibility charts human hematopoiesis and leukemia evolution._ (2016) Nature Genetics](https://doi.org/10.1038/ng.3646) containing 49 healthy donor samples across 13 cell types of human hematopoiesis.
 
-[GSE74246 SuperSeries for **unstranded** RNA](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74246)
+![Figure 1 from Corces et al.](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fng.3646/MediaObjects/41588_2016_Article_BFng3646_Fig1_HTML.jpg)*Figure 1 from [Corces et al.]((https://doi.org/10.1038/ng.3646)) introducing the data*
+
+### 4.1 • Data Acquisition with `fetch_ngs`
+
+We begin by downloading the raw sequencing data for the `CorcesRNA` project from the Gene Expression Omnibus (GEO) under accession [GSE74246 SuperSeries for **unstranded** RNA](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74246). We fetch the metadata for all samples in the SuperSeries but selectively download only the 49 runs corresponding to healthy donors, excluding leukemia samples. The data is downloaded and converted to the unaligned BAM (uBAM) format.
+
+During initial quality control, we identified and removed sample `Mono_7256` (**SRR2753109**) because all its reads had a quality score of 0 and would have been filtered out by `fastp` in the next step. This leaves a final dataset of **48 high-quality samples** for downstream analysis.
+
+```
+→ samtools view results/CorcesRNA/fetch_ngs/SRR2753109/SRR2753109.bam | head -n 5
+SRR2753109.1    77      *       0       0       *       *       0       0       AGCTCNCCCCCCACTACNTAAAAAATCCCATACATATACCTGCCCCCCTCACACCCAATTGGCCNNCTCTATCGNC !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!    RG:Z:A
+SRR2753109.1    141     *       0       0       *       *       0       0       NNNNNNNNNNNNNNNNNNNNNNNNNNNCTTNN        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!     RG:Z:A
+SRR2753109.10   77      *       0       0       *       *       0       0       AACTTNTTCCGTTGGTCAAGTTATTGGATCAATTGAGTATAGTAGTTCGCTTTGACTGGTGAAGTCTTAGCATGT  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!     RG:Z:A
+SRR2753109.10   141     *       0       0       *       *       0       0       NNNNNTANANNNNACNAGTGANNNNGNCCTGCNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!    RG:Z:A
+SRR2753109.100  77      *       0       0       *       *       0       0       CCAATTACACAAATAAAGTATAGGCGAAAGAAATTGAAACCTGGGGCAAAAGATTTAGTACCGCATGGTAAAGATG !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!    RG:Z:A
+```
+
+> [!CAUTION]
+> **Why:** Starting with high-quality data is non-negotiable. The `fetch_ngs` module allows us to programmatically acquire data, but manual inspection of initial QC reports is essential to catch problematic samples like `SRR2753109` early, preventing them from compromising downstream results.
+
+
+
+
+
+
+
+
+
+
+
+
 
 [[https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/cell_types_Azimuth_2023_summary.png|alt=enrichment analysis results]]
 
