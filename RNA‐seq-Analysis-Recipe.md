@@ -198,3 +198,32 @@ The script employs a **Leave-One-Group-Out (LOGO)** cross-prediction strategy to
 </div>
 
 We also leveraged the interpretability of logistic regression to identify the top five most positive predictive features (in this case, genes) for every cell type (not shown). 
+
+> [!NOTE]
+> **Checkpoint:** An adjacency matrix is saved to `results/CorcesRNA/special_analyses/crossprediction/adjacency_matrix.csv`. When visualized, the resulting graph refelcts the hierarchy of the human hematopieitic lineage.
+
+## 5 • Common Pitfalls
+
+Even with a robust workflow, several issues can arise. Awareness of these potential problems can save significant time and prevent incorrect conclusions.
+
+*   **Poor Data Quality:** As seen with sample `SRR2753109`, low-quality reads can severely impact results. **Always** perform initial QC and remove outlier samples before proceeding with downstream analysis.
+*   **Resource Management:** This analysis requires significant computational resources (~600GB disk space, ~3 hours on an HPC). Ensure adequate resources are available before starting. Running out of disk space mid-workflow can lead to downstream problems.
+*   **Incorrect Normalization or Model:** Choosing the wrong normalization method or model can fail to remove technical artifacts or, worse, remove real biological signal. The **confounding factor analysis** is a critical diagnostic for choosing an appropriate method like CQN.
+*   **Limitation of ML interpretation:** The lineage reconstruction demonstrates how easy it is to build your custom analyses on top of a modular workflow , but its simple interpretability approach has limitations. We identify genes that are positive predictors but will miss genes whose importance lies in being absent or down-regulated.
+
+> [!NOTE]
+> **Checkpoint:** Before starting a new analysis, verify data quality, resource availability, and critically question the rationale of your analysis choices.
+
+## 6 • Frequently Asked Questions (FAQ)
+
+This section provides answers to common questions.
+
+*   **Why was Conditional Quantile Normalization (CQN) used?**
+    Our confounding factor analysis showed a strong correlation between gene expression and GC content. CQN is specifically designed to correct for such feature-level biases, in addition to library size, providing a more accurate representation of biological variation.
+
+*   **What is the purpose of the One-vs-All (OvA) differential analysis?**
+    The OvA strategy is ideal for finding a unique signature for each group in a multi-class experiment. By comparing each cell type to the average of all others, we identify genes that make that cell type distinct within the context of the entire system.
+
+*   **Why was the `donor` variable included in the `limma` model?**
+    The data comes from multiple human donors, which can introduce biological and technical variability (a "batch effect"). Including `donor` in the model (`~ 0 + cell_type + donor`) allows `limma` to estimate and account for this variability, increasing the statistical power to detect differences between cell types.
+
