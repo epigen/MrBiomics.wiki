@@ -163,7 +163,10 @@ To find cell-type-specific gene signatures, we perform a **One-vs-All (OvA)** di
 
 This approach identifies genes that are uniquely up- or down-regulated in a specific cell type relative to the rest of the hematopoietic system. The results are visualized as **volcano plots** per cell type or **heatmaps** across all cell types, where we can confirm that known marker genes are among the top hits for their respective cell types.
 
-![Heatmap across cell types](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/markerGenes.png) *Heatmap of marker genes' DEA statistics across cell types (asterisks indicate statistical significance)*
+<div align="center">
+  <img src="https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesRNA/markerGenes.png" alt="Heatmap of marker genes' DEA statistics across cell types" width="500"/>
+<p><em>Heatmap of marker genes' DEA statistics across cell types (asterisks indicate statistical significance)</em></p>
+</div>
 
 > [!NOTE]
 > **Checkpoint:** The directory `results/CorcesRNA/dea_limma/normCQN_OvA_cell_type/feature_lists/` contains 13 files (e.g., `Mono_featureScores_annot.csv`), one for each comparison/cell type, listing all genes with their associated statistics score for downstream enrichment analysis.
@@ -182,8 +185,16 @@ Azimuth 2023            |  Reactome
 > [!NOTE]
 > **Checkpoint:** Summary plots and tables are available in `results/CorcesRNA/enrichment_analysis/cell_types/`. The enrichment results are biologically plausible and align with the known functions of the hematopoietic cell types.
 
+### 4.8 • Custom Analysis: Computational Lineage Reconstruction
 
-***
-TODO
 
-![Crossprediction graph reconstruction of human hematopoietic lineage](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/crossprediction_graph.png)
+Finally, to demonstrate the power of adding custom logic to a modular workflow, we perform a machine learning-based lineage reconstruction. We use a custom Python script ([`crossprediction.py`](https://github.com/epigen/MrBiomics/blob/main/workflow/scripts/crossprediction.py)) that trains a **logistic regression classifier** for each cell type on the normalized and integrated highly variable feature dataset `normCQN_integrated_HVF`.
+
+The script employs a **Leave-One-Group-Out (LOGO)** cross-prediction strategy to identiify similarities between groups: to predict relationships for one cell type, it is held out, and a model is trained on all other cell types. The prediction probabilities of the held-out samples are aggregated into a similarity matrix. This matrix, when visualized as a graph, computationally reconstructs the human hematopoietic lineage, closely matching the known biological hierarchy.
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesRNA/crossprediction_graph.png" alt="Crossprediction graph reconstruction of human hematopoietic lineage" width="500"/>
+<p><em>Crossprediction graph reconstruction of human hematopoietic lineage by similarity</em></p>
+</div>
+
+We also leveraged the interpretability of logistic regression to identify the top five most positive predictive features (in this case, genes) for every cell type (not shown). 
