@@ -227,3 +227,5 @@ This section provides answers to common questions.
 *   **Why was the `donor` variable included in the `limma` model?**
     The data comes from multiple human donors, which can introduce biological and technical variability (a "batch effect"). Including `donor` in the model (`~ 0 + cell_type + donor`) allows `limma` to estimate and account for this variability, increasing the statistical power to detect differences between cell types.
 
+> [!IMPORTANT]  
+> Feedback, questions, or comments are very welcome, you can reach me via [LinkedIn](https://www.linkedin.com/in/stephan-reichl/).
