@@ -181,9 +181,9 @@ This approach identifies genes that are uniquely up- or down-regulated in a spec
 
 ### 4.7 • Biological Interpretation with [`enrichment_analysis`](https://github.com/epigen/enrichment_analysis)
 
-To characterize and understand the biological functions underlying our cell-type-specific gene signatures, we perform **enrichment analysis**. Using the ranked gene lists with statistic scores from the previous step, the `enrichment_analysis` module performs a pre-ranked Gene Set Enrichment Analysis (GSEA). We query the Azimuth and Reactome databases to confirm cell types and find biological processes or pathways that are significantly enriched among the differential genes for each cell type.
+To characterize and understand the biological functions underlying our cell-type-specific gene signatures, we perform **enrichment analysis**. Using the ranked gene lists with statistics scores from the previous step, the `enrichment_analysis` module performs a pre-ranked Gene Set Enrichment Analysis (GSEA). We query the Azimuth and Reactome databases to confirm cell type specificity and find biological processes or pathways that are significantly enriched among the differential genes for each cell type.
 
-The results are aggregated and visualized as a heatmap, showing the top enriched terms for each cell type comparison. This provides a high-level biological interpretation of what differentiates or unites cell types.
+The results are aggregated and visualized as a bubble-heatmap, showing the top enriched terms for each cell type comparison. This provides a high-level biological interpretation of what differentiates or unites cell types.
 
 
 Azimuth 2023            |  Reactome
@@ -191,24 +191,25 @@ Azimuth 2023            |  Reactome
 ![Enrichment analysis summary using the Azimuth database](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/cell_types_Azimuth_2023_summary.png)|![Enrichment analysis summary using the Reactome database](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/cell_types_ReactomePathways_summary.png)
 
 > [!NOTE]
-> **Checkpoint:** Summary plots and tables are available in `results/CorcesRNA/enrichment_analysis/cell_types/`. The enrichment results are biologically plausible and align with the known functions of the hematopoietic cell types.
+> **Checkpoint:** Summary plots and tables are available in `results/CorcesRNA/enrichment_analysis/cell_types/`. The enrichment results are biologically plausible and align with the known functions of hematopoietic cell types.
 
 ### 4.8 • Custom Analysis: Computational Lineage Reconstruction
 
+Finally, to demonstrate the power of adding custom code to a modular workflow, we perform machine learning-based lineage reconstruction. We use a custom Python script ([`crossprediction.py`](https://github.com/epigen/MrBiomics/blob/main/workflow/scripts/crossprediction.py)) that trains a multinomial **logistic regression classifier** with elastic-net regularization for each cell type on the normalized and integrated highly variable feature dataset `normCQN_integrated_HVF`.
 
-Finally, to demonstrate the power of adding custom logic to a modular workflow, we perform a machine learning-based lineage reconstruction. We use a custom Python script ([`crossprediction.py`](https://github.com/epigen/MrBiomics/blob/main/workflow/scripts/crossprediction.py)) that trains a **logistic regression classifier** for each cell type on the normalized and integrated highly variable feature dataset `normCQN_integrated_HVF`.
-
-The script employs a **Leave-One-Group-Out (LOGO)** cross-prediction strategy to identiify similarities between groups: to predict relationships for one cell type, it is held out, and a model is trained on all other cell types. The prediction probabilities of the held-out samples are aggregated into a similarity matrix. This matrix, when visualized as a graph, computationally reconstructs the human hematopoietic lineage, closely matching the known biological hierarchy.
+The script employs a **Leave-One-Group-Out (LOGO)** cross-prediction strategy to identify similarities between groups: to predict relationships for one cell type, it is held out, and a model is trained on all other cell types. The prediction probabilities of the held-out samples are aggregated into a similarity matrix. This (adjacency) matrix, when visualized as a graph, computationally reconstructs the human hematopoietic lineage, closely matching the known biological hierarchy.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesRNA/crossprediction_graph.png" alt="Crossprediction graph reconstruction of human hematopoietic lineage" width="500"/>
 <p><em>Crossprediction graph reconstruction of human hematopoietic lineage by similarity</em></p>
 </div>
 
-We also leveraged the interpretability of logistic regression to identify the top five most positive predictive features (in this case, genes) for every cell type (not shown). 
+We also leveraged the interpretability of logistic regression to identify the top five most positive predictive features (in this case, genes) for every cell type.
+
+TODO: add table here
 
 > [!NOTE]
-> **Checkpoint:** An adjacency matrix is saved to `results/CorcesRNA/special_analyses/crossprediction/adjacency_matrix.csv`. When visualized, the resulting graph refelcts the hierarchy of the human hematopieitic lineage.
+> **Checkpoint:** The adjacency matrix is saved to `results/CorcesRNA/special_analyses/crossprediction/adjacency_matrix.csv`. When visualized, the resulting graph largely reflects the hierarchy of the human hematopoietic lineage.
 
 ## 5 • Common Pitfalls
 
@@ -216,8 +217,8 @@ Even with a robust workflow, several issues can arise. Awareness of these potent
 
 *   **Poor Data Quality:** As seen with sample `SRR2753109`, low-quality reads can severely impact results. **Always** perform initial QC and remove outlier samples before proceeding with downstream analysis.
 *   **Resource Management:** This analysis requires significant computational resources (~600GB disk space, ~3 hours on an HPC). Ensure adequate resources are available before starting. Running out of disk space mid-workflow can lead to downstream problems.
-*   **Incorrect Normalization or Model:** Choosing the wrong normalization method or model can fail to remove technical artifacts or, worse, remove real biological signal. The **confounding factor analysis** is a critical diagnostic for choosing an appropriate method like CQN.
-*   **Limitation of ML interpretation:** The lineage reconstruction demonstrates how easy it is to build your custom analyses on top of a modular workflow , but its simple interpretability approach has limitations. We identify genes that are positive predictors but will miss genes whose importance lies in being absent or down-regulated.
+*   **Incorrect Normalization or Model:** Choosing the wrong normalization method or model can fail to remove technical artifacts or worse, remove real biological signal. The **confounding factor analysis** is a critical diagnostic for choosing an appropriate method like CQN and inform the modeling approach.
+*   **Limitation of ML interpretation:** The computational lineage reconstruction demonstrates how easy it is to build your custom analyses on top of a modular workflow, but its simple interpretability approach has limitations. We identify genes that are positive predictors but will miss genes whose importance lies in being absent or down-regulated.
 
 > [!NOTE]
 > **Checkpoint:** Before starting a new analysis, verify data quality, resource availability, and critically question the rationale of your analysis choices.
@@ -227,9 +228,9 @@ Even with a robust workflow, several issues can arise. Awareness of these potent
 This section provides answers to common questions.
 
 *   **Why was Conditional Quantile Normalization (CQN) used?**
-    Our confounding factor analysis showed a strong correlation between gene expression and GC content. CQN is specifically designed to correct for such feature-level biases, in addition to library size, providing a more accurate representation of biological variation.
+    Our confounding factor analysis showed a significant association between gene expression and GC content. CQN is specifically designed to correct for such feature-level biases, in addition to library size, providing a more accurate representation of biological variation.
 
-*   **What is the purpose of the One-vs-All (OvA) differential analysis?**
+*   **What is the purpose of the One-vs-All (OvA) differential expression analysis?**
     The OvA strategy is ideal for finding a unique signature for each group in a multi-class experiment. By comparing each cell type to the average of all others, we identify genes that make that cell type distinct within the context of the entire system.
 
 *   **Why was the `donor` variable included in the `limma` model?**
