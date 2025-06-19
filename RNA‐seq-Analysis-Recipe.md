@@ -146,7 +146,7 @@ After CQN, we use `limma`'s `removeBatchEffect` function to integrate the data, 
 
 With a clean, normalized data matrix, we use the `unsupervised_analysis` module to explore its structure. **Principal Component Analysis (PCA)** and **Uniform Manifold Approximation and Projection (UMAP)** are applied to visualize the relationships between samples.
 
-The resulting plots show that samples cluster cleanly by their annotated **cell type**. We observe that progenitor cells (e.g., HSC, MPP, LMPP) cluster closely together, while more differentiated cell types (e.g., Erythrocytes, B-cells) form distinct, separate groups. This confirms that our processing has preserved the underlying biological structure. For efficiency in later steps, we have also generated in the previous step a dataset containing only the top 10% **highly variable features (HVFs)**, which sufficiently captures the cell type characteristics.
+The resulting plots show that samples cluster cleanly by their annotated **cell type**. We observe that progenitor cells (e.g., HSC, MPP) cluster closely together, while more differentiated cell types (e.g., Erythrocytes, B-cells) form distinct, separate groups. This confirms that our processing has preserved the underlying biological structure. For efficiency in later steps, we have also generated in the previous step a dataset containing only the top 10% **highly variable features (HVFs)**, which sufficiently capture the cell type characteristics.
 
 **Principal Component Analysis (PCA)**
 
@@ -160,14 +160,16 @@ The resulting plots show that samples cluster cleanly by their annotated **cell 
 :-------------------------:|:-------------------------:
 ![UMAP of post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_UMAP.png)|![UMAP of post normCQN+integration+HVF](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_HVF_UMAP.png)
 
+Having confirmed that the CQN normalized data provides the clearest biological signal, with samples clustering distinctly by cell type, we will use this dataset for the next step: identifying cell-type-specific gene signatures. The previously observed donor variability will be explicitly modeled as a covariate within the `limma` differential expression analysis.
+
 > [!NOTE]
-> **Checkpoint:** Interactive HTML plots in `results/CorcesRNA/unsupervised_analysis/normCQN_integrated{_HVF}/{PCA|UMAP}/plots/` allow for exploration of the UMAP/PCA embeddings. The clustering of samples by `cell_type` is visually evident.
+> **Checkpoint:** Interactive HTML plots in `results/CorcesRNA/unsupervised_analysis/normCQN_integrated{_HVF}/{PCA|UMAP}/plots/` allow for interactive exploration of the UMAP/PCA embeddings. The clustering of samples by `cell_type` is visually evident.
 
-### 4.6 • Differential Expression with [`dea_limma`](https://github.com/epigen/dea_limma)
+### 4.6 • Differential Expression Analysis with [`dea_limma`](https://github.com/epigen/dea_limma)
 
-To find cell-type-specific gene signatures, we perform a **One-vs-All (OvA)** differential expression analysis using the `dea_limma` module. For each of the 13 cell types, we compare it against the average of all other cell types. This is achieved automatically by the module using `limma`'s contrast functionality based on the linear model `~ 0 + cell_type + donor`. As we want to use the `CQN` normalized data as input to our modeling, i.e., where we previously removed technical artifacts, we leverage `limma`'s `trend` workflow.
+To find cell-type-specific gene signatures, we perform a **One-vs-All (OvA)** differential expression analysis using the `dea_limma` module. For each of the 13 cell types, we compare it against the average of all other cell types. This is achieved automatically by the module using `limma`'s contrast functionality based on the linear model `~ 0 + cell_type + donor`. As we want to use the `CQN` normalized data as input to our modeling, i.e., where we previously removed technical artifacts, we leverage the `limma-trend` workflow (instead of the `limma-voom` workflow for raw counts).
 
-This approach identifies genes that are uniquely up- or down-regulated in a specific cell type relative to the rest of the hematopoietic system. The results are visualized as **volcano plots** per cell type or **heatmaps** across all cell types, where we can confirm that known marker genes are among the top hits for their respective cell types.
+This approach identifies genes that are uniquely up- or down-regulated in a specific cell type relative to the rest of the hematopoietic system. The results are visualized as **volcano plots** per cell type or **heatmaps** across all cell types, where we can confirm that known marker genes are among the significantly differentially expressed genes for their respective cell types.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesRNA/markerGenes.png" alt="Heatmap of marker genes' DEA statistics across cell types" width="500"/>
