@@ -24,7 +24,7 @@ flowchart LR;
     spilterlize_integrate-->unsupervised_analysis;
     spilterlize_integrate-->dea_limma;
     dea_limma-->enrichment_analysis;
-    spilterlize_integrate-->reconstruct_lineage;
+    spilterlize_integrate-->crossprediction_analysis;
 ```
 
 We use the following modules and script:
@@ -65,7 +65,10 @@ The main components are:
 This section details each stage of the analysis, explaining the methods, key decisions, and results.
 We are re-analyzing bulk RNA-seq data from [Corces et al. _Lineage-specific and single-cell chromatin accessibility charts human hematopoiesis and leukemia evolution._ (2016) Nature Genetics](https://doi.org/10.1038/ng.3646) containing 49 healthy donor samples across 13 cell types of human hematopoiesis.
 
-![Figure 1 from Corces et al.](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fng.3646/MediaObjects/41588_2016_Article_BFng3646_Fig1_HTML.jpg)*Figure 1 from [Corces et al.](https://doi.org/10.1038/ng.3646) introducing the data*
+<div align="center">
+  <img src="https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fng.3646/MediaObjects/41588_2016_Article_BFng3646_Fig1_HTML.jpg" alt="Figure 1 from Corces et al." width="600"/>
+<p><em><strong>Figure 1</strong> from <a href="https://doi.org/10.1038/ng.3646">Corces et al.</a> introducing the dataset and underlying biology</em></p>
+</div>
 
 ### 4.1 • Data Acquisition with [`fetch_ngs`](https://github.com/epigen/fetch_ngs)
 
@@ -103,9 +106,12 @@ For an intuitive quality check, we visualize the aligned data as genome browser 
 
 This visualization serves as a critical sanity check. For example, we expect to see high signal for the *MS4A1* gene in the `Bcell` track and low signal elsewhere. Confirming these known patterns gives us confidence in the cell type labels and the overall quality of our data.
 
-CD34 (stem-ness)           |  MS4A1 (aka CD20; B cells) |  CD4 (CD4+ T cells)
-:-------------------------:|:-------------------------:|:-------------------------:
-![CD34 genome track](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/CD34.svg)  |  ![MS4A1 genome track](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/MS4A1.svg)|  ![CD4 genome track](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/CD4.svg)
+<div align="center"><strong>Genome browser tracks</strong></div>
+
+| *CD34* (stem-ness) | *MS4A1* (aka CD20; B cells) | 
+|:--:|:--:|
+|![CD34](https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesRNA/CD34.svg)|![MS4A1](https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesRNA/MS4A1.svg)|
+
 
 > [!NOTE]
 > **Checkpoint:** The directory `results/CorcesRNA/genome_tracks/tracks/` contains PDF/PNG images for all 22 marker genes. Visual inspection confirms that expression patterns align with known hematopoietic biology.
@@ -124,20 +130,20 @@ Our **confounding factor analysis (CFA)** reveals a significant association betw
 After CQN, we use `limma`'s `removeBatchEffect` function to integrate the data, modeling `cell_type` as the variable of interest and removing the `donor` effect as an unwanted batch covariate. The post-integration CFA confirms that `cell_type` is now the dominant source of variation.
 
 > [!IMPORTANT]
-> **Always inspect diagnostic plots after each step: **
+> **Always inspect diagnostic plots after each step:** 
 > After every data transformation—be it **splitting**, **filtering**, **normalization**, or **integration**—you **must** inspect the generated diagnostic plots in the report. Pay special attention to the **mean-variance plots**, **PCA plots**, and the **Confounding Factor Analysis (CFA)**. This is the only way to visually confirm the impact of each method and to make informed decisions for subsequent analyses.
 
-**Confounding Factor Analysis (CFA)**
+<div align="center"><strong>Confounding Factor Analysis (CFA)</strong></div>
 
-`filtered`            |  `normCQN` |  `normCQN_integrated`
-:-------------------------:|:-------------------------:|:-------------------------:
-![CFA post filtering](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/filtered_CFA.png)  |  ![CFA post normCQN](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_CFA.png)|  ![CFA post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_CFA.png)
+`filtered`            |  `normCQN_integrated`
+:-------------------------:|:-------------------------:
+![CFA post filtering](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/filtered_CFA.png)  | ![CFA post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_CFA.png)
 
-**Diagnostic reports**
+<div align="center"><strong>Diagnostic reports</strong></div>
 
-`filtered`            |  `normCQN` |  `normCQN_integrated`
-:-------------------------:|:-------------------------:|:-------------------------:
-![Diagnostics post filtering](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/filtered.png)  |  ![Diagnostics post normCQN](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN.png)|  ![Diagnostics post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated.png)
+`filtered`            |  `normCQN_integrated`
+:-------------------------:|:-------------------------:|
+![Diagnostics post filtering](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/filtered.png)  |  ![Diagnostics post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated.png)
 
 > [!NOTE]
 > **Checkpoint:** All configured processing step result files in `results/CorcesRNA/spilterlize_integrate/all/` have been generated. The associated diagnostic plots show that sample distributions are well-aligned and that confounding factors, such as the `GC-content` or `donor` effect have been successfully mitigated.
@@ -148,13 +154,13 @@ With a clean, normalized data matrix, we use the `unsupervised_analysis` module 
 
 The resulting plots show that samples cluster cleanly by their annotated **cell type**. We observe that progenitor cells (e.g., HSC, MPP) cluster closely together, while more differentiated cell types (e.g., Erythrocytes, B-cells) form distinct, separate groups. This confirms that our processing has preserved the underlying biological structure. For efficiency in later steps, we have also generated in the previous step a dataset containing only the top 10% **highly variable features (HVFs)**, which sufficiently capture the cell type characteristics.
 
-**Principal Component Analysis (PCA)**
+<div align="center"><strong>Principal Component Analysis (PCA)</strong></div>
 
 `normCQN_integrated`            |  `normCQN_integrated_HVF`
 :-------------------------:|:-------------------------:
 ![PCA of post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_PCA.png)|![PCA of post normCQN+integration+HVF](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/normCQN_integrated_HVF_PCA.png)
 
-**Uniform Manifold Approximation and Projection (UMAP)**
+<div align="center"><strong>Uniform Manifold Approximation and Projection (UMAP)</strong></div>
 
 `normCQN_integrated`            |  `normCQN_integrated_HVF`
 :-------------------------:|:-------------------------:
@@ -185,6 +191,7 @@ To characterize and understand the biological functions underlying our cell-type
 
 The results are aggregated and visualized as a bubble-heatmap, showing the top enriched terms for each cell type comparison. This provides a high-level biological interpretation of what differentiates or unites cell types.
 
+<div align="center"><strong>Enrichment analysis results</strong></div>
 
 Azimuth 2023            |  Reactome
 :-------------------------:|:-------------------------:
