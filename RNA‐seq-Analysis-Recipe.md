@@ -41,7 +41,6 @@ We use the following modules and script:
 > **Checkpoint:** You have reviewed the function of each module by visiting their respective GitHub pages. You should have a conceptual map of how raw data is transformed into biological insight.
 
 
-
 ## 3 • Code & Configuration
 
 A key advantage of this recipe is that it requires **no custom coding**. The entire analysis is orchestrated through Snakemake using pre-existing modules and one custom script, with all parameters controlled by simple configuration files. This approach ensures maximum reproducibility and accessibility for users with varying levels of expertise.
@@ -119,11 +118,14 @@ Gene filtering was applied using the default settings. A key diagnostic, the mea
 
 Our **confounding factor analysis (CFA)** reveals a significant association between Principal Component 1 (PC1) and sample **GC content**. To address this, we apply **Conditional Quantile Normalization (CQN)**, a method specifically designed to correct for both GC content and gene length biases. 
 
-After CQN, we use `limma`'s `removeBatchEffect` function to integrate the data, modeling `cell_type` as the variable of interest and removing the `donor` effect as an unwanted batch covariate. The post-integration CFA confirms that `cell_type` is now the dominant source of variation.
-
 > [!TIP]
 > **Why CQN?** Standard normalization methods like CPM or TMM correct for library size but not for feature-specific biases. The CFA plot clearly showed a GC-content bias, which can lead to false results. CQN addresses this directly, leading to a cleaner signal for biological discovery.
 
+After CQN, we use `limma`'s `removeBatchEffect` function to integrate the data, modeling `cell_type` as the variable of interest and removing the `donor` effect as an unwanted batch covariate. The post-integration CFA confirms that `cell_type` is now the dominant source of variation.
+
+> [!IMPORTANT]
+> **Always inspect diagnostic plots after each step: **
+> After every data transformation—be it **splitting**, **filtering**, **normalization**, or **integration**—you **must** inspect the generated diagnostic plots in the report. Pay special attention to the **mean-variance plots**, **PCA plots**, and the **Confounding Factor Analysis (CFA)**. This is the only way to visually confirm the impact of each method and to make informed decisions for subsequent analyses.
 
 **Confounding Factor Analysis (CFA)**
 
