@@ -70,9 +70,9 @@ We are re-analyzing bulk RNA-seq data from [Corces et al. _Lineage-specific and 
 
 ### 4.1 • Data Acquisition with [`fetch_ngs`](https://github.com/epigen/fetch_ngs)
 
-We begin by downloading the raw sequencing data for the `CorcesRNA` project from the Gene Expression Omnibus (GEO) under accession [GSE74246 SuperSeries for **unstranded** RNA](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74246). We fetch the metadata for all samples in the SuperSeries but selectively download only the 49 runs corresponding to healthy donors, excluding leukemia samples. The data is downloaded and converted to the unaligned BAM (uBAM) format.
+We begin by downloading the raw sequencing data for the `CorcesRNA` project from the Gene Expression Omnibus (GEO) under accession [GSE74246 SuperSeries for **unstranded** RNA](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74246). We first fetch the metadata for all samples in the SuperSeries (using the `metadata_only` feature) but selectively download only the 49 runs corresponding to healthy donors, excluding leukemia samples (i.e., configuring the selected samples based on the downloaded metadata). The data is downloaded and converted to unaligned BAM (uBAM) files.
 
-During initial quality control, we identified and removed sample `Mono_7256` (**SRR2753109**) because all its reads had a quality score of 0 and would have been filtered out by `fastp` in the next step. This leaves a final dataset of **48 high-quality samples** for downstream analysis.
+During initial quality control, we identified and removed sample `Mono_7256` (**SRR2753109**) because all its reads had a quality score of 0 and would have been filtered out by `fastp` during QC of the `rnaseq_pipeline` in the next step. This leaves a final dataset of **48 high-quality samples** for downstream analysis.
 
 ```
 → samtools view results/CorcesRNA/fetch_ngs/SRR2753109/SRR2753109.bam | head -n 5
@@ -91,7 +91,7 @@ SRR2753109.100  77      *       0       0       *       *       0       0       
 
 ### 4.2 • Read Alignment and Quantification with [`rnaseq_pipeline`](https://github.com/epigen/rnaseq_pipeline)
 
-Using the 48 uBAM files, we quantify gene expression. The `rnaseq_pipeline` module aligns the reads to the human genome (**GRCh38**) using the **STAR aligner** and quantifies read counts per gene. This process generates a **count matrix** (genes × samples), which is the primary input for all subsequent analyses. It also produces comprehensive gene and sample annotation files enriched with QC metrics.
+Using the generated metadata file and the 48 uBAM files, we quantify gene expression. The `rnaseq_pipeline` module aligns the reads to the human genome (**GRCh38**) using the **STAR aligner** and quantifies read counts per gene. This process generates a **count matrix** (genes × samples), which is the primary input for all subsequent analyses. It also produces comprehensive gene and sample annotation files enriched with QC metrics.
 
 A **MultiQC report** is generated, aggregating QC metrics from all tools. Given that this is a re-analysis of a published, high-quality dataset, all 48 samples pass our [standard QC thresholds](https://github.com/epigen/rnaseq_pipeline?tab=readme-ov-file#-quality-control) (e.g., >70% alignment rate, >10M mapped reads), so no further samples are removed.
 
@@ -111,14 +111,18 @@ CD34 (stem-ness)           |  MS4A1 (aka CD20; B cells) |  CD4 (CD4+ T cells)
 > [!NOTE]
 > **Checkpoint:** The directory `results/CorcesRNA/genome_tracks/tracks/` contains PDF/PNG images for all 22 marker genes. Visual inspection confirms that expression patterns align with known hematopoietic biology.
 
-### 4.4 • Normalization and Integration with [`spilterlize_integrate`](https://github.com/epigen/spilterlize_integrate)
+### 4.4 • Filtering, Normalization and Integration with [`spilterlize_integrate`](https://github.com/epigen/spilterlize_integrate)
 
-Raw counts require normalization to account for technical artifacts like library size or gene length/GC-content. The `spilterlize_integrate` module is used for this crucial pre-processing step. A **confounding factor analysis (CFA)** reveals a significant association between Principal Component 1 (PC1) and sample **GC content**.
+Raw counts require filtering of non-expressed genes, normalization to account for technical artifacts like library size or gene length/GC-content and integration to address potential batch effects. The `spilterlize_integrate` module is used for these crucial pre-processing steps. 
 
-To address this, we apply **Conditional Quantile Normalization (CQN)**, a method specifically designed to correct for both GC content and gene length biases. After CQN, we use `limma`'s `removeBatchEffect` function to integrate the data, modeling `cell_type` as the variable of interest and removing the `donor` effect as an unwanted batch covariate. The post-integration CFA confirms that `cell_type` is now the dominant source of variation.
+Gene filtering was applied using the default settings. A key diagnostic, the mean-variance plot, subsequently revealed no upward trend among lowly expressed genes, confirming that the filtering effectively removed noise prior to normalization, a critical prerequisite for reliable linear modeling downstream.
+
+Our **confounding factor analysis (CFA)** reveals a significant association between Principal Component 1 (PC1) and sample **GC content**. To address this, we apply **Conditional Quantile Normalization (CQN)**, a method specifically designed to correct for both GC content and gene length biases. 
+
+After CQN, we use `limma`'s `removeBatchEffect` function to integrate the data, modeling `cell_type` as the variable of interest and removing the `donor` effect as an unwanted batch covariate. The post-integration CFA confirms that `cell_type` is now the dominant source of variation.
 
 > [!TIP]
-> **Why CQN?** Standard normalization methods like CPM or TMM correct for library size but not for feature-specific biases. The CFA plot clearly showed a GC-content bias, which can lead to false positives. CQN addresses this directly, leading to a cleaner signal for biological discovery.
+> **Why CQN?** Standard normalization methods like CPM or TMM correct for library size but not for feature-specific biases. The CFA plot clearly showed a GC-content bias, which can lead to false results. CQN addresses this directly, leading to a cleaner signal for biological discovery.
 
 
 **Confounding Factor Analysis (CFA)**
