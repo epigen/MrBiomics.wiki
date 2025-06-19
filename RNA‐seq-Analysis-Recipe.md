@@ -191,7 +191,13 @@ To characterize and understand the biological functions underlying our cell-type
 
 The results are aggregated and visualized as a bubble-heatmap, showing the top enriched terms for each cell type comparison. This provides a high-level biological interpretation of what differentiates or unites cell types.
 
-<div align="center"><strong>Enrichment analysis results</strong></div>
+<div align="center"><strong>Top enrichment analysis results for B cells</strong></div>
+
+Azimuth 2023            |  Reactome
+:-------------------------:|:-------------------------:
+![Enrichment analysis of Bcells using the Azimuth database](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/Bcell_Azimuth_2023.png)|![Enrichment analysis of Bcells using the Reactome database](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesRNA/Bcell_ReactomePathways.png)
+
+<div align="center"><strong>Enrichment analysis results summary across cell types</strong></div>
 
 Azimuth 2023            |  Reactome
 :-------------------------:|:-------------------------:
