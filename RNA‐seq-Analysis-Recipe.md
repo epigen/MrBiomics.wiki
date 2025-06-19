@@ -204,9 +204,9 @@ The script employs a **Leave-One-Group-Out (LOGO)** cross-prediction strategy to
 <p><em>Crossprediction graph reconstruction of human hematopoietic lineage by similarity</em></p>
 </div>
 
-We also leveraged the interpretability of logistic regression to identify the top five most positive predictive features (in this case, genes) for every cell type.
+We additionally leveraged the interpretability of logistic regression to identify the top five most positive predictive features (in this case, genes) for every cell type.
 
-TODO: add table here
+**TODO**: add table here
 
 > [!NOTE]
 > **Checkpoint:** The adjacency matrix is saved to `results/CorcesRNA/special_analyses/crossprediction/adjacency_matrix.csv`. When visualized, the resulting graph largely reflects the hierarchy of the human hematopoietic lineage.
