@@ -217,9 +217,15 @@ The script employs a **Leave-One-Group-Out (LOGO)** cross-prediction strategy to
 <p><em>Crossprediction graph reconstruction of human hematopoietic lineage by similarity</em></p>
 </div>
 
-We additionally leveraged the interpretability of logistic regression to identify the top five most positive predictive features (in this case, genes) for every cell type.
+We additionally leveraged the interpretability of logistic regression to identify the top five most positive predictive features (here genes) for every class (here cell type).
 
-**TODO**: add table here
+Bcell | CD4Tcell | CD8Tcell | CLP | CMP | Ery | GMP | HSC | LMPP | MEP | MPP | Mono | NKcell
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+COL19A1 | CD4 | CD8A | EBF1 | CLC | PAQR9 | LILRB4 | ABCA13 | PRSS2 | HBB | HBB | VCAN | SH2D1B
+FCRLA | TSHZ2 | LINC02446 | LINC01013 | MS4A2 | HBA2 | MPO | DLK1 | SPON1 | PKLR | LTBP1 | FCN1 | TRDJ1
+IGKC | ANKRD55 | CD8B | ARPP21 | EPX | GYPA | MPEG1 | RLIMP1 | DNTT | UBXN10 | CNRIP1 | S100A8 | AC093151.5
+TCL1A | F5 | AC022075.1 | RAG1 | IL5RA | TRIM10 | B3GNT7 | TCEAL2 | OPALIN | PLEKHG1 | FCER1A | S100A12 | GZMB
+CNTNAP2 | CD40LG | ROBO1 | VPREB3 | PRG2 | IFIT1B | CCR2 | HLF | CCR7 | TGM2 | ITGB3 | SERPINA1 | DGKK
 
 > [!NOTE]
 > **Checkpoint:** The adjacency matrix is saved to `results/CorcesRNA/special_analyses/crossprediction/adjacency_matrix.csv`. When visualized, the resulting graph largely reflects the hierarchy of the human hematopoietic lineage.
