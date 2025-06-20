@@ -95,7 +95,12 @@ SRR2753109.100  77      *       0       0       *       *       0       0       
 
 Using the generated metadata file and the 48 uBAM files, we quantify gene expression. The `rnaseq_pipeline` module aligns the reads to the human genome (**GRCh38**) using the **STAR aligner** and quantifies read counts per gene. This process generates a **count matrix** (genes × samples), which is the primary input for all subsequent analyses. It also produces comprehensive gene and sample annotation files enriched with QC metrics.
 
-A **MultiQC report** is generated, aggregating QC metrics from all tools. Given that this is a re-analysis of a published, high-quality dataset, all 48 samples pass our [standard QC thresholds](https://github.com/epigen/rnaseq_pipeline?tab=readme-ov-file#-quality-control) (e.g., >70% alignment rate, >10M mapped reads), so no further samples are removed.
+A **MultiQC report** and a heatmap visualizing QC metrics with matching metadata of all samples are generated, aggregating QC metrics from all tools. Given that this is a re-analysis of a published, high-quality dataset, all 48 samples pass our [standard QC thresholds](https://github.com/epigen/rnaseq_pipeline?tab=readme-ov-file#-quality-control) (e.g., >70% alignment rate, >10M mapped reads), so no further samples are removed. Clustering on QC metrics clearly separates samples by donor, revealing a donor-specific batch effect that must be accounted for downstream.
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesRNA/sample_annotation.png" alt="Visualization of sample QC metrics and annotation" width="500"/>
+<p><em>Hierarchically clustered QC heatmap with matching metadata annotation</em></p>
+</div>
 
 > [!NOTE]
 > **Checkpoint:** The `results/CorcesRNA/rnaseq_pipeline/counts/` directory contains three key files: `counts.csv`, `sample_annotation.csv`, and `gene_annotation.csv`. The MultiQC report in `results/CorcesRNA/rnaseq_pipeline/report/` shows consistent, high-quality metrics across all 48 samples.
