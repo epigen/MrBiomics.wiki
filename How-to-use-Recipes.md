@@ -69,3 +69,5 @@ document shadow-rule concept to enable end2end. It is a neat, but dirty, trick. 
 used in dea_limma for feature lists and fetch_ngs for .bam/.fastq.gz files
 
 `MissingInputException`
+
+Checkpoints are no solution as they only apply within modules, not to across modules.
