@@ -1,5 +1,8 @@
 The **RNA-seq Analysis Recipe** takes you from unaligned (raw) BAM files derived from a bulk RNA-seq experiment to enrichment analysis results of differentially expressed genes while providing genome browser tracks for quality control, comprehensive reporting on processing and unsupervised analyses.
 
+> [!NOTE]
+> Before you begin, please review our general guide on [[How to use Recipes|How-to-use-Recipes]].
+
 ## 1 • Objective
 
 We want to identify the unique **gene signatures** and **biological pathways** that define 13 distinct cell types within the human hematopoietic system. We will re-analyze a published RNA-seq dataset from [Corces et al. (2016)](https://www.nature.com/articles/ng.3646), which we call `CorcesRNA`, to demonstrate a reproducible and modular analysis workflow. Below we provide a complete guide for analyzing this dataset, starting from retrieving raw sequence files and culminating in the identification of cell-type-specific gene signatures, enrichments and the computational reconstruction of hematopoietic lineage.
