@@ -8,6 +8,7 @@
 ### [[Module Usage in Projects|Module-Usage-in-Projects]]
 
 ### [Recipes](https://github.com/epigen/MrBiomics#-recipes)
++ [[How to use Recipes|How-to-use-Recipes]]
 + [[ATAC-seq Analysis|ATAC‐seq-Analysis-Recipe]]
 + [[RNA-seq Analysis|RNA‐seq-Analysis-Recipe]]
 + [[Integrative Analysis|Integrative-Analysis-Recipe]]
