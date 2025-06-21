@@ -2,7 +2,7 @@
 
 This guide provides the essential principles for using **MrBiomics** [Recipes](https://github.com/epigen/MrBiomics/tree/main#-recipes). Following these steps will help you successfully adapt and run these end-to-end best practice analyses on your own data.
 
-### Defining Purpose: What is a Recipe?
+### What is a Recipe?
 
 A **Recipe** is a comprehensive, end-to-end analysis workflow that combines several independent **MrBiomics** [Modules](https://github.com/epigen/MrBiomics/tree/main#-modules). 
 
@@ -11,43 +11,40 @@ Each Recipe is designed to achieve three primary goals:
 2. **To Validate & Verify:** Prove the effectiveness and scientific validity of our methods by successfully re-analyzing high-quality, published datasets and reproducing their key biological findings.
 3. **To Empower & Accelerate:** Provide a robust template that you can directly apply to your own data, allowing you to leverage our expertise and accelerate your research without reinventing the wheel.
 
-### Getting Started: Prerequisites
+### Prerequisites
 
-This guide provides the general principles for **Recipes**. For more detailed instructions on the technical aspects of running these MrBiomics Modules, please refer to the main MrBiomics wiki for [Installation](https://github.com/epigen/MrBiomics/wiki/Installation), [Configuration](https://github.com/epigen/MrBiomics/wiki/Configuration), [Execution](https://github.com/epigen/MrBiomics/wiki/Execution) and [Module Usage in Projects](https://github.com/epigen/MrBiomics/wiki/Module-Usage-in-Projects) for prior reading
+This guide provides the general principles for **Recipes**. For more detailed instructions on the technical aspects of running these MrBiomics Modules, please refer to the respective wikis [Installation](https://github.com/epigen/MrBiomics/wiki/Installation), [Configuration](https://github.com/epigen/MrBiomics/wiki/Configuration), [Execution](https://github.com/epigen/MrBiomics/wiki/Execution) and [Module Usage in Projects](https://github.com/epigen/MrBiomics/wiki/Module-Usage-in-Projects) for prior reading.
 
-All Recipes assume a consistent project structure. Before running, ensure you have the following directories set up in your repository's/project's root folder.
+All Recipes assume a consistent project structure. Before running, ensure you have the following directories set up in your repository  (i.e., project's root folder).
 
-*   `data/`: For your raw input data files (not necessary for re-running the recipe on public data).
+*   `data/`: For your raw input data files (not necessary for re-running the Recipe on public data).
 *   `resources/`: For database files, genome annotations, etc.
 *   `results/`: The designated output directory for all generated files.
 
 > [!TIP]
-> For users on Unix/Linux/HPC systems or with large datasets, we recommend using **symbolic links** (`ln -s`) to point to your data and resource files (e.g., on another partition). This keeps your project directory (c)lean and avoids unnecessary accumulation of large files in your repository.
+> For users of Unix/Linux/HPC systems or with large datasets, we recommend using **symbolic links** (`ln -s`) to point to your `data/` and `resources/` folders (e.g., on another partition). This avoids unnecessary accumulation of large files in your repository.
 
-### How to Apply a Recipe: Run it Module-by-Module
+### Run them Module-by-Module
 
-Each Recipe comes with pre-filled configuration and annotation files for a specific public dataset and can be run end-to-end to reproduce the reported results. 
+Each Recipe comes with pre-filled **configuration and annotation files** to analyze a specific public dataset and can be run end-to-end to reproduce the reported results out-of-the-box. 
 
-To apply a Recipe on your own data, you must replace these with your own. For that you must execute the Recipe iteratively module-by-module.
+To apply a Recipe on your own data, you must adapt/replace these with your own and execute it iteratively module-by-module.
 
 > [!IMPORTANT]
 > **Do not run the entire Recipe from start to finish on your first try.** Instead, execute it **one module at a time**. This iterative process is the key to a successful and robust analysis.
 >
-> 1.  **Run** only the first module in the chain (e.g., `fetch_ngs`) by commenting out the other module's results in the main Snakefile's target rule `all`.
-> 2.  **Inspect** the results and diagnostic plots to ensure quality and correctness.
-> 3.  **Configure** the next module using the outputs and insights from the previous one.
-> 4.  **Repeat** this process until you reach the final Module.
+> 1.  **Run** only the first module in the chain (e.g., `fetch_ngs`) by commenting the other module's results in the main Snakefile's target rule `all`.
+> 2.  **Inspect** the results and diagnostic plots to understand what happened and ensure quality and correctness.
+> 3.  **Configure** the next module using the outputs and insights from the previous module.
+> 4.  **Repeat** this process until you reach the final module.
 >
 > This iterative approach allows you to make informed decisions at each stage. By inspecting the outputs of each module, you can understand how the data is being transformed, catch potential issues early (e.g., a sample failing QC), and tailor the analysis to the specific needs of your data.
 
 **Why Module-by-Module?**
 
-
-
-When applying a Recipe to your own data, the module-by-module approach is not just a best practice—it's a technical requirement. Many Recipes contain modules that depend on files generated by upstream modules for their *configuration* and *annotation*. For example, a sample annotation file created by `rnaseq_pipeline` is needed to configure `spilterlize_integrate`).
+When applying a Recipe to your own data, the module-by-module approach is not just a best practice—it's a technical requirement. Many Recipes contain modules that depend on files generated by upstream modules for their **configuration and annotation**. For example, a sample annotation file created by `rnaseq_pipeline` is needed to configure `spilterlize_integrate`.
 
 > [!CAUTION]
-> **Handling Dynamic Inputs**
 > If you try to run a full Recipe end-to-end before all necessary configuration inputs exist, Snakemake will fail with a `MissingInputException`.
 >
 > **The solution is the iterative, module-by-module approach:**
@@ -58,8 +55,8 @@ When applying a Recipe to your own data, the module-by-module approach is not ju
 >
 > This makes your entire analysis re-runnable, reproducible, and easy to modify in the future.
 
-Once this initial module-by-module analysis phase is complete, your analysis becomes a fully reproducible and automated workflow to be built upon. With all configuration and annotation files—including those informed by module outputs—statically in place, you can now execute the entire analysis from start to finish with a single command. This unlocks the true power of MrBiomics: you can easily tweak a parameter or change a setting, and then simply re-run the entire workflow to see the impact, making your research agile and keeping it reproducible.
+Once this initial module-by-module analysis phase is complete, your analysis becomes a fully reproducible and automated workflow to be built upon. With all configuration and annotation files—including those informed by module outputs—statically in place, you can now execute the entire analysis from start to finish with a single command. This unlocks the true power of MrBiomics: you can easily tweak a parameter or change a setting, and then simply re-run the entire workflow to see the impact, making your research agile while keeping it reproducible.
 
-### A Note on Selected Results
+### Results
 
-To ensure transparency and reproducibility, all figures and tables shown in a Recipe's wiki page are **direct outputs** from the Modules themselves. No results are re-plotted or altered. What you see in the Recipe's wiki is what you will get from the workflow (and much much more).
+To ensure transparency and reproducibility, all figures and tables shown in a Recipe's wiki page are **direct outputs** from the Modules themselves. No results are re-plotted or altered. What you see in a Recipe's wiki is what you will get from the workflow (and much much more).
