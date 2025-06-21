@@ -1,9 +1,9 @@
 # Welcome to the MrBiomics wiki!
 Here you find: 
 * Detailed instructions, including code snippets, on how to use individual MrBiomics [**Modules**](https://github.com/epigen/MrBiomics/blob/main/README.md#-modules).
-* A tutorial on how to use modules within your Snakemake workflows or projects. 
-* Module specifications that ensure compatibility, reproducibility, and sustainability.
-* [**Recipes**](https://github.com/epigen/MrBiomics/blob/main/README.md#-recipes) for the most conceivable standard analyses, including tutorials (coming soon). 
+* A [[tutorial|Module-Usage-in-Projects]] on how to use modules within your Snakemake workflows or projects. 
+* Module [[specifications|Sustainability-&-Reproducibility]] that ensure compatibility, reproducibility, and sustainability.
+* [**Recipes**](https://github.com/epigen/MrBiomics/blob/main/README.md#-recipes) for the most conceivable standard analyses, including tutorials, e.g., for comprehensive [[RNA-seq Analysis|RNA‐seq-Analysis-Recipe]]. 
 
 > [!TIP]
 > Use the sidebar for easier navigation.
