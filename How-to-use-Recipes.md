@@ -1,5 +1,3 @@
-# How to use Recipes
-
 This guide provides the essential principles for using **MrBiomics** [Recipes](https://github.com/epigen/MrBiomics/tree/main#-recipes). Following these steps will help you successfully adapt and run these end-to-end best practice analyses on your own data.
 
 ### What is a Recipe?
