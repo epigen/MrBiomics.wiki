@@ -57,7 +57,7 @@ Once this initial module-by-module analysis phase is complete, your analysis bec
 
 ### Results
 
-To ensure transparency and reproducibility, all figures and tables shown in a Recipe's wiki page are **direct outputs** from the Modules themselves. No results are re-plotted or altered. What you see in a Recipe's wiki is what you will get from the workflow (and much much more).
+To ensure transparency and reproducibility, all figures and tables shown in a Recipe's wiki page are **direct outputs** from the Modules themselves. No results are re-plotted or altered. What you see in a Recipe's wiki is what you will get from the workflow. Each module is capable of much more. In Recipes we want to highlight how core functionalities can be used for standard analyses using publicly available data. For details, check the modules' documentation.
 
 ### Shadow Rules (TODO)
 
