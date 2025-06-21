@@ -1,6 +1,6 @@
 This guide provides the essential information for using **MrBiomics** [Recipes](https://github.com/epigen/MrBiomics/tree/main#-recipes). Following these steps will help you successfully adapt and run these end-to-end best practice analyses on your own data.
 
-### What is a Recipe?
+### Recipe Definition & Objectives
 
 A **Recipe** is a comprehensive, end-to-end analysis workflow that combines several independent **MrBiomics** [Modules](https://github.com/epigen/MrBiomics/tree/main#-modules). 
 
