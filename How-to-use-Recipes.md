@@ -58,3 +58,8 @@ Once this initial module-by-module analysis phase is complete, your analysis bec
 ### Results
 
 To ensure transparency and reproducibility, all figures and tables shown in a Recipe's wiki page are **direct outputs** from the Modules themselves. No results are re-plotted or altered. What you see in a Recipe's wiki is what you will get from the workflow (and much much more).
+
+### Shadow Rules (TODO)
+
+document shadow-rule concept to enable end2end. It is a neat, but dirty, trick. If someone finds or knows of a better solution, please let me know. Highly appreciated!
+used in dea_limma for feature lists and fetch_ngs for .bam/.fastq.gz files
