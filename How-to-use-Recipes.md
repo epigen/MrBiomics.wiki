@@ -4,6 +4,8 @@ This guide provides the essential information for using **MrBiomics** [Recipes](
 
 A **Recipe** is a comprehensive, end-to-end analysis workflow that combines several independent **MrBiomics** [Modules](https://github.com/epigen/MrBiomics/tree/main#-modules). 
 
+Recipe wikis focus on the **strategic 'why' and 'how'** of the analysis—explaining the scientific reasoning behind each step and the process of interpreting results to make informed decisions. The **technical 'what'**—such as specific parameters and code—is thoroughly documented within the modules and their configurations.
+
 Each Recipe is designed to achieve three primary goals:
 1. **To Demonstrate & Teach:** Showcase a complete, best-practice analysis (e.g., for [[RNA-seq Analysis|RNA‐seq-Analysis-Recipe]]) from start to finish, serving as a reproducible, step-by-step tutorial.
 2. **To Validate & Verify:** Prove the effectiveness and scientific validity of our methods by successfully re-analyzing high-quality, published datasets and reproducing their key biological findings.
