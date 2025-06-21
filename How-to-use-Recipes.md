@@ -63,11 +63,51 @@ Once this initial module-by-module analysis phase is complete, your analysis bec
 
 To ensure transparency and reproducibility, all figures and tables shown in a Recipe's wiki page are **direct outputs** from the Modules themselves. No results are re-plotted or altered. What you see in a Recipe's wiki is what you will get from the workflow. Each module is capable of much more. In Recipes we want to highlight how core functionalities can be used for standard analyses using publicly available data. For details, check the modules' documentation.
 
-### Shadow Rules (TODO)
+### "Bridge Rules" for End-to-End Execution (Advanced Topic)
 
-document shadow-rule concept to enable end2end. It is a neat, but dirty, trick. If someone finds or knows of a better solution, please let me know. Highly appreciated!
-used in dea_limma for feature lists and fetch_ngs for .bam/.fastq.gz files
+A key challenge in creating fully end-to-end Recipes is that Snakemake must build its entire dependency graph (DAG) **before** execution. This becomes a problem when an upstream module generates files dynamically within a specified directory, while a downstream module requires those exact, specific filenames as input. This mismatch leads to a `MissingInputException`, as Snakemake cannot find a rule that produces the required file (only the parent directory).
 
-`MissingInputException`
+To solve this, we employ a workaround we call the **"bridge rule."** It is a neat, if "dirty," trick that acts as a bridge, making dynamically generated files visible to Snakemake's DAG and enabling true end-to-end execution.
 
-Checkpoints are no solution as they only apply within modules, not to across modules.
+The concept is best explained with an example.
+
+*   **Scenario:** The `dea_limma` module dynamically creates feature lists for each cell type comparison (e.g., `Bcell_featureScores_annot.csv`). The `enrichment_analysis` module needs this specific file as an input for its configuration.
+*   **The Problem:** The main rule in `dea_limma` is only aware of its output *directory* (e.g., `results/CorcesRNA/dea_limma/normCQN_OvA_cell_type/feature_lists/`), not the individual files that will be created inside it.
+*   **The Solution:** We add a "bridge rule" inside the `dea_limma` module itself.
+
+This bridge rule has two key properties:
+1.  Its **`output`** is defined with *exact, specific filename* (using wildcards) that the downstream `enrichment_analysis` module needs and the `update()` directive such that the file is not removed by Snakemake before rule execution.
+2.  Its **`shell`** command is simply `touch {output}`.
+
+This `touch` command does not perform any real computation; it only ensures the file exists and its timestamp is updated. When Snakemake builds the DAG, it sees that `enrichment_analysis` requires `Bcell_featureScores_annot.csv`. It then finds the bridge rule, which explicitly produces this file. The bridge rule, in turn, depends on the main `dea_limma` rule that creates the directory. The dependency chain is now complete and resolvable, and no unnecessary computation is performed.
+
+```python
+# bridge rule to enable downstream processing
+# requires to know that the file will exist in that exact location, otherwise MissingInputException error
+rule fetch_file:
+    input:
+        dea_stats = os.path.join(result_path,'{analysis}','stats.csv'),
+    output:
+        feature_list = update(os.path.join(result_path,'{analysis}','feature_lists',"{group}_{type,(up_features.txt|up_features_annot.txt|down_features.txt|down_features_annot.txt|featureScores.csv|featureScores_annot.csv)}")),
+    resources:
+        mem_mb="1000",
+    shell:
+        """
+        # only if the file already exists
+        if [ -f {output.feature_list} ]; then \
+            touch {output.feature_list}; \
+        fi
+        """
+```
+*Bridge Rule used in [dea_limma](https://github.com/epigen/dea_limma/blob/main/workflow/rules/dea.smk) module*
+
+**Why Not Use Checkpoints?**
+
+While Snakemake's `checkpoints` are designed to handle dynamic outputs, they are intended to work *within* a single workflow. They cannot resolve dependencies *across* different modules that are loaded into a parent Snakefile, which is the core architecture of MrBiomics Recipes. The bridge rule provides a necessary bridge between these modular boundaries.
+
+**A Known Limitation & A Call for Collaboration**
+
+The bridge rule is a pragmatic workaround that enables the significant benefit of end-to-end automation, making recipes more reproducible and easier to iterate on. We use this pattern in modules like `fetch_ngs` (to handle dynamic `*.bam/fastq.gz` filenames) and `dea_limma` (for feature lists, as described above).
+
+> [!NOTE]
+> We acknowledge that this is a workaround for a known limitation in cross-module dependency resolution. We are always open to more elegant solutions. If you know of a better way to handle this challenge in Snakemake, please let us know—your contribution would be highly appreciated.
