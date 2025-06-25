@@ -3,6 +3,10 @@ The **RNA-seq Analysis Recipe** takes you from unaligned (raw) BAM files derived
 > [!NOTE]
 > Before you begin, please review our general guide on [[How to use Recipes|How-to-use-Recipes]].
 
+> [!TIP]
+> **Explore the full interactive report:**
+> This wiki page highlights key analyses, decisions and results. For more results explore the [complete interactive Snakemake report](https://medical-epigenomics.org/papers/MrBiomics/), where all results specific to this recipe are prefixed with `CorcesRNA_*`.
+
 ## 1 • Objective
 
 We want to identify the unique **gene signatures** and **biological pathways** that define 13 distinct cell types within the human hematopoietic system. We will re-analyze a published RNA-seq dataset from [Corces et al. (2016)](https://www.nature.com/articles/ng.3646), which we call `CorcesRNA`, to demonstrate a reproducible and modular analysis workflow. Below we provide a complete guide for analyzing this dataset, starting from retrieving raw sequence files and culminating in the identification of cell-type-specific gene signatures, enrichments and the computational reconstruction of hematopoietic lineage.
@@ -241,6 +245,10 @@ CNTNAP2 | CD40LG | ROBO1 | VPREB3 | PRG2 | IFIT1B | CCR2 | HLF | CCR7 | TGM2 | I
 
 > [!NOTE]
 > **Checkpoint:** The adjacency matrix is saved to `results/CorcesRNA/special_analyses/crossprediction/adjacency_matrix.csv`. When visualized, the resulting graph largely reflects the hierarchy of the human hematopoietic lineage.
+
+> [!IMPORTANT]
+> **Explore the full interactive report**
+> This wiki page highlights key findings, but many more results are available for exploration. For a deeper dive, please see the [complete interactive Snakemake report](https://medical-epigenomics.org/papers/MrBiomics/), where all outputs specific to this recipe are prefixed with `CorcesRNA_*`.
 
 ## 5 • Common Pitfalls
 
