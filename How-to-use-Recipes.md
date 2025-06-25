@@ -61,7 +61,7 @@ Once this initial module-by-module analysis phase is complete, your analysis bec
 
 ### Results
 
-To ensure transparency and reproducibility, all figures and tables shown in a Recipe's wiki page are **direct outputs** from the Modules themselves. No results are re-plotted or altered. What you see in a Recipe's wiki is what you will get from the workflow. Each module is capable of much more. In Recipes we want to highlight how core functionalities can be used for standard analyses using publicly available data. For details, check the modules' documentation.
+To ensure transparency and reproducibility, all figures and tables shown in a Recipe's wiki page are **direct outputs** from the Modules themselves—no results are re-plotted or altered. While the wiki highlights key findings, each Recipe is also part of [our full, interactive Snakemake report](https://medical-epigenomics.org/papers/MrBiomics/) where you can explore many more generated outputs. Remember, Recipes showcase core functionalities for standard analyses applied to publicly available data, but each Module is capable of much more. For complete details on all available features, please consult the individual module documentation.
 
 ### "Bridge Rules" for End-to-End Execution (Advanced Topic)
 
