@@ -2,7 +2,7 @@ This guide provides the essential information for using **MrBiomics** [Recipes](
 
 ### Definition & Objectives
 
-A **Recipe** is a comprehensive, end-to-end analysis workflow that combines several independent **MrBiomics** [Modules](https://github.com/epigen/MrBiomics/tree/main#-modules). 
+A **Recipe** combines several independent self-contained **MrBiomics** [Modules](https://github.com/epigen/MrBiomics/tree/main#-modules) into a comprehensive, reproducible, end-to-end analysis workflow. 
 
 Recipe wikis focus on the **strategic 'why' and 'how'** of the analysis—explaining the scientific reasoning behind each step and the process of interpreting results to make informed decisions. The **technical 'what'**—such as specific parameters and code—is thoroughly documented within the modules and their configurations.
 
@@ -10,6 +10,12 @@ Each Recipe is designed to achieve three primary goals:
 1. **To Demonstrate & Teach:** Showcase a complete, best-practice analysis (e.g., for [[RNA-seq Analysis|RNA‐seq-Analysis-Recipe]]) from start to finish, serving as a reproducible, step-by-step tutorial.
 2. **To Validate & Verify:** Prove the effectiveness and scientific validity of our methods by successfully re-analyzing high-quality, published datasets and reproducing their key biological findings.
 3. **To Empower & Accelerate:** Provide a robust template that you can directly apply to your own data, allowing you to leverage our expertise and accelerate your research without reinventing the wheel.
+
+(*) Reproducibility is achieved through directly using the specified versions of the respective MrBiomics modules from GitHub and tracked changes of configurations.
+
+> [!NOTE]
+> **How [Reproducibility](https://github.com/epigen/MrBiomics/wiki/Sustainability-%26-Reproducibility) is built-in by design:**
+> MrBiomics ensures reproducibility through two key mechanisms: it uses specific, locked versions of each module directly from GitHub, and it defines all parameters in configuration/annotation files that are subjected to version control. This combination creates a complete, traceable record of your analysis.
 
 ### Prerequisites
 
@@ -22,7 +28,7 @@ All Recipes assume a consistent project structure. Before running, ensure you ha
 *   `results/`: The designated output directory for all generated files.
 
 > [!TIP]
-> For users of Unix/Linux/HPC systems or with large datasets, we recommend using **symbolic links** (`ln -s`) to point to your `data/` and `resources/` folders (e.g., on another partition). This avoids unnecessary accumulation of large files in your repository.
+> For users of Unix/Linux/HPC systems or with large datasets, we recommend using **symbolic links** (`ln -s`) to point to your `data/`, `resources/` and `results` folders (e.g., on another partition). This avoids unnecessary accumulation of large files in your repository.
 
 ### Run them Module-by-Module
 
