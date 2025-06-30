@@ -1,7 +1,7 @@
 The **RNA-seq Analysis Recipe** takes you from publicly available raw [uBAM](https://gatk.broadinstitute.org/hc/en-us/articles/360035532132-uBAM-Unmapped-BAM-Format) files derived from a bulk RNA-seq experiment to enrichment analysis results of differentially expressed genes while providing genome browser tracks for quality control, comprehensive reporting on processing and unsupervised analyses. Specifically, it walks you through the workflow described in [`workflow/rules/CorcesRNA.smk`](https://github.com/epigen/MrBiomics/tree/main/workflow/rules/CorcesRNA.smk).
 
 > [!NOTE]
-> Before you begin, please review our general guide on [[How to use Recipes|How-to-use-Recipes]].
+> Before you begin, please review our general guide on [[How to use Recipes|How-to-use-Recipes]] and switch your browser to light mode otherwise you might experience reading difficulties with some of the figures.
 
 > [!TIP]
 > **Explore the full interactive report:**
@@ -12,13 +12,10 @@ The **RNA-seq Analysis Recipe** takes you from publicly available raw [uBAM](htt
 In this tutorial, we want to identify the **gene signatures** and **biological pathways** that characterize 13 distinct cell types within the human hematopoietic system. We will re-analyze a published RNA-seq dataset from [Corces et al. (2016)](https://www.nature.com/articles/ng.3646), which we call `CorcesRNA`, to demonstrate a reproducible and modular analysis workflow. Below we provide a complete guide for analyzing this dataset, starting from retrieving raw sequence files and culminating in the identification of cell-type-specific gene signatures, enrichments and the computational reconstruction of the hematopoietic lineage.
 
 > [!IMPORTANT]
-> **Why:** Identifying the gene signatures that define distinct cell types or biological states is a cornerstone of modern biology. This process is fundamental for understanding complex systems like development, immunity, and disease. Furthermore, the resulting genes can serve as in basic research as markers or in translational research for diagnostics, therapeutic targeting, or engineering new cellular functions.
+> **Why:** Identifying gene expression signatures that characterize distinct cell types or biological states is a cornerstone of modern molecular biology. This process is fundamental for understanding complex systems like development, immunity, and disease. Furthermore, the resulting genes can serve in basic research as markers or in translational research for diagnostics, therapeutic targeting, or engineering new cellular functions.
 
 
-At the end of this tutorial, you will have a clear understanding of the scientific goals and the biological context of the analysis.
-
-> [!NOTE]
-> **Checkpoint:** You have looked at the original [Corces et al. paper](https://doi.org/10.1038/ng.3646) and understand the basic principles of human hematopoiesis.
+At the end of this tutorial, you will have a clear understanding of the scientific goals and the biological context of RNA-seq analysis.
 
 ## 2 • Strategy & Modules
 
@@ -80,9 +77,17 @@ We are re-analyzing bulk RNA-seq data from [Corces et al. _Lineage-specific and 
 <p><em><strong>Figure 1</strong> from <a href="https://doi.org/10.1038/ng.3646">Corces et al.</a> introducing the dataset and underlying biology</em></p>
 </div>
 
+> [!NOTE]
+> **Checkpoint:** You have looked at the original [Corces et al. paper](https://doi.org/10.1038/ng.3646) and understand the basic principles of human hematopoiesis.
+
 ### 4.1 • Data Acquisition with [`fetch_ngs`](https://github.com/epigen/fetch_ngs)
 
 *Configuration:* [`config/CorcesRNA/CorcesRNA_fetch_ngs_config.yaml`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesRNA/CorcesRNA_fetch_ngs_config.yaml)
+
+
+> [!TIP]
+> **How to execute each step:**
+> Each step of this recipe is performed by a dedicated MrBiomics Module. For detailed instructions on its features and usage, please refer to the module's own documentation page always linked in the headline of the section.
 
 We begin by downloading the raw sequencing data for the `CorcesRNA` project from the Gene Expression Omnibus (GEO) under accession [GSE74246 SuperSeries for **unstranded** RNA](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74246). We first fetch the metadata for all samples in the SuperSeries (using the `metadata_only` feature) but selectively download only the 49 runs corresponding to healthy donors, excluding leukemia samples (i.e., configuring the selected samples based on the downloaded metadata). The data is downloaded and converted to unaligned BAM (uBAM) files.
 
