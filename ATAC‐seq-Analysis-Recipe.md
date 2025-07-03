@@ -1,5 +1,24 @@
-The **ATAC-seq Analysis Recipe** takes you from unaligned (raw) BAM files derived from a bulk ATAC-seq to enrichment analysis results of your differentially accessible genomic regions while providing unsupervised analyses and genome browser tracks for quality control.
+The **ATAC-seq Analysis Recipe** takes you from publicly available raw [uBAM](https://gatk.broadinstitute.org/hc/en-us/articles/360035532132-uBAM-Unmapped-BAM-Format) files derived from a bulk [ATAC-seq](https://en.wikipedia.org/wiki/ATAC-seq) (Assay for Transposase-Accessible Chromatin using sequencing) experiment to enrichment analysis results of differentially accessible genomic regions while providing genome browser tracks for quality control, comprehensive reporting on processing and unsupervised analyses. Specifically, it walks you through the workflow described in [`workflow/rules/CorcesATAC.smk`](https://github.com/epigen/MrBiomics/tree/main/workflow/rules/CorcesATAC.smk).
 
+> [!NOTE]
+> Before you begin, please review our general guide on [[How to use Recipes|How-to-use-Recipes]] and switch your browser to light mode otherwise you might experience reading difficulties with some of the figures.
+
+> [!TIP]
+> **Explore the full interactive report:**
+> This wiki page highlights key analyses, decisions and results. For more results explore the [complete interactive Snakemake report](https://medical-epigenomics.org/papers/MrBiomics/), where all results specific to this recipe are prefixed with `CorcesATAC_*`.
+
+## 1 • Objective
+
+In this tutorial, we want to identify the **genomic regions** and **biological pathways** that characterize 13 distinct cell types within the human hematopoietic system. We will re-analyze a published ATAC-seq dataset from [Corces et al. (2016)](https://www.nature.com/articles/ng.3646), which we call `CorcesATAC`, to demonstrate a reproducible and modular analysis workflow. Below we provide a complete guide for analyzing this dataset, starting from retrieving raw sequence files and culminating in the identification of cell-type-specific genomic regions, enrichments and the computational reconstruction of the hematopoietic lineage.
+
+> [!IMPORTANT]
+> **Why:** Identifying genomic regions that characterize distinct cell types or biological states is a cornerstone of modern molecular biology, specifically epigenetics the study of gene regulation. This process is fundamental for understanding complex systems like development, immunity, and disease. Furthermore, the resulting regions can serve in basic research or in translational research for diagnostics, therapeutic targeting, or engineering new cellular functions.
+
+At the end of this tutorial, you will have a clear understanding of the scientific goals and the biological context of ATAC-seq analysis.
+
+## 2 • Strategy & Modules
+
+To achieve our goal, we combine a series of interconnected **MrBiomics** [Modules](https://github.com/epigen/MrBiomics#-modules) into a [Recipe](https://github.com/epigen/MrBiomics#-recipe). Each module performs a specific task, creating a powerful and flexible analysis pipeline. The overall strategy is to first process the raw data, perform quality control, identify differentially accessible genomic regions (DARs) for each cell type, interpret these region lists biologically, and finally, reconstruct the hematopoietic lineage computationally using a custom rule. The recipe is structured as follows(*):
 ```mermaid
 flowchart LR;
     fetch_ngs-->atacseq_pipeline;
@@ -8,37 +27,46 @@ flowchart LR;
     spilterlize_integrate-->unsupervised_analysis;
     spilterlize_integrate-->dea_limma;
     dea_limma-->enrichment_analysis;
+    spilterlize_integrate-->crossprediction_analysis;
 ```
 
-# Modules
-The following Modules are used in this Recipe:
+We use the following MrBiomics modules and one custom script:
+1.  [Fetch NGS](https://github.com/epigen/fetch_ngs): Downloads public bulk ATAC-seq data.
+2.  [ATAC-seq pipeline](https://github.com/epigen/atacseq_pipeline): Quantifies accessible genomics regions and determines a set of consensus regions to produce count matrices and annotations.
+3.  [Genome Browser Track Visualization](https://github.com/epigen/genome_tracks/): Creates genome tracks for visual quality control and analysis of genomic regions of interest.
+4.  [<ins>Sp</ins>lit, F<ins>ilter</ins>, Norma<ins>lize</ins> & <ins>Integrate</ins>](https://github.com/epigen/spilterlize_integrate/): Filters, normalizes, and integrates data for downstream analysis.
+5.  [Unsupervised Analysis](https://github.com/epigen/unsupervised_analysis): Explores data structure and sample similarity using PCA and UMAP.
+6.  [Differential Analysis with limma](https://github.com/epigen/dea_limma): Identifies statistically significant genes between cell types using linear modeling.
+7.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis): Provides biomedical interpretation of differential analysis results using prior knowledge.
+8.  [Crossprediction analysis](https://github.com/epigen/MrBiomics/blob/main/workflow/scripts/crossprediction.py): A custom script to computationally reconstruct human hematopoietic lineage.
 
-1. (optional) [Fetch publicly available bulk ATAC-seq data](https://github.com/epigen/fetch_ngs).
-2. [ATAC-seq pipeline](https://github.com/epigen/atacseq_pipeline) to quantify chromatin accessibility, resulting in count matrices and annotations.
-3. [Genome Browser Track Visualization](https://github.com/epigen/genome_tracks/) for quality control and visual analysis of genomic regions of interest or top hits.
-4. [<ins>Sp</ins>lit, F<ins>ilter</ins>, Norma<ins>lize</ins> and <ins>Integrate</ins> Sequencing Data](https://github.com/epigen/spilterlize_integrate/) for downstream analysis.
-5. [Unsupervised Analysis](https://github.com/epigen/unsupervised_analysis) for quality control and to understand and visualize similarities and variations between samples.
-6. [Differential Analysis with limma](https://github.com/epigen/dea_limma) to identify and visualize statistically significant genomic regions that differ between sample groups using linear models.
-7.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis) for biomedical interpretation of differential analysis results using prior knowledge.
+Templates of corresponding *Methods* sections for a scientific publication can be found in each module's `README`.
 
-# Strategy
-(just notes currently)
-- Generate a consensus region set for all (QC'd) samples to cover all potential signals within your feature space e.g., across cell types.
-- Subset data for each analysis (e.g., cell type A analysis -> subset to cell type A samples).
-- Remove lowly accessible regions in each subset to improve statistical power and reduce statistical estimation issues.
-- Perform the desired analysis (e.g., differential accessibility) on the processed subset datasets.
-- This approach facilitates integrating common signals across cell types while not losing cell type-specific signals in the respective analyses.
+> [!NOTE]
+> **Checkpoint:** You have reviewed the function of each module by visiting their respective GitHub pages. You should have a conceptual map of how raw data is transformed into biological insight.
 
-Templates for a Methods section of a scientific publication can be found in each Module's README.
+(*)The [Recipe's real rulegraph](https://raw.githubusercontent.com/epigen/MrBiomics/refs/heads/main/workflow/dags/CorcesATAC_rulegraph.svg) visualizes all steps and their dependencies. While its scale may seem daunting, the rulegraph powerfully illustrates the complexity and sheer number of analytical steps that are fully automated by this Recipe, offering a direct appreciation for the workflow's depth and transparency. It is best treated as a navigable blueprint: you can zoom in to trace the flow of data and dependencies, providing a detailed, step-by-step understanding of the entire workflow.
 
-# Data
+## 3 • Code & Configuration
 
---- COMING SOON ---
+A key advantage of this recipe is that it requires **no custom coding**. The entire analysis is orchestrated through Snakemake using our pre-existing modules and one custom script, with all parameters controlled by simple configuration files. This approach ensures maximum reproducibility and accessibility for users with varying levels of expertise.
 
-# Code & Configuration
+> [!IMPORTANT]
+> **Prerequisites:** The total disk space required is approximately **745GB**, and the workflow takes **~5 hours** to run on a high-performance computing (HPC) cluster. Experience in [Snakemake](https://snakemake.github.io/) workflow usage is highly recommended.
 
---- COMING SOON ---
+The main components are:
+*   **Main configuration** ([`config/config.yaml`](https://github.com/epigen/MrBiomics/tree/main/config/config.yaml)): The central file that points to all other analysis configurations in the section `CorcesATAC`.
+*   **Dataset/analysis-specific files** ([`config/CorcesATAC/`](https://github.com/epigen/MrBiomics/tree/main/config/CorcesATAC)): A dedicated directory containing all annotation and configuration files for the `CorcesATAC` analysis. This modular organization makes it easy to adapt the recipe for other datasets.
+*   **Workflow logic** ([`workflow/rules/CorcesATAC.smk`](https://github.com/epigen/MrBiomics/tree/main/workflow/rules/CorcesATAC.smk)): The dedicated Snakemake workflow file that defines the rules and connects the modules.
+*   **Custom script** ([`workflow/scripts/crossprediction.py`](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/crossprediction.py)): A Python script for lineage reconstruction using crossprediction.
 
-# Results
+> [!TIP]
+> **Why:** Separating the code (modules) from the configuration (YAML/CSV files) is a core principle of reproducible research ([separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns)). It allows anyone to re-run the exact analysis by simply using the same configuration files, and it allows others to easily apply the same workflow to new data by creating a new set of configuration files.
 
---- COMING SOON ---
+> [!NOTE]
+> **Checkpoint:** You have located all the configuration, annotation and Snakemake files mentioned above within the project structure.
+
+
+
+
+
