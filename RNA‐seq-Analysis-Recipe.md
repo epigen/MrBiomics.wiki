@@ -223,6 +223,11 @@ To find cell-type-specific gene signatures, we perform a **One-vs-All (OvA)** di
 This approach identifies genes that are up- or down-regulated in a specific cell type relative to the rest of the hematopoietic system. The results are visualized as **volcano plots** per cell type or **heatmaps** across all cell types, where we can confirm that known marker genes are among the significantly differentially expressed genes for their respective cell types.
 
 <div align="center">
+  <img src="https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesRNA/dea_stats.png" alt="Bar plot of significantly differentially expressed gene count" width="500"/>
+<p><em>Bar plot of significantly differentially expressed gene counts split by directionality</em></p>
+</div>
+
+<div align="center">
   <img src="https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesRNA/markerGenes.png" alt="Heatmap of marker genes' DEA statistics across cell types" width="500"/>
 <p><em>Heatmap of marker genes' DEA statistics across cell types (asterisks indicate statistical significance)</em></p>
 </div>
