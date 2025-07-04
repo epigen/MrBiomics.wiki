@@ -87,7 +87,7 @@ We are re-analyzing bulk ATAC-seq data from [Corces et al. _Lineage-specific and
 > **How to execute each step:**
 > Each step of this recipe is performed by a dedicated MrBiomics Module. For detailed instructions on its features and usage, please refer to the module's own documentation page always linked in the headline of the section.
 
-We begin by downloading the raw sequencing data for the `CorcesATAC` project from the Gene Expression Omnibus (GEO) under accession [GSE74912 SuperSeries for **unstranded** RNA](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74912). We first fetch the metadata for all samples in the SuperSeries (using the `metadata_only` feature) but selectively download only the 47 runs corresponding to healthy donors, excluding leukemia samples (i.e., configuring the selected samples based on the downloaded metadata). The data is downloaded and converted to unaligned BAM (uBAM) files.
+We begin by downloading the raw sequencing data for the `CorcesATAC` project from the Gene Expression Omnibus (GEO) under accession [GSE74912 SuperSeries for the ATAC-seq profiles](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74912). We first fetch the metadata for all samples in the SuperSeries (using the `metadata_only` feature) but selectively download only the 47 runs corresponding to healthy donors, excluding leukemia samples (i.e., configuring the selected samples based on the downloaded metadata). The data is downloaded and converted to unaligned BAM (uBAM) files.
 
 > [!NOTE]
 > **Checkpoint:** The `results/CorcesATAC/fetch_ngs/` directory contains a `metadata.csv` and 47 subdirectories, each with a `*.bam` file.
