@@ -104,6 +104,7 @@ Using the generated metadata file and the 77 uBAM files of the 47 selected sampl
 > - For all downstream steps we will use the data-driven feature space i.e., consensus region set, with the respective count matrix and annotation. This represents the assay inherent measurement, which many find hard to analyze and intepret.
 > - Additionally to the consensus region count matrix, a promoter and a TSS count matrix is generated. Both are "gene-level" quantifications, which are easier to interpret (for details see the [module docs](https://github.com/epigen/atacseq_pipeline/tree/main?tab=readme-ov-file#-features)). For their analysis we refer to our [RNA-seq Analysis Recipe](https://github.com/epigen/MrBiomics/wiki/RNA%E2%80%90seq-Analysis-Recipe). During result interpretation keep in mind how the matrices were generated and that chromatin accessibility was quantified (not gene expression).
 > - When writing  “regions” we will always refer to "genomic consensus regions".
+> - Because the consensus region set (i.e. feature space) is data-driven we recommend a two-step usage of the [`atacseq_pipeline`](https://github.com/epigen/atacseq_pipeline). First assess and select high-quality samples to be included, and only then continue with the consensus region set generation and all other downstream steps as described [here](https://github.com/epigen/atacseq_pipeline?tab=readme-ov-file#%EF%B8%8F-usage).
 
 During a QC step, sample `NKcell_1022` (**SRR2920495**) caused an error because all its reads had a quality score of `0` and were filtered out by `fastp`. Therefore, we removed it from the sample annotation sheet and thereby our analysis. This leaves a final dataset of **46 high-quality samples** for downstream analysis.
 
@@ -144,3 +145,21 @@ This visualization serves as a critical sanity check. For example, we expect to 
 
 > [!NOTE]
 > **Checkpoint:** The directory `results/CorcesATAC/genome_tracks/tracks/` contains PDF/PNG/SVG images for all 22 marker genes. Visual inspection confirms that expression patterns align with known hematopoietic biology.
+
+### 4.4 • Filtering, Normalization and Integration with [`spilterlize_integrate`](https://github.com/epigen/spilterlize_integrate)
+
+*Configuration:* [`config/CorcesATAC/CorcesATAC_spilterlize_integrate_config.yaml`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesATAC/CorcesATAC_spilterlize_integrate_config.yaml)\
+*Annotation:* [`config/CorcesATAC/CorcesATAC_spilterlize_integrate_annotation.csv`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesATAC/CorcesATAC_spilterlize_integrate_annotation.csv)
+
+Raw counts from ATAC-seq, similar to RNA-seq, require filtering of lowly accessible regions, normalization to account for technical artifacts like library size or region length/GC-content and integration to address potential batch effects. The `spilterlize_integrate` module is used for these crucial pre-processing steps.
+
+> [!TIP]
+> **General analysis strategy** for large data sets with complex design
+> - Generate a consensus region set for all QC'd samples to capture all potential signals.
+> - Split your data accordingly for each analysis (e.g., cell type A analysis -> subset to cell type A samples).
+> - Remove lowly accessible regions in each subset to improve statistical power and reduce statistical estimation issues.
+> - Perform the desired analysis (e.g., differential accessibility analysis) on the processed subset datasets.
+> -> This approach facilitates integrating common signals across subsets while not losing subset-specific signals.
+
+Region filtering is controlled by multiple parameters, of which `min.count` has the biggest impact. We filter quite harshly to reduce the number of regions from `294,386` to more managable `61,732`. A key diagnostic, the mean-variance plot, subsequently reveals no upward trend among lowly accessible regions, confirming that the filtering effectively removes noise prior to normalization, a [critical prerequisite for reliable linear modeling downstream](https://bioconductor.org/packages/release/workflows/vignettes/RNAseq123/inst/doc/limmaWorkflow.html#data-pre-processing). 
+
