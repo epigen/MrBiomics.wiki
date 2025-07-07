@@ -183,7 +183,7 @@ After CQN, we use [`limma`'s `removeBatchEffect` function](https://rdrr.io/bioc/
 
 With a clean, normalized data matrix, we use the `unsupervised_analysis` module to explore its structure. **Principal Component Analysis (PCA)** and **Uniform Manifold Approximation and Projection (UMAP)** are applied to visualize the relationships between samples.
 
-The resulting plots show that samples cluster cleanly by their annotated **cell type**. We observe that progenitor cells (e.g., HSC, MPP) cluster closely together, while more differentiated cell types (e.g., Erythrocytes, B-cells) form distinct, separate groups. This confirms that our processing has preserved the underlying biological structure. For efficiency in later steps, we have also generated in the previous step a dataset containing only the top 10% **highly variable features (HVFs)**, which sufficiently capture the cell type characteristics.
+The resulting plots show that samples cluster cleanly by their annotated **cell type**. We observe that progenitor cells (e.g., HSC, MPP) cluster closely together, while more differentiated cell types (e.g., Erythrocytes, B-cells) form distinct, separate groups. This confirms that our processing has preserved the underlying biological structure. Additionally, we can compare our results to the published results shown [here](https://www.nature.com/articles/ng.3646/figures/14). For efficiency in later steps, we have also generated in the previous step a dataset containing only the top 10% **highly variable features (HVFs)**, which sufficiently capture the cell type characteristics.
 
 <div align="center"><strong>Principal Component Analysis (PCA)</strong></div>
 
