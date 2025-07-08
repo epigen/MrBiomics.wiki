@@ -27,6 +27,7 @@ The following Modules are used in this Recipe:
 
 # Strategy
 (only notes)
+- motivation at the start of integrative analysis: point out differences between RNA-seq & ATAC-seq findings → integrative analysis explores the biological differences
 - Input
     - matched bulk RNA-seq and bulk ATAC-seq samples
 - Output

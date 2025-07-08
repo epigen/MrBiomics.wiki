@@ -40,6 +40,8 @@ We use the following MrBiomics modules and one custom script:
 7.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis): Provides biomedical interpretation of differential analysis results using prior knowledge.
 8.  [Crossprediction analysis](https://github.com/epigen/MrBiomics/blob/main/workflow/scripts/crossprediction.py): A custom script to computationally reconstruct human hematopoietic lineage.
 
+Compared to our [RNA-seq Analysis Recipe](https://github.com/epigen/MrBiomics/wiki/RNA%E2%80%90seq-Analysis-Recipe) we use two custom extra rules in `CorcesATAC.smk`. They facilitate the analysis by (i) getting required resources from Zenodo (`CorcesATAC_get_resources`) for the ATAC-seq procesing and (ii) converting losts of differentially accessible consensus regions to the required `BED` file format (`CorcesATAC_convert_features2bed`) for enrichment analysis. We will highlgiht them at the corresponding step. 
+
 Templates of corresponding *Methods* sections for a scientific publication can be found in each module's `README`.
 
 > [!NOTE]
@@ -97,7 +99,7 @@ We begin by downloading the raw sequencing data for the `CorcesATAC` project fro
 *Configuration:* [`config/CorcesATAC/CorcesATAC_atacseq_pipeline_config.yaml`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesATAC/CorcesATAC_atacseq_pipeline_config.yaml)\
 *Annotation:* [`config/CorcesATAC/CorcesATAC_atacseq_pipeline_annotation.csv`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesATAC/CorcesATAC_atacseq_pipeline_annotation.csv)
 
-Using the generated metadata file and the 77 uBAM files of the 47 selected samples, we quantify chromatin accessibility. The `atacseq_pipeline` module aligns the reads to the human genome (**GRCh38**) using the **Bowtie2 aligner**, calls peaks using **MACS2**, generates a set of consensus regions, thereby creating a data specific feature space to capture any potential signals (e.g., across cell types), and finally quantifies read counts per consensus region. This process generates a **count matrix** (consensus regions × samples), which is the primary input for all subsequent analyses. It also produces comprehensive consensus region and sample annotation files enriched with quality control (QC) metrics.
+Before we start, we download all required resources from Zenodo using a custom rule called `CorcesATAC_get_resources`. Using the generated metadata file and the 77 uBAM files of the 47 selected samples, we quantify chromatin accessibility. The `atacseq_pipeline` module aligns the reads to the human genome (**GRCh38**) using the **Bowtie2 aligner**, calls peaks using **MACS2**, generates a set of consensus regions, thereby creating a data specific feature space to capture any potential signals (e.g., across cell types), and finally quantifies read counts per consensus region. This process generates a **count matrix** (consensus regions × samples), which is the primary input for all subsequent analyses. It also produces comprehensive consensus region and sample annotation files enriched with quality control (QC) metrics.
 
 > [!IMPORTANT]  
 > **Differences to RNA-seq**
@@ -134,7 +136,7 @@ A **MultiQC report** and a heatmap visualizing QC metrics with matching metadata
 
 For an intuitive quality check, we visualize the aligned data as genome browser tracks. We use the `genome_tracks` module to generate coverage plots for **22 known hematopoietic marker genes** (e.g., *CD34* for stem cells, *MS4A1*-aka *CD20*-for B-cells). Samples are grouped by cell type, so all replicates for a given cell type are merged into a single track.
 
-This visualization serves as a critical sanity check. For example, we expect to see high signal for the *MS4A1* gene in the `Bcell` track and low signal elsewhere. Confirming these known patterns gives us confidence in the cell type labels and the overall quality of our data.
+This visualization serves as a critical sanity check. For example, we expect to see high signal (i.e., accessibility) for the *MS4A1* gene in the `Bcell` track and low signal elsewhere. Confirming these known patterns gives us confidence in the cell type labels and the overall quality of our data.
 
 <div align="center"><strong>Genome browser tracks</strong></div>
 
@@ -163,3 +165,169 @@ Raw counts from ATAC-seq, similar to RNA-seq, require filtering of lowly accessi
 
 Region filtering is controlled by multiple parameters, of which `min.count` has the biggest impact. We filter quite harshly to reduce the number of regions from `294,386` to more managable `61,732`. A key diagnostic, the mean-variance plot, subsequently reveals no upward trend among lowly accessible regions, confirming that the filtering effectively removes noise prior to normalization, a [critical prerequisite for reliable linear modeling downstream](https://bioconductor.org/packages/release/workflows/vignettes/RNAseq123/inst/doc/limmaWorkflow.html#data-pre-processing). 
 
+Our **confounding factor analysis (CFA)** reveals a significant association between Principal Component 1 (PC1) and multiple technical covariates (e.g., `peaks`) and biological covariate `donor`. We do not really see a strong effect of GC content but the consensus regions exhibit strongly varying lenghts. We apply multiple normalization methods, compare their results and identify **Conditional Quantile Normalization (CQN)** as best. CQN is specifically designed to correct for length biases, in addition to general normalization (e.g., by library size). 
+
+> [!TIP]
+> **Why CQN?** Standard normalization methods like CPM or TMM correct for library size but not for feature-specific biases. CQN addresses this directly, leading to a cleaner signal for biological discovery. TMM results are comparable, but CQN removes more unwanted effects.
+
+After CQN, we use [`limma`'s `removeBatchEffect` function](https://rdrr.io/bioc/limma/man/removeBatchEffect.html) to integrate the data, modeling `cell_type` as the variable of interest and removing the `donor` effect as an unwanted batch covariate and `peaks` as an unwanted numerical covariate. The post-integration CFA confirms that `cell_type` is now the dominant source of variation.
+
+> [!IMPORTANT]
+> **Always inspect diagnostic plots after each step:** 
+> After every data transformation—be it **splitting**, **filtering**, **normalization**, or **integration**—you **must** inspect the generated diagnostic plots in the report. Pay special attention to the **mean-variance plots**, **PCA plots**, and the **Confounding Factor Analysis (CFA)**. This is the only way to visually confirm the impact of each method and to make informed decisions for subsequent analyses.
+
+<div align="center"><strong>Confounding Factor Analysis (CFA)</strong></div>
+
+`filtered`            |  `normCQN_integrated`
+:-------------------------:|:-------------------------:
+![CFA post filtering](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/filtered_CFA.png)  | ![CFA post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/normCQN_integrated_CFA.png)
+
+<div align="center"><strong>Diagnostic reports</strong></div>
+
+`filtered`            |  `normCQN_integrated`
+:-------------------------:|:-------------------------:|
+![Diagnostics post filtering](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/filtered.png)  |  ![Diagnostics post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/normCQN_integrated.png)
+
+> [!NOTE]
+> **Checkpoint:** All configured processing step result files in `results/CorcesATAC/spilterlize_integrate/all/` have been generated. The associated diagnostic plots show that sample distributions are well-aligned and that confounding factors, such as the `peaks` or `donor` effect have been successfully mitigated.
+
+### 4.5 • Exploratory Data Analysis with [`unsupervised_analysis`](https://github.com/epigen/unsupervised_analysis)
+
+*Configuration:* [`config/CorcesATAC/CorcesATAC_unsupervised_analysis_config.yaml`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesATAC/CorcesATAC_unsupervised_analysis_config.yaml)\
+*Annotation:* [`config/CorcesATAC/CorcesATAC_unsupervised_analysis_annotation.csv`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesATAC/CorcesATAC_unsupervised_analysis_annotation.csv)
+
+With a clean, normalized data matrix, we use the `unsupervised_analysis` module to explore its structure. **Principal Component Analysis (PCA)** and **Uniform Manifold Approximation and Projection (UMAP)** are applied to visualize the relationships between samples.
+
+The resulting plots show that samples cluster cleanly by their annotated **cell type** and the PCA plot's already clearly show the lineage. We observe that progenitor cells (e.g., HSC, MPP) cluster closely together, while more differentiated cell types (e.g., Erythrocytes, B-cells) form distinct, separate groups. This confirms that our processing has preserved the underlying biological structure.  Additionally, we can compare our results to the published results shown [here](https://www.nature.com/articles/ng.3646/figures/14). For efficiency in later steps, we have also generated in the previous step a dataset containing only the top 10% **highly variable features (HVFs)**, which also sufficiently captures the cell type characteristics and lineage.
+
+<div align="center"><strong>Principal Component Analysis (PCA)</strong></div>
+
+`normCQN_integrated`            |  `normCQN_integrated_HVF`
+:-------------------------:|:-------------------------:
+![PCA of post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/normCQN_integrated_PCA.png)|![PCA of post normCQN+integration+HVF](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/normCQN_integrated_HVF_PCA.png)
+
+<div align="center"><strong>Uniform Manifold Approximation and Projection (UMAP)</strong></div>
+
+`normCQN_integrated`            |  `normCQN_integrated_HVF`
+:-------------------------:|:-------------------------:
+![UMAP of post normCQN+integration](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/normCQN_integrated_UMAP.png)|![UMAP of post normCQN+integration+HVF](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/normCQN_integrated_HVF_UMAP.png)
+
+Having confirmed that the CQN normalized data provides the clearest biological signal, with samples clustering distinctly by cell type, we will use this dataset for the next step: identifying cell-type-specific genomic regions. The previously observed `donor` and `peaks` effects will be explicitly modeled as covariates within the `limma` differential expression analysis.
+
+> [!NOTE]
+> **Checkpoint:** Interactive HTML plots in `results/CorcesATAC/unsupervised_analysis/normCQN_integrated{_HVF}/{PCA|UMAP}/plots/` allow for interactive exploration of the UMAP/PCA embeddings. The clustering of samples by `cell_type` is visually evident.
+
+### 4.6 • Differential Accessibility Analysis with [`dea_limma`](https://github.com/epigen/dea_limma)
+
+*Configuration:* [`config/CorcesATAC/CorcesATAC_dea_limma_config.yaml`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesATAC/CorcesATAC_dea_limma_config.yaml)\
+*Annotation:* [`config/CorcesATAC/CorcesATAC_dea_limma_annotation.csv`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesATAC/CorcesATAC_dea_limma_annotation.csv)
+
+To find cell-type-specific genomic regions, we perform a **One-vs-All (OvA)** differential accessibility analysis (=DAA) using the `dea_limma` module. For each of the 13 cell types, we compare it against the average of all other cell types. This is achieved automatically by the module using `limma`'s contrast functionality based on the linear model `~ 0 + cell_type + donor + peaks`. As we want to use the `CQN` normalized data as input to our modeling, i.e., where we previously removed technical artifacts, we leverage the [`limma-trend` workflow](https://www.bioconductor.org/packages/devel/bioc/vignettes/limma/inst/doc/usersguide.pdf) (instead of the `limma-voom` workflow for raw counts).
+
+> [!NOTE]
+> **Why do we model normalized counts but investigate integrated data?**
+>
+> You might notice a seeming contradiction: we use the **CQN-normalized counts** as input for the `limma` model (which explicitly models the `donor` and `peaks` effects), yet we spent the previous sections investigating and visualizing the **fully integrated** data (where the `donor` and `peaks` effects were explicitly removed).
+>
+> This is intentional and represents a best practice:
+> *   **Linear modeling:** Statistical models like `limma` are most powerful when they work with data that is as close to the raw counts as possible, while accounting for covariates (e.g., `donor` or `peaks`) mathematically within the model itself.
+> *   **Investigation & visualization:** To "see" what the model sees and to confirm that our correction strategy is effective, we must explicitly remove the confounding effects to create an integrated dataset. This is the only way to investigate (with CFA) and visually inspect the data's structure (e.g., with PCA/UMAP) after accounting for all known confounders.
+>
+> In short, we **investigate & visualize the integrated data** to validate our approach, but we **model the normalized data** to achieve the most robust statistical results.
+
+This approach identifies regions that are more open or closed in a specific cell type relative to the rest of the hematopoietic system. The results are visualized as **volcano plots** per cell type or **heatmaps** across all cell types, where we can confirm that known marker genes are among the significantly differentially accessible regions (=DARs) for their respective cell types. Duplicate gene labels can exist in the visualizations, they refer to unique consensus regions within the same gene.
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesATAC/dea_stats.png" alt="Bar plot of significantly differentially accessible regions" width="500"/>
+<p><em>Bar plot of significantly differentially accessible regions split by directionality</em></p>
+</div>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesATAC/markerGenes.png" alt="Heatmap of marker genes' DAA statistics across cell types" width="500"/>
+<p><em>Heatmap of marker genes' DAA statistics across cell types (asterisks indicate statistical significance)</em></p>
+</div>
+
+> [!NOTE]
+> **Checkpoint:** The directory `results/CorcesATAC/dea_limma/normCQN_OvA_cell_type/feature_lists/` contains 26 files (e.g., `Mono_{up|down}_features.txt`), one for each comparison (i.e., cell type) and direction (up/down), listing all regions that passed the filtering criteria, for significantly differential accessibility, for downstream enrichment analysis.
+
+### 4.7 • Biological Interpretation with [`enrichment_analysis`](https://github.com/epigen/enrichment_analysis)
+
+*Configuration:* [`config/CorcesATAC/CorcesATAC_enrichment_analysis_config.yaml`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesATAC/CorcesATAC_enrichment_analysis_config.yaml)\
+*Annotation:* [`config/CorcesATAC/CorcesATAC_enrichment_analysis_annotation.csv`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesATAC/CorcesATAC_enrichment_analysis_annotation.csv)
+
+Before we continue, we need convert our filtered lists of differentially accessible consensus regions to the required `BED` format using a dedicated rule called `CorcesATAC_convert_features2bed`. To characterize and understand the biological functions underlying our cell-type-specific regions, we perform **enrichment analysis**. Using the genomic region feature lists from the previous step, the `enrichment_analysis` module performs an over-representation analysis (ORA) on the "more open" (i.e., `up`) regions of each cell type using [GREAT](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010378), a tool to test for functional enrichment of genomic regions. We query the [Azimuth](https://azimuth.hubmapconsortium.org/) and [Reactome](https://reactome.org/) databases to confirm cell type specificity and find biological processes or pathways that are significantly enriched among the differentially open regions for each cell type.
+
+The results are aggregated and visualized as a bubble-heatmap, showing the top enriched terms for each cell type comparison. This provides a high-level biological interpretation of what differentiates or unites cell types. Interestingly, the enrichment results for differentiated cells are as expected, but the progenitors are enriched in neuronal terms and do not show distinctive patterns. This might have mutliple reasons such as missing (modality/biology-specific) information in the databases, which is an inherent limitation to enrichment analyses.
+
+<div align="center"><strong>Top enrichment analysis results for B cells</strong></div>
+
+Azimuth 2023            |  Reactome
+:-------------------------:|:-------------------------:
+![Enrichment analysis of Bcells using the Azimuth database](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/Bcell_Azimuth_2023.png)|![Enrichment analysis of Bcells using the Reactome database](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/Bcell_ReactomePathways.png)
+
+<div align="center"><strong>Enrichment analysis results summary across cell types</strong></div>
+
+Azimuth 2023            |  Reactome
+:-------------------------:|:-------------------------:
+![Enrichment analysis summary using the Azimuth database](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/cell_types_Azimuth_2023_summary.png)|![Enrichment analysis summary using the Reactome database](https://github.com/epigen/MrBiomics/blob/main/docs/CorcesATAC/cell_types_ReactomePathways_summary.png)
+
+> [!NOTE]
+> **Checkpoint:** Summary plots and tables are available in `results/CorcesATAC/enrichment_analysis/cell_types/`. The enrichment results are biologically plausible and align with the known functions of differentiated hematopoietic cell types, but are not as clear for progenitors.
+
+### 4.8 • Custom Analysis: Computational Lineage Reconstruction
+
+*Custom script:* [`workflow/scripts/crossprediction.py`](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/crossprediction.py)
+
+Finally, to demonstrate the power of adding custom code to a modular workflow, we perform machine learning-based lineage reconstruction. We use a custom Python script ([`crossprediction.py`](https://github.com/epigen/MrBiomics/blob/main/workflow/scripts/crossprediction.py)) that trains a multinomial **logistic regression classifier** with elastic-net regularization for each cell type on the normalized and integrated highly variable feature dataset `normCQN_integrated_HVF`.
+
+The script employs a **Leave-One-Group-Out (LOGO)** cross-prediction strategy to identify similarities between groups: to predict relationships for one cell type, it is held out, and a model is trained on all other cell types. The prediction probabilities of the held-out samples are aggregated into a similarity matrix. This (adjacency) matrix, when visualized as a graph, computationally reconstructs the human hematopoietic lineage, closely matching the known biological hierarchy.
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/epigen/MrBiomics/main/docs/CorcesATAC/crossprediction_graph.png" alt="Crossprediction graph reconstruction of human hematopoietic lineage" width="500"/>
+<p><em>Crossprediction graph reconstruction of human hematopoietic lineage by similarity</em></p>
+</div>
+
+We additionally leveraged the interpretability of logistic regression to identify the top five most positive predictive features (here regions annotated with genes) for every class (here cell type).
+
+| Bcell     | CD4Tcell | CD8Tcell  | CLP       | CMP       | Ery         | GMP       | HSC       | LMPP         | MEP       | MPP     | Mono      | NKcell     |
+|-----------|----------|-----------|-----------|-----------|-------------|-----------|-----------|--------------|-----------|---------|-----------|------------|
+| CBLB      | CCR4     | CD8A      | GARIN6    | LOC401478 | LINC01762   | LINC00607 | GRIN2A    | PRDM5        | CNTNAP2   | PRG4    | LINC01370 | TRD-AS1    |
+| LINC00158 | WDR41    | TPST2     | VAV3      | SEMA4D    | TMT1A       | KCNK13    | TMEM131L  | VSX1         | TYRP1     | PLXNA4  | MIR125B1  | STARD4     |
+| BHLHE41   | ADAM23   | KLRK1     | OTOL1     | DNAJC1    | DENND2B-AS1 | MIR28     | THAP3P1   | LINC01374    | GALNT17   | KIFAP3  | KCNK13    | LINC02760  |
+| SNORA70F  | NLN      | MAGI2-AS3 | BAALC-AS1 | NEDD9     | HECTD4      | LOC401478 | LINC02737 | MIR8054      | LINC02501 | RINL    | CCL20     | FAM133B    |
+| LINC01350 | CHRM3    | ROBO1     | AKAP12    | MIR3680-2 | LINC01845   | OSBPL8    | FNDC3A    | LOC101927082 | NFKB1     | MIR6507 | MIR4790   | SLC9A9-AS1 |
+
+> [!NOTE]
+> **Checkpoint:** The adjacency matrix is saved to `results/CorcesATAC/special_analyses/crossprediction/adjacency_matrix.csv`. When visualized, the resulting graph largely reflects the hierarchy of the human hematopoietic lineage.
+
+> [!IMPORTANT]
+> **Explore the full interactive report:**
+> This wiki page highlights key findings, but many more results are available for exploration. For a deeper dive, please see the [complete interactive Snakemake report](https://medical-epigenomics.org/papers/MrBiomics/), where all outputs specific to this recipe are prefixed with `CorcesATAC_*`.
+
+## 5 • Common Pitfalls
+
+Even with a robust workflow, several issues can arise. Awareness of these potential problems can save significant time and prevent incorrect conclusions.
+
+*   **Poor Data Quality:** As seen with run `SRR2920495` poor quality sample are not uncommon in biology. Low-quality reads can severely impact results. **Always** closely investigate QC results and remove outlier samples before proceeding with downstream analysis.
+*   **Resource Management:** This analysis requires significant computational resources (~750GB disk space, ~5 hours on an HPC). Ensure adequate resources are available before starting. Running out of disk space mid-workflow can lead to downstream problems.
+*   **Incorrect Normalization or Model:** Choosing the wrong normalization method or model can fail to remove technical artifacts or worse, remove real biological signal. The **confounding factor analysis** is a critical diagnostic for choosing an appropriate method like CQN and inform the modeling approach.
+*   **Limitation of ML interpretation:** The computational lineage reconstruction demonstrates how easy it is to build your custom analyses on top of a modular workflow's results, but its simple interpretability approach has limitations. We identify features (here genomic regions annotated with genes) that are positive predictors but will miss features whose importance lies in being absent or down-regulated.
+
+> [!NOTE]
+> **Checkpoint:** Before starting a new analysis, verify data quality, resource availability, and critically question the rationale of your analysis choices.
+
+## 6 • Frequently Asked Questions (FAQ)
+
+This section provides answers to common questions.
+
+*   **Why was Conditional Quantile Normalization (CQN) used?**
+    CQN performed the best with regards to the removal of tehcnical covariates as seen in the confounding factor analysis results. It is specifically designed to correct for feature-level biases such as GC content and feature length, in addition to library size, of which the latter exhibits a high variability when working with genomic consensus regions.
+
+*   **What is the purpose of the One-vs-All (OvA) differential accessibility analysis?**
+    The OvA strategy is ideal for finding a signature for each group in a multi-class experiment. By comparing each cell type to the average of all others, we identify regions that make that cell type distinct within the context of the entire system.
+
+*   **Why were the `donor` and `peaks` variables included in the `limma` model?**
+    The data comes from multiple human donors, which can introduce biological and technical variability (a "batch effect"). Depending on sample quality a different number of peaks can be called per sample. Both were found to significantly confound the data. Therefore, including `donor` and `peaks` in the model (`~ 0 + cell_type + donor + peaks`) allowed `limma` to estimate and account for their effect, increasing the statistical power to detect differences between cell types.
+
+> [!IMPORTANT]  
+> Feedback, questions, or comments are very welcome, you can reach me via [LinkedIn](https://www.linkedin.com/in/stephan-reichl/).
