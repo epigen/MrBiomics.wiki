@@ -17,6 +17,7 @@ It is required to make this part of the module by including [a separate Snakemak
 ### Report
 The files contained in the report are most of the time a subset of all results focusing on visualizations.
 ```bash
+cd /path/to/module
 # this can take a few minutes, depending on the size and number of files in the results
 snakemake --report /absolute/path/to/report.zip
 ```
@@ -37,4 +38,14 @@ Some modules download or transform and store resources during their execution. T
 > [!IMPORTANT]
 > **The `{project}` result-directory, resources and the report, deliberately follow the same structure for every module to enable the (repetitive) usage of different modules within one project with multiple data sets without interference with each other (see the [[Module usage in Projects|Module-Usage-in-Projects]] wiki page for details).**
 
+
+
+Here is a bash command that automates building and publishing the self-contained Snakemake HTML report for a given module at the provided location `P`.
+```bash
+cd /path/to/module;
+P=/path/for/the/report/; \
+snakemake --report "$P/report.zip" && { \
+    unzip -o "$P/report.zip" -d "$P" && rm -f "$P/report.zip" ; } && \
+chmod -R +r "$P"
+```
 
