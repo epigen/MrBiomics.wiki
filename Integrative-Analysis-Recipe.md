@@ -15,6 +15,10 @@ If this is not feasible or meaningful the "raw" data has to be integrated, which
 
 This recipe demonstrates one such approach where matched multi-omics data are processed together to enable joint statistical testing. By computationally integrating RNA-seq and ATAC-seq data, we can directly model the differences between chromatin accessibility and gene expression. This allows us to systematically identify genes with **epigenetic potential** (high accessibility but low expression) and those with **relative transcriptional abundance** (higher expression than expected from accessibility).
 
+> [!NOTE]
+> **Origins of this Method:**
+> The concept of **epigenetic potential** was first introduced by [Krausgruber, Fortelny, et al.](https://www.nature.com/articles/s41586-020-2424-4) to demonstrate that non-immune structural cells are epigenetically primed for a rapid immune response under homeostatic conditions. Building on this, [Traxler, Reichl, et al.](https://doi.org/10.1016/j.cels.2025.101346) extended the framework by introducing the complementary concept of **relative transcriptional abundance**. They applied this dual approach to study the *dynamics* of gene regulation, showing how the relationship between chromatin accessibility and gene expression shifts over time in macrophages during a *Listeria* infection.
+
 > [!IMPORTANT]
 > **Why:** This method moves beyond simple correlation to statistically pinpoint genes where the regulatory relationship is decoupled. It provides a robust framework for discovering genes that are "primed" for future activation or are driven by exceptionally strong regulatory inputs, offering a deeper view into the mechanisms of cell identity and function.
 
