@@ -279,6 +279,12 @@ Azimuth 2023            |  Reactome
 
 *Custom script:* [`workflow/scripts/crossprediction.py`](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/crossprediction.py)
 
+> [!NOTE]
+> **The Crossprediction Method for Inferring Biological Similarity:**
+> Our **crossprediction** approach is a machine learning technique designed to quantify the similarity between biological groups based on their high-dimensional molecular profiles. It employs a **Leave-One-Group-Out (LOGO)** cross-validation strategy where a multi-class classifier (e.g., logistic regression) is trained on all groups except one, and then used to predict the class probabilities of the withheld group. The resulting prediction probabilities form a similarity matrix, where a high probability of misclassification between two groups indicates a high degree of similarity.
+>
+> This method was first introduced by [Farlik, Halbritter, et al.](https://doi.org/10.1016/j.stem.2016.10.019) to computationally reconstruct the human hematopoietic lineage from **DNA methylation** profiles. It was later adapted by [Traxler, Reichl, et al.](https://doi.org/10.1016/j.cels.2025.101346) to infer functional relationships between gene knockouts from **scCRISPR-seq** perturbation signatures, successfully validated by identifying members of known protein complexes.
+
 Finally, to demonstrate the power of adding custom code to a modular workflow, we perform machine learning-based lineage reconstruction. We use a custom Python script ([`crossprediction.py`](https://github.com/epigen/MrBiomics/blob/main/workflow/scripts/crossprediction.py)) that trains a multinomial **logistic regression classifier** with elastic-net regularization for each cell type on the normalized and integrated highly variable feature dataset `normCQN_integrated_HVF`.
 
 The script employs a **Leave-One-Group-Out (LOGO)** cross-prediction strategy to identify similarities between groups: to predict relationships for one cell type, it is held out, and a model is trained on all other cell types. The prediction probabilities of the held-out samples are aggregated into a similarity matrix. This (adjacency) matrix, when visualized as a graph, computationally reconstructs the human hematopoietic lineage, closely matching the known biological hierarchy.

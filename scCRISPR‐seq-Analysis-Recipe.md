@@ -41,3 +41,13 @@ Templates for a Methods section of a scientific publication can be found in each
 # Results
 
 --- COMING SOON ---
+
+### 4.8 • Custom Analysis: Computational Lineage Reconstruction
+
+*Custom script:* [`workflow/scripts/crossprediction.py`](https://github.com/epigen/MrBiomics/tree/main/workflow/scripts/crossprediction.py)
+
+> [!NOTE]
+> **The Crossprediction Method for Inferring Biological Similarity:**
+> Our **crossprediction** approach is a machine learning technique designed to quantify the similarity between biological groups based on their high-dimensional molecular profiles. It employs a **Leave-One-Group-Out (LOGO)** cross-validation strategy where a multi-class classifier (e.g., logistic regression) is trained on all groups except one, and then used to predict the class probabilities of the withheld group. The resulting prediction probabilities form a similarity matrix, where a high probability of misclassification between two groups indicates a high degree of similarity.
+>
+> This method was first introduced by [Farlik, Halbritter, et al.](https://doi.org/10.1016/j.stem.2016.10.019) to computationally reconstruct the human hematopoietic lineage from **DNA methylation** profiles. It was later adapted by [Traxler, Reichl, et al.](https://doi.org/10.1016/j.cels.2025.101346) to infer functional relationships between gene knockouts from **scCRISPR-seq** perturbation signatures, successfully validated by identifying members of known protein complexes.
