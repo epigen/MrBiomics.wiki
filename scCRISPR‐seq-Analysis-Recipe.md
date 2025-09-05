@@ -2,12 +2,11 @@ The **scCRISPR-seq Analysis Recipe** takes you from raw count matrices to enrich
 
 ```mermaid
 flowchart LR;
-    ngs_fetch-->scrnaseq_processing_seurat;
     scrnaseq_processing_seurat-->unsupervised_analysis;
     scrnaseq_processing_seurat-->mixscape_seurat;
-    mixscape_seurat-->genome_tracks;
     mixscape_seurat-->unsupervised_analysis;
     mixscape_seurat-->dea_seurat;
+    mixscape_seurat-->crossprediction;
     dea_seurat-->enrichment_analysis;
 ```
 
