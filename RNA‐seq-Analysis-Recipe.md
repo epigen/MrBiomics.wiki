@@ -11,9 +11,12 @@ The **RNA-seq Analysis Recipe** takes you from publicly available raw [uBAM](htt
 
 In this tutorial, we want to identify the **gene signatures** and **biological pathways** that characterize 13 distinct cell types within the human hematopoietic system. We will re-analyze a published RNA-seq dataset from [Corces et al. (2016)](https://www.nature.com/articles/ng.3646), which we call `CorcesRNA`, to demonstrate a reproducible and modular analysis workflow. Below we provide a complete guide for analyzing this dataset, starting from retrieving raw sequence files and culminating in the identification of cell-type-specific gene signatures, enrichments and the computational reconstruction of the hematopoietic lineage.
 
+> [!TIP]
+> **This recipe is also ideal for pseudobulk scRNA-seq analysis!**
+> While this tutorial uses a bulk RNA-seq dataset, the workflow is perfectly suited for analyzing **pseudobulked single-cell RNA-seq (scRNA-seq) data**. Analyzing pseudobulk samples, e.g., by aggregating counts for each cell type, condition and patient, is a statistically robust method to handle inter-individual variability and avoid the [false positives common in single-cell-level analyses](https://www.nature.com/articles/s41586-025-08988-y). You can then use the processing (with `spilterlize_integrat`), powerful linear modeling (with `dea_limma`) and enrichment analysis (`enrichment_analysis`) described here to analyze complex experimental designs with many covariates (e.g., `~ cell_type + condition + patient`).
+
 > [!IMPORTANT]
 > **Why:** Identifying gene expression signatures that characterize distinct cell types or biological states is a cornerstone of modern molecular biology. This process is fundamental for understanding complex systems like development, immunity, and disease. Furthermore, the resulting genes can serve in basic research as markers or in translational research for diagnostics, therapeutic targeting, or engineering new cellular functions.
-
 
 At the end of this tutorial, you will have a clear understanding of the scientific goals and the biological context of RNA-seq analysis.
 

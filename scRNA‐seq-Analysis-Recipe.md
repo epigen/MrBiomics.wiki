@@ -23,7 +23,7 @@ The following Modules are used in this Recipe:
 5. [Differential Analysis using Seurat](https://github.com/epigen/dea_seurat) to identify and visualize statistically significantly differentially expressed genes between groups.
 6.  [Enrichment Analysis](https://github.com/epigen/enrichment_analysis) for biomedical interpretation of differential analysis results using prior knowledge.
 
-- [ ] add pseudobulk analysis as orthogonal analysis that adds modeling capabilities
+- [ ] add (note on) pseudobulk analysis as orthogonal analysis that adds modeling capabilities
 
 # Strategy
 
