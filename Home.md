@@ -14,8 +14,6 @@ Here you find:
 
 *Click to view the latest project slide deck.*
 
-
-
 ## 🌟 Motivation
 Three (subjective) key observations at the end of 2021 motivated me to start this project.
   * Increased demand, but limited resources.
@@ -30,3 +28,16 @@ Three (subjective) key observations at the end of 2021 motivated me to start thi
     * Established analyses/approaches are often “reinvented”, leading to irreproducible results.
     * Recent developments in workflow management enable a mindset shift towards software engineering best practices.
     * Compounding effects of re-using established best practices become possible.
+
+## 💡 Conference poster
+
+<div align="center">
+<a href="https://github.com/epigen/MrBiomics/blob/main/docs/MrBiomics_Poster.png">
+    <img src="https://github.com/epigen/MrBiomics/blob/main/docs/MrBiomics_Poster.png" alt="MrBiomics Poster" width="600"/>
+</a>
+
+<p><em>Conference poster featured at<br>
+    AITHYRA's Symposium "AI for Life Science" (2025-09)<br>
+    CSHL Genome Informatics (2025-11)</em></p>
+
+</div>
