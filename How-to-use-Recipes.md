@@ -30,6 +30,19 @@ All Recipes assume a consistent project structure. Before running, ensure you ha
 > [!TIP]
 > For users of Unix/Linux/HPC systems or with large datasets, we recommend using **symbolic links** (`ln -s`) to point to your `data/`, `resources/` and `results` folders (e.g., on another partition). This avoids unnecessary accumulation of large files in your repository.
 
+
+### Adapting a Recipe for Your Data
+
+To begin your analysis, start by cloning the main [MrBiomics repository](https://github.com/epigen/MrBiomics) to your local machine. From there, you can copy the specific files from a recipe that match your intended analysis.
+
+For example, to perform a (pseudo)bulk RNA-seq analysis, you would copy all files related to the `CorcesRNA` recipe, including the general `Snakefile`, the dataset's Snakefile `CorcesRNA.smk` and associated configuration and annotation files in `config/CorcesRNA/`.
+
+Next, adapt the recipe to your own data:
+1.  **Rename Files:** Replace all instances of the original dataset's shortname (e.g., `CorcesRNA`) with a shortname for your own dataset.
+2.  **Update Configurations:** Modify the annotation and configuration files to match your experimental design, sample details, and desired analysis parameters.
+
+Once your files are adapted, you can proceed with the iterative, module-by-module execution as described next.
+
 ### Run them Module-by-Module
 
 Each Recipe comes with pre-filled **configuration and annotation files** to analyze a specific public dataset and can be run end-to-end to reproduce the reported results out-of-the-box. 
