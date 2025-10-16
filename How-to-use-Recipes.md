@@ -35,13 +35,13 @@ All Recipes assume a consistent project structure. Before running, ensure you ha
 
 To begin your analysis, start by cloning the main [MrBiomics repository](https://github.com/epigen/MrBiomics) to your local machine. From there, you can copy the specific files from a recipe that match your intended analysis.
 
-For example, to perform a (pseudo)bulk RNA-seq analysis, you would copy all files related to the `CorcesRNA` recipe, including the general `Snakefile`, the dataset's Snakefile `CorcesRNA.smk` and associated configuration and annotation files in `config/CorcesRNA/`.
+For example, to perform a (pseudo)bulk RNA-seq analysis, you would copy and apat the recipe to your own data. Concretely: 
+1.  **Copy Files:** Copy all files related to the `CorcesRNA` recipe, including the general `Snakefile`, the dataset's Snakefile `CorcesRNA.smk` and associated configuration and annotation files in `config/CorcesRNA/`.
+2.  **Rename Files:** Replace all instances of the original dataset's shortname (e.g., `CorcesRNA`) with a shortname for your own dataset.
+3.  **Comment Modules:** Comment all modules in the `.smk` file and their corresponding results in the `Snakefile` to enable module-by-module execution wihtout errors (described below).
+4.  **Update Configurations:** Modify the annotation and configuration files to match your experimental design, sample details, and desired analysis parameters. We recommend doing this module-by-module because configurations and parameters often depend on results of a preceeding module.
 
-Next, adapt the recipe to your own data:
-1.  **Rename Files:** Replace all instances of the original dataset's shortname (e.g., `CorcesRNA`) with a shortname for your own dataset.
-2.  **Update Configurations:** Modify the annotation and configuration files to match your experimental design, sample details, and desired analysis parameters.
-
-Once your files are adapted, you can proceed with the iterative, module-by-module execution as described next.
+Once your files are set up, you can proceed with the iterative, module-by-module execution as described next.
 
 ### Run them Module-by-Module
 
