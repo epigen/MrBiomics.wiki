@@ -1,10 +1,11 @@
 # Welcome to the MrBiomics wiki!
 Here you find: 
-* A [[Quickstart|Quickstart]] guide to see first results within minutes using a pre-configured workflow applied to a real-world dataset.
+* A [[quickstart|Quickstart]] guide to see first results within minutes using a pre-configured workflow applied to a real-world dataset.
 * Detailed instructions, including code snippets, on how to use individual MrBiomics [**Modules**](https://github.com/epigen/MrBiomics/blob/main/README.md#-modules).
-* A [[tutorial|Module-Usage-in-Projects]] on how to use modules within your Snakemake workflows or projects. 
+* A [[tutorial|Module-Usage-in-Projects]] on how to use [**Modules**](https://github.com/epigen/MrBiomics/blob/main/README.md#-modules) within your Snakemake workflows or projects. 
 * Module [[specifications|Sustainability-&-Reproducibility]] that ensure compatibility, reproducibility, and sustainability.
-* [**Recipes**](https://github.com/epigen/MrBiomics/blob/main/README.md#-recipes) for the most conceivable standard analyses, including tutorials, e.g., for comprehensive [[RNA-seq Analysis|RNA‐seq-Analysis-Recipe]]. 
+* A [[tutorial|How-to-use-Recipes]] on how to use our best-practice [**Recipes**](https://github.com/epigen/MrBiomics/blob/main/README.md#-recipes) on your own data or projects.
+* [**Recipes**](https://github.com/epigen/MrBiomics/blob/main/README.md#-recipes) for the most common standard analyses, including tutorials, e.g., for comprehensive [[RNA-seq Analysis|RNA‐seq-Analysis-Recipe]]. 
 
 > [!TIP]
 > Use the sidebar for easier navigation.

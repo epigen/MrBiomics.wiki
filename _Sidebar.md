@@ -1,4 +1,4 @@
-### [[Start Here|Quickstart]]
+### [[Start Here (Quickstart)|Quickstart]]
 
 ### [Modules](https://github.com/epigen/MrBiomics#-modules)
 + [[How to install a Module?|Installation]]
