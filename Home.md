@@ -1,5 +1,6 @@
 # Welcome to the MrBiomics wiki!
 Here you find: 
+* A [[Quickstart|Quickstart]] guide to see first results within minutes using a pre-configured workflow applied to a real-world dataset.
 * Detailed instructions, including code snippets, on how to use individual MrBiomics [**Modules**](https://github.com/epigen/MrBiomics/blob/main/README.md#-modules).
 * A [[tutorial|Module-Usage-in-Projects]] on how to use modules within your Snakemake workflows or projects. 
 * Module [[specifications|Sustainability-&-Reproducibility]] that ensure compatibility, reproducibility, and sustainability.
