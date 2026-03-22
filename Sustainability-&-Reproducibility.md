@@ -1,10 +1,20 @@
-To ensure sustainable development, implicit documentation, and reproducibility each `{module}` has to fulfill the following requirements/specifications:
+To ensure sustainable development, implicit documentation, reproducibility and composability(!) each MrBiomics `{module}` has to fulfill the following requirements/specifications:
+- **Follow Best Practices**
+    - Follow the official [Snakemake best practices](https://snakemake.readthedocs.io/en/stable/snakefiles/best_practices.html).
+    - For code formatting use:
+        - Snakemake: [snakefmt](https://github.com/snakemake/snakefmt)
+        - Markdown/YAML: [prettier](https://github.com/prettier/prettier) with [prettier config file](https://github.com/epigen/MrBiomics/blob/main/.prettierrc.yml)
+        - Python: [black](https://github.com/psf/black)
+        - R: [styler](https://github.com/r-lib/styler/)
+    - For local formatting, we provide a [conda environment](https://github.com/epigen/MrBiomics/blob/main/helpers/formatting.yml).
+    - After creating the conda environment locally (`conda env create -f helpers/formatting.yml`), you can use the provided [formatting shell script](https://github.com/epigen/MrBiomics/blob/main/helpers/format.sh) (`sh helpers/format.sh`).
+    - For automated GitHub checks upon push and pull requests, see our [workflow](https://github.com/epigen/MrBiomics/blob/main/.github/workflows/lint.yml).
 - **Traceability/Provenance & End-to-End Workflows**
     - If the workflow uses external resources (i.e., files) that are defined in `configs` they have to be defined as `input` to the respective `rule` (and not `params`) to enable traceability/provenance and end-to-end execution in multi-module workflows.
     - Never use any `configs` directly in scripts (or [shell](https://github.com/snakemake/snakemake/issues/1688)). Instead always provide them via `params`. Defining `params` for `configs` seems redundant but makes rules more readable/transparent and enables traceability for Snakemake. Otherwise, Snakemake can not notice a change in parameters and trigger a rerun upon changes in the `config`.
 - **GitHub repository** for development and version control.
     - Descriptive name (i.e., what it does and its purpose e.g, `dea_limma`) using Snakecase i.e., split by underscores `_`.
-    - `README` according to the provided [template](https://github.com/epigen/MrBiomics/blob/main/README_template.md).
+    - `README` according to the provided [template](https://github.com/epigen/MrBiomics/blob/main/helpers/README_template.md).
     - Repository structure according to [Snakemake's best practice](https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html).
     - [Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) (i.e., versions) according to the [semantic versioning scheme](https://semver.org/).
     - Workflow rulegraph in `workflow/dags/rulegraph.svg`
@@ -30,12 +40,12 @@ To ensure sustainable development, implicit documentation, and reproducibility e
    - By fulfilling the requirements for [Standardized Usage](https://snakemake.github.io/snakemake-workflow-catalog/?rules=true), the workflow will be automatically indexed.
    - Every GitHub release will trigger the catalog entry to be updated.
 - **Snakemake Report** for implicit documentation and presentation of results.
-    - Follow the specified [[Report|Results-&-Reports]] structure to enhance reproducibility (via [export](https://gist.github.com/sreichl/c6bda9e4193329ead05e5f2a39b22709) of used software and configuration) and to ensure module compatibility.
+    - Follow the specified [[Report|Results-&-Reports]] structure to enhance reproducibility (via [export](https://gist.github.com/sreichl/c6bda9e4193329ead05e5f2a39b22709) of used software and configuration) and to ensure module composability.
 - **Result directory**
-    - Follow the specified [[Result|Results-&-Reports]] structure to enhance reproducibility (via [export](https://gist.github.com/sreichl/c6bda9e4193329ead05e5f2a39b22709) of used software and configuration) and to ensure module compatibility.
+    - Follow the specified [[Result|Results-&-Reports]] structure to enhance reproducibility (via [export](https://gist.github.com/sreichl/c6bda9e4193329ead05e5f2a39b22709) of used software and configuration) and to ensure module composability.
 - **Software Management with [conda](https://docs.conda.io/en/latest/)** for reproducibility and portability.
   - Specify the exact version of every entry in your conda environment specification files (`workflow/envs/*.yaml`).
-  - (CAVEAT: Currently not recommended due to an unresolved [Snakemake issue](https://github.com/snakemake/snakemake/issues/3212)) For maximal compatibility define your [global workflow dependencies](https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html#global-workflow-dependencies) in `workflow/envs/global.yaml` containing all required software for the execution of the `Snakefile`.
+  - (CAVEAT: Currently **not** recommended due to an unresolved [Snakemake issue](https://github.com/snakemake/snakemake/issues/3212)) For maximal compatibility define your [global workflow dependencies](https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html#global-workflow-dependencies) in `workflow/envs/global.yaml` containing all required software for the execution of the `Snakefile`.
 - **Workflow specific profile**
   - Provide a [workflow specific profile](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles) in `workflow/profiles/default/config.yaml` for workflow-specific parameters or resources.
 - Use the `min_version` directive in your `Snakefile`
@@ -49,7 +59,7 @@ To ensure sustainable development, implicit documentation, and reproducibility e
 - **Add the `{module}` to the summary table** with all modules in this repository's README under [Modules](https://github.com/epigen/MrBiomics?tab=readme-ov-file#-modules).
 
 # Checklist
-- [ ] GitHub repository with README, LICENSE, CITATION.cff, [Snakemake Workflow Catalog entry](https://snakemake.github.io/snakemake-workflow-catalog/), and conda `YAML`specifications with exact versions.
+- [ ] GitHub repository with README, LICENSE, CITATION.cff, [Snakemake Workflow Catalog entry](https://snakemake.github.io/snakemake-workflow-catalog/), conda `YAML`specifications with exact versions, and automated GitHub checks.
 - [ ] Zenodo repository via GitHub webhook.
 - [ ] GitHub release to trigger Zenodo DOI generation.
 - [ ] Add general and version-specific DOI to the GitHub README, CITATION.cff, and MrBiomics [Modules](https://github.com/epigen/MrBiomics?tab=readme-ov-file#-modules).
