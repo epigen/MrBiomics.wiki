@@ -3,7 +3,7 @@ To ensure sustainable development, implicit documentation, reproducibility and c
     - **Code Formatting**
         - Use the following tools for code formatting:
             - Snakemake: [snakefmt](https://github.com/snakemake/snakefmt)
-            - Markdown/YAML: [prettier](https://github.com/prettier/prettier) with [prettier config file](https://github.com/epigen/MrBiomics/blob/main/.prettierrc.yml)
+            - Markdown/YAML: [prettier](https://github.com/prettier/prettier)
             - Python: [black](https://github.com/psf/black)
             - R: [styler](https://github.com/r-lib/styler/)
         - For local formatting, we provide a [conda environment](https://github.com/epigen/MrBiomics/blob/main/helpers/formatting.yml).
