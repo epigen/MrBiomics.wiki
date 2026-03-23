@@ -1,14 +1,25 @@
 To ensure sustainable development, implicit documentation, reproducibility and composability(!) each MrBiomics `{module}` has to fulfill the following requirements/specifications:
-- **Follow Best Practices**
-    - Follow the official [Snakemake best practices](https://snakemake.readthedocs.io/en/stable/snakefiles/best_practices.html).
-    - For code formatting use:
-        - Snakemake: [snakefmt](https://github.com/snakemake/snakefmt)
-        - Markdown/YAML: [prettier](https://github.com/prettier/prettier) with [prettier config file](https://github.com/epigen/MrBiomics/blob/main/.prettierrc.yml)
-        - Python: [black](https://github.com/psf/black)
-        - R: [styler](https://github.com/r-lib/styler/)
-    - For local formatting, we provide a [conda environment](https://github.com/epigen/MrBiomics/blob/main/helpers/formatting.yml).
-    - After creating the conda environment locally (`conda env create -f helpers/formatting.yml`), you can use the provided [formatting shell script](https://github.com/epigen/MrBiomics/blob/main/helpers/format.sh) (`sh helpers/format.sh`).
-    - For automated GitHub checks upon push and pull requests, see our [workflow](https://github.com/epigen/MrBiomics/blob/main/.github/workflows/lint.yml).
+- **Follow [Snakemake Best Practices](https://snakemake.readthedocs.io/en/stable/snakefiles/best_practices.html)**
+    - **Code Formatting**
+        - Use the following tools for code formatting:
+            - Snakemake: [snakefmt](https://github.com/snakemake/snakefmt)
+            - Markdown/YAML: [prettier](https://github.com/prettier/prettier) with [prettier config file](https://github.com/epigen/MrBiomics/blob/main/.prettierrc.yml)
+            - Python: [black](https://github.com/psf/black)
+            - R: [styler](https://github.com/r-lib/styler/)
+        - For local formatting, we provide a [conda environment](https://github.com/epigen/MrBiomics/blob/main/helpers/formatting.yml).
+        - After creating the conda environment locally (`conda env create -f helpers/formatting.yml`), you can use the provided [formatting shell script](https://github.com/epigen/MrBiomics/blob/main/helpers/format.sh) (`sh helpers/format.sh`).
+        - For automated GitHub checks upon push and pull requests, see our [workflow](https://github.com/epigen/MrBiomics/blob/main/.github/workflows/lint.yml).
+    - **[Validate]((https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#validation)) `config` & `annot` Files using Schemas**
+        - Place all schema files in `{module}/workflow/schemas/`.
+        - Validate within `{module}/Snakefile` after loading your config/annot files.
+        ```python
+        configfile: os.path.join("config", "config.yaml")
+        validate(config, os.path.join("schemas", "config.schema.yaml"))
+        ```
+        - AI prompt to help in the schema generation:
+            ```text
+            Inspect the Snakemake workflow and corresponding docs and identify every configuration or annotation field that is actually used. Create JSON Schema documents in YAML format under `workflow/schemas/` to match the real contract enforced by the workflow, not just the docs. Keep the schemas strict but simple, and prefer validator-compatible keywords. Update nearby documentation only if it helps future maintainers understand the validation setup. Use `https://json-schema.org/draft/2020-12/schema` for `$schema`.
+            ```
 - **Traceability/Provenance & End-to-End Workflows**
     - If the workflow uses external resources (i.e., files) that are defined in `configs` they have to be defined as `input` to the respective `rule` (and not `params`) to enable traceability/provenance and end-to-end execution in multi-module workflows.
     - Never use any `configs` directly in scripts (or [shell](https://github.com/snakemake/snakemake/issues/1688)). Instead always provide them via `params`. Defining `params` for `configs` seems redundant but makes rules more readable/transparent and enables traceability for Snakemake. Otherwise, Snakemake can not notice a change in parameters and trigger a rerun upon changes in the `config`.
