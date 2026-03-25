@@ -9,7 +9,7 @@ The quickstart uses four BED files with genomic regions and one shared backgroun
 - `docs/quickstart/data/Ery_up_features.bed`
 - `docs/quickstart/data/Mono_up_features.bed`
 - shared background: `docs/quickstart/data/ALL_features.bed`
-These regions comes from a RNAseq differential expression analysis made using the [`enrichment_analysis`](https://github.com/epigen/dea_limma)from different cells in the hematopoietic group. 
+These regions comes from a RNAseq differential expression analysis made using the [`MrBiomics' differential analysis`](https://github.com/epigen/dea_limma)module from different cells in the hematopoietic group. 
 All four region sets are assigned to one group, `hematatopoietic`, in the annotation file `config/quickstart/quickstart_enrichment_analysis_annotation.csv`. 
 
 We then run a GREAT analysis, using the [`enrichment_analysis`](https://github.com/epigen/enrichment_analysis) module on the `resources/Azimuth_2023.gmt` database, to see which motifs are enriched and see if we can recover the cell types with this analysis.
