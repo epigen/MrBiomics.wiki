@@ -1,16 +1,16 @@
 
-To quickly get a grasp of  what **MrBiomics** can do in practice, in this quickstart, we use genetic regions resulting from RNAseq differential expression processing from different hematopoietic cell types within an enrichment analysis, and recover the enrich terms associated to the input clel types. This small but realistic example shows how **MrBiomics** turns a set of genomic regions into interpretable biological results.
+To quickly get a grasp of  what **MrBiomics** can do in practice, in this quickstart, we use genetic regions resulting from RNAseq differential expression processing from different hematopoietic cell types within an enrichment analysis, and recover the enrich terms associated to the input cell types. This small but realistic example shows how **MrBiomics** turns a set of genomic regions into interpretable biological results.
 
 
 # What This Example Shows
 The quickstart uses four BED files with genomic regions and one shared background BED file:
 - `docs/quickstart/data/Bcell_up_features.bed`
-- `docs/quickstart/data/CD8cell_up_features.bed`
+- `docs/quickstart/data/CD8Tcell_up_features.bed`
 - `docs/quickstart/data/Ery_up_features.bed`
 - `docs/quickstart/data/Mono_up_features.bed`
 - shared background: `docs/quickstart/data/ALL_features.bed`
 These regions comes from a RNAseq differential expression analysis made using the [`MrBiomics' differential analysis`](https://github.com/epigen/dea_limma)module from different cells in the hematopoietic group. 
-All four region sets are assigned to one group, `hematatopoietic`, in the annotation file `config/quickstart/quickstart_enrichment_analysis_annotation.csv`. 
+All four region sets are assigned to one group, `hematopoietic`, in the annotation file `config/quickstart/quickstart_enrichment_analysis_annotation.csv`. 
 
 We then run a GREAT analysis, using the [`enrichment_analysis`](https://github.com/epigen/enrichment_analysis) module on the `resources/Azimuth_2023.gmt` database, to see which motifs are enriched and see if we can recover the cell types with this analysis.
 The analysis results are written to:
