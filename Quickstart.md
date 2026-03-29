@@ -1,63 +1,65 @@
+This quickstart gets you started with **MrBiomics** in minutes while already showcasing one of its coolest use cases 🚀: we use [`enrichment_analysis`](https://github.com/epigen/enrichment_analysis) and **GREAT** to turn hard-to-interpret BED files into biological functions and cell identities.
 
-To quickly get a grasp of  what **MrBiomics** can do in practice, in this quickstart, we use genetic regions resulting from RNAseq differential expression processing from different hematopoietic cell types within an enrichment analysis, and recover the enrich terms associated to the input cell types. This small but realistic example shows how **MrBiomics** turns a set of genomic regions into interpretable biological results.
+## Input regions and question 🧬
+The quickstart uses four query BED files and one shared background BED file:
 
+- [`docs/quickstart/data/Bcell_up_features.bed`](https://github.com/epigen/MrBiomics/blob/main/docs/quickstart/data/Bcell_up_features.bed)
+- [`docs/quickstart/data/CD8Tcell_up_features.bed`](https://github.com/epigen/MrBiomics/blob/main/docs/quickstart/data/CD8Tcell_up_features.bed)
+- [`docs/quickstart/data/Ery_up_features.bed`](https://github.com/epigen/MrBiomics/blob/main/docs/quickstart/data/Ery_up_features.bed)
+- [`docs/quickstart/data/Mono_up_features.bed`](https://github.com/epigen/MrBiomics/blob/main/docs/quickstart/data/Mono_up_features.bed)
+- shared background: [`docs/quickstart/data/ALL_features.bed`](https://github.com/epigen/MrBiomics/blob/main/docs/quickstart/data/ALL_features.bed)
 
-# What This Example Shows
-The quickstart uses four BED files with genomic regions and one shared background BED file:
-- `docs/quickstart/data/Bcell_up_features.bed`
-- `docs/quickstart/data/CD8Tcell_up_features.bed`
-- `docs/quickstart/data/Ery_up_features.bed`
-- `docs/quickstart/data/Mono_up_features.bed`
-- shared background: `docs/quickstart/data/ALL_features.bed`
-These regions comes from a RNAseq differential expression analysis made using the [`MrBiomics' differential analysis`](https://github.com/epigen/dea_limma)module from different cells in the hematopoietic group. 
-All four region sets are assigned to one group, `hematopoietic`, in the annotation file `config/quickstart/quickstart_enrichment_analysis_annotation.csv`. 
+These files are a compact copy of outputs from the full [[ATAC-seq Analysis Recipe|ATAC‐seq-Analysis-Recipe]], where the corresponding enrichment step is configured in [`config/CorcesATAC/CorcesATAC_enrichment_analysis_annotation.csv`](https://github.com/epigen/MrBiomics/blob/main/config/CorcesATAC/CorcesATAC_enrichment_analysis_annotation.csv). They come from a one-versus-all differential accessibility analysis of ATAC-seq data. The `up` BED files contain regions that are **more open**, meaning chromatin is more accessible in that cell type than in the average of the other hematopoietic cell types.
 
-We then run a GREAT analysis, using the [`enrichment_analysis`](https://github.com/epigen/enrichment_analysis) module on the `resources/Azimuth_2023.gmt` database, to see which motifs are enriched and see if we can recover the cell types with this analysis.
-The analysis results are written to:
-`results/quickstart/`
+Their mapping to names, groups, and background is defined in [`config/quickstart/quickstart_enrichment_analysis_annotation.csv`](https://github.com/epigen/MrBiomics/blob/main/config/quickstart/quickstart_enrichment_analysis_annotation.csv). All four query sets belong to the group `hematopoietic`.
 
-Here, the quickstart demonstrates how region sets from different hematopoietic lineages can be connected back to known cell-type annotations.
+The analysis settings are defined in [`config/quickstart/quickstart_enrichment_analysis_config.yaml`](https://github.com/epigen/MrBiomics/blob/main/config/quickstart/quickstart_enrichment_analysis_config.yaml). Here, **GREAT** is run on [`Azimuth_2023`](https://azimuth.hubmapconsortium.org/) and writes outputs to `results/quickstart/`.
 
-This demonstrates one of the central use cases of **MrBiomics**: starting from feature sets of interest and comparing them against curated biological knowledge bases in a fully reproducible way.
+> [!IMPORTANT]
+> **Can we recover the cell types from these BED files?**
+> That is the central question of this quickstart: starting only from differentially open genomic regions, can enrichment analysis recover the expected hematopoietic cell identities?
 
-Concretely, the quickstart shows how to:
-- run an enrichment analysis on genomic regions
-- generate per-feature-set result tables and plots
-- aggregate multiple feature sets into grouped summary plots for fast interpretation
+> [!TIP]
+> Click the BED files above before you run anything. Seeing the real inputs makes the rest of the quickstart much less abstract.
 
+## Run it ▶️
+If you want to set everything up from scratch:
 
-# Execution
-If you want to set everything up from scratch, you can use the following commands:
 ```console
-# create a dedicated conda environment containing Snakemake
 conda create -n snakemake -c conda-forge -c bioconda snakemake
-# clone the `MrBiomics` repository from GitHub
 git clone https://github.com/epigen/MrBiomics.git
-# move into the repository directory
 cd MrBiomics
-# activate the Snakemake environment
 conda activate snakemake
 ```
 
-Once you already have the repository and a working Snakemake environment, you can simply run:
+Then run the quickstart from the repository root:
+
 ```console
 snakemake --software-deployment-method conda --cores 1
 ```
 
-This starts the active default workflow, which currently points to the quickstart enrichment analysis.
-
 > [!NOTE]
-> The first run may take a few minutes because the required conda environments have to be created.
+> The first run may take around 10 minutes because Snakemake has to create the required conda environments.
 
-# How To Read The Results
-After the run finishes, the most informative files to inspect first are the grouped GREAT summary outputs in:
+## How it is wired 🛠️
+The quickstart is a small **MrBiomics workflow** in the main repository, not a standalone module run.
 
-`results/quickstart/enrichment_analysis/hematatopoietic/GREAT/Azimuth_2023/`
+- [`config/config.yaml`](https://github.com/epigen/MrBiomics/blob/main/config/config.yaml) activates the quickstart.
+- [`workflow/Snakefile`](https://github.com/epigen/MrBiomics/blob/main/workflow/Snakefile) loads the configured workflows.
+- [`workflow/rules/quickstart.smk`](https://github.com/epigen/MrBiomics/blob/main/workflow/rules/quickstart.smk) imports the external [`enrichment_analysis`](https://github.com/epigen/enrichment_analysis) module.
+- `docs/quickstart/data/` contains the example input BED files.
+- `results/quickstart/` contains the outputs.
 
-In particular:
-- `hematatopoietic_Azimuth_2023_summary_specificTerms.png`
+## What to look at first 🔎
+Start with the grouped summary results in:
 
-These grouped outputs summarize the enrichment signals across all four input region sets and provide the fastest overview of the quickstart.
+`results/quickstart/enrichment_analysis/hematopoietic/GREAT/Azimuth_2023/`
+
+The most useful file for a first read is:
+
+- `hematopoietic_Azimuth_2023_summary_specificTerms.png`
+
+This plot summarizes the enrichment signal across all four region sets and is the fastest way to see whether the quickstart recovered the expected biology.
 
 <a href="https://github.com/epigen/MrBiomics/blob/main/docs/quickstart/hematopoietic.png">
     <img src="https://github.com/epigen/MrBiomics/blob/main/docs/quickstart/hematopoietic.png" alt="Grouped GREAT summary plot for the hematopoietic quickstart" width="700"/>
@@ -65,24 +67,15 @@ These grouped outputs summarize the enrichment signals across all four input reg
 
 *Grouped GREAT summary plot showing how the quickstart region sets map to specific Azimuth annotations.*
 
-You can then look at the individual result folders for each region set, for example:
-- `results/quickstart/enrichment_analysis/Bcell/GREAT/Azimuth_2023/`
-- `results/quickstart/enrichment_analysis/CD8/GREAT/Azimuth_2023/`
-- `results/quickstart/enrichment_analysis/Ery/GREAT/Azimuth_2023/`
-- `results/quickstart/enrichment_analysis/Mono/GREAT/Azimuth_2023/`
-
-These per-set outputs are useful when you want to move from a high-level summary to the detailed enrichment results for one specific feature set.
-
-# Why This Matters
-The purpose of the quickstart is not just to show that the workflow runs. It is meant to help you build intuition for what **MrBiomics** gives you:
-- a reproducible way to run standard bioinformatics pipeline without recoding everything from scratch : your results are just a configuration away.
-- standardized outputs that are easy to compare across feature sets
-- a project structure that can later be adapted to your own data
+✅ This is the key result: the B-cell, CD8 T-cell, erythroid, and monocyte region sets enrich for matching Azimuth annotations, showing that the differential accessibility signatures are strong enough to recover the underlying cell identities from genomic regions alone.
 
 
-# Next Steps
-Once you have run the quickstart and inspected the results, the most useful follow-up pages are:
-- [[Configuration|Configuration]] to understand how to adapt the example to your own inputs and databases.
-- [[Execution|Execution]] for more details on local and cluster execution.
-- [[Module Usage in Projects|Module-Usage-in-Projects]] to understand how to embed MrBiomics modules into your own workflows.
-- [[How to use Recipes|How-to-use-Recipes]] If the quickstart results look sensible to you, the next step is usually to replace the example inputs, databases, and configurations with your own experimental data and analysis goals. Some recipes on how to run more advanced modules and analysis with MrBiomics are available at ...
+## Next steps 🌱
+After the quickstart, the most useful pages are:
+
+- [[Configuration|Configuration]] to understand the YAML and CSV files that control a module when you want to swap in your own BED files, backgrounds, databases, or parameters.
+- [[Execution|Execution]] for running a **module or recipe standalone** from its own repository or directory, locally or on a cluster.
+- [[Module Usage in Projects|Module-Usage-in-Projects]] for the recommended MrBiomics pattern: loading modules into **your own Snakemake project workflow** and combining them with custom rules or additional modules.
+- [[How to use Recipes|How-to-use-Recipes]] to move from this small example to full end-to-end analyses. Recipes explain the scientific logic of multi-step workflows and how to adapt them to your own data iteratively, module by module.
+
+If you want to understand where these quickstart BED files came from and see the full analysis chain that produced them, continue with the [[ATAC-seq Analysis Recipe|ATAC‐seq-Analysis-Recipe]]. The quickstart uses the endpoint of that recipe: differentially open regions from one-versus-all differential accessibility analysis, already converted to BED and ready for enrichment analysis.
