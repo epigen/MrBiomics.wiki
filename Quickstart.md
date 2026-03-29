@@ -18,10 +18,6 @@ The analysis settings are defined in [`config/quickstart/quickstart_enrichment_a
 > [!IMPORTANT]
 > **Can we recover the cell types from these BED files?**
 > That is the central question of this quickstart: starting only from differentially open genomic regions, can enrichment analysis recover the expected hematopoietic cell identities?
-
-> [!TIP]
-> Click the BED files above before you run anything. Seeing the real inputs makes the rest of the quickstart much less abstract.
-
 ## Run it ▶️
 If you want to set everything up from scratch:
 
