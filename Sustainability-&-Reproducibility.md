@@ -8,7 +8,9 @@ To ensure sustainable development, implicit documentation, reproducibility and c
             - R: [styler](https://github.com/r-lib/styler/)
         - For local formatting, we provide a [conda environment](https://github.com/epigen/MrBiomics/blob/main/helpers/formatting.yml).
         - After creating the conda environment locally (`conda env create -f helpers/formatting.yml`), you can use the provided [formatting shell script](https://github.com/epigen/MrBiomics/blob/main/helpers/format.sh) (`sh helpers/format.sh`).
-        - For automated GitHub checks upon push and pull requests, see our [workflow](https://github.com/epigen/MrBiomics/blob/main/.github/workflows/lint.yml).
+    - **GitHub Actions**
+        - TODO: add more info on linting, formatting and testing and update action path/link below
+        - For (automated) GitHub checks, see our [workflow](https://github.com/epigen/MrBiomics/blob/main/.github/workflows/lint.yml). Configure the workflow trigger according to your preferences; by default, it is set to manual trigger only.
     - **[Validate]((https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#validation)) `config` & `annot` Files using Schemas**
         - Place all schema files in `{module}/workflow/schemas/`.
         - Validate within `{module}/Snakefile` after loading your config/annot files.
