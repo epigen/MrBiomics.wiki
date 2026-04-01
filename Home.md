@@ -2,6 +2,7 @@
 
 > [!TIP]
 > **⚡ Start discovering biology right now with only 5 commands!**
+> *(assuming `conda` is installed)*
 > ```bash
 > conda create -y -n snakemake -c conda-forge -c bioconda snakemake
 > git clone https://github.com/epigen/MrBiomics.git
