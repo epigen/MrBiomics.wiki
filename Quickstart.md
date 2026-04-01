@@ -25,7 +25,7 @@ To set everything up from scratch (assuming `conda` is installed) and run the qu
 
 ```bash
 # install Snakemake
-conda create -y -n snakemake -c conda-forge -c bioconda snakemake
+conda create -y -n snakemake -c conda-forge -c bioconda snakemake=8.25.3
 # clone MrBiomics
 git clone https://github.com/epigen/MrBiomics.git
 # change to MrBiomics directory
