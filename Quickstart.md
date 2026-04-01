@@ -1,6 +1,4 @@
-This quickstart gets you started with **MrBiomics** in minutes while already showcasing one of its most popular capabilities: taking thousands of hard-to-interpret genomic regions and turning them into meaningful biological insights. Don't worry about the technical complexity for now, we cover that in detail later in the wiki!
-
-Many researchers find the analysis of genomic regions resulting from differential accessibility analyses (e.g., ATAC-seq) intimidating, especially when it comes to enrichment analysis. In this quickstart, we will show you how to effortlessly use **MrBiomics'** [Enrichment Analysis module](https://github.com/epigen/enrichment_analysis) to infer cell identities from these seemingly complex results.
+This quickstart gets you started with **MrBiomics** in minutes. It showcases one of our most popular capabilities: taking thousands of hard-to-interpret genomic regions and effortlessly turning them into meaningful biological insights. In this guide, we'll use **MrBiomics'** [Enrichment Analysis module](https://github.com/epigen/enrichment_analysis) to infer cell identities straight from ATAC-seq analysis results.
 
 ## 🧬 Can we recover cell identities?
 
@@ -12,20 +10,19 @@ We start with genomic region `.bed` files resulting from differential analysis o
 - Monocytes: [`docs/quickstart/data/Mono_up_features.bed`](https://github.com/epigen/MrBiomics/blob/main/docs/quickstart/data/Mono_up_features.bed)
 - And a shared background of all consensus regions to compute enrichment against: [`docs/quickstart/data/ALL_features.bed`](https://github.com/epigen/MrBiomics/blob/main/docs/quickstart/data/ALL_features.bed)
 
+> [!IMPORTANT]
+> **The Question:** Starting *only* from these unannotated coordinate regions in a `.bed` file, can our enrichment analysis accurately recover the correct hematopoietic cell identities?
+
 > [!NOTE]
 > These files are selected results from the full [[ATAC-seq Analysis Recipe|ATAC‐seq-Analysis-Recipe]].
 
-> [!IMPORTANT]
-> **The Challenge:** Starting *only* from these unannotated coordinate regions in a `.bed` file, can our enrichment analysis accurately recover the correct hematopoietic cell identities?
+## ▶️ Run the Workflow with 5 Commands
 
-
-## ▶️ Run the Workflow in 5 Lines
-
-To set everything up from scratch and run the quickstart, just paste these commands into your terminal:
+To set everything up from scratch (assuming `conda` is installed) and run the quickstart, just paste these commands into your terminal:
 
 ```bash
 # install Snakemake
-conda create -n snakemake -c conda-forge -c bioconda snakemake_test
+conda create -y -n snakemake -c conda-forge -c bioconda snakemake
 # clone MrBiomics
 git clone https://github.com/epigen/MrBiomics.git
 # change to MrBiomics directory
@@ -53,11 +50,35 @@ This plot summarizes the enrichment signal across all four region sets. Let's se
 
 *Summary plot showing how the genomic region sets are enriched in specific cell type annotations.*
 
-✅ **Success!** The B-cell, CD8 T-cell, erythroid, and monocyte region sets strongly enrich for their matching cell type annotations. We have successfully shown that these differentially accessible region signatures encode the underlying cell identities, all fully automated and reproducible.
+🎉 **Success!** The B-cell, CD8 T-cell, erythroid, and monocyte region sets strongly enrich for their matching cell type annotations. We have successfully shown that these differentially accessible region signatures encode the underlying cell identities, all fully automated and reproducible.
 
 ## 🛠️ How it works
 
 For those curious, the quickstart runs a small custom **MrBiomics Project**, which is a Snakemake workflow, demonstrating how you can easily use modules within your own analyses. Let's systematically go through the required files and how they connect:
+
+```
+MrBiomics/
+├── config/
+│   ├── config.yaml
+│   └── quickstart/
+│       ├── quickstart_enrichment_analysis_annotation.csv
+│       └── quickstart_enrichment_analysis_config.yaml
+├── docs/
+│   └── quickstart/
+│       └── data/
+│           ├── ALL_features.bed
+│           ├── Bcell_up_features.bed
+│           └── ... (other .bed input files)
+├── results/
+│   └── quickstart/
+│       └── enrichment_analysis/.../
+│           ├── hematopoietic_Azimuth_2023_summary_specificTerms.png
+│           └── ... (other result plots and tables)
+└── workflow/
+    ├── Snakefile
+    └── rules/
+        └── quickstart.smk
+```
 
 1. **Project Workflow** ([`workflow/Snakefile`](https://github.com/epigen/MrBiomics/blob/main/workflow/Snakefile)): The project's main Snakefile, which orchestrates the full execution from start to finish, loads the configuration (2.) and includes the analysis-specific Snakefile (3.).
 2. **Project Configuration** ([`config/config.yaml`](https://github.com/epigen/MrBiomics/blob/main/config/config.yaml)): The overarching global project configuration. It links the `quickstart` analysis directly to its module-specific configuration files.
@@ -68,6 +89,47 @@ For those curious, the quickstart runs a small custom **MrBiomics Project**, whi
    
    Together, they describe the analysis using the [Enrichment Analysis module](https://github.com/epigen/enrichment_analysis).
 
+
+```mermaid
+graph TD
+    classDef file fill:#f9f9f9,stroke:#333,stroke-width:1px,color:#333;
+    classDef input fill:#e1f5fe,stroke:#0288d1,stroke-width:1px,color:#333;
+    classDef output fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px,color:#333;
+    classDef external fill:#fff3e0,stroke:#e65100,stroke-width:1px,color:#333;
+
+    %% Data Nodes
+    InputData["<b>Input Data</b><br/><code>docs/quickstart/data/*.bed</code>"]:::input
+    ResultPlot["<b>Final Results</b><br/><code>results/.../hematopoietic_Azimuth_2023_summary_specificTerms.png</code>"]:::output
+
+    %% Config & Workflow Nodes
+    Snakefile["<b>1. Project Workflow</b><br/><code>workflow/Snakefile</code>"]:::file
+    ProjectConfig["<b>2. Project Configuration</b><br/><code>config/config.yaml</code>"]:::file
+    QuickstartSMK["<b>3. Analysis Workflow</b><br/><code>workflow/rules/quickstart.smk</code>"]:::file
+    
+    %% External Module Node
+    GitHubModule["<b>Enrichment Analysis</b><br/><code>(GitHub)</code>"]:::external
+
+    ModuleConfig["<b>4a. Module Configuration</b><br/><code>.../quickstart_enrichment_analysis_config.yaml</code>"]:::file
+    ModuleAnno["<b>4b. Module Annotation</b><br/><code>.../quickstart_enrichment_analysis_annotation.csv</code>"]:::file
+
+    %% Logic Connections
+    InputData -.->|Paths defined in| ModuleAnno
+    
+    Snakefile -->|Loads global configuration| ProjectConfig
+    ProjectConfig -.->|Points module to| ModuleConfig
+    ProjectConfig -.->|Points module to| ModuleAnno
+
+    Snakefile -->|Includes analysis rules| QuickstartSMK
+    
+    %% Module inclusion
+    QuickstartSMK -->|Loads module from GitHub| GitHubModule
+    
+    %% Module logic
+    ModuleConfig -->|Configures analysis| GitHubModule
+    ModuleAnno -->|Provides metadata to| GitHubModule
+
+    GitHubModule ===>|Executes and generates| ResultPlot
+```
 
 ## 🌱 Next steps & Where to go from here
 Now that you've witnessed the power and simplicity of MrBiomics, explore the rest of the wiki to apply it to your own research:

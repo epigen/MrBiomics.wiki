@@ -1,4 +1,16 @@
 # Welcome to the MrBiomics wiki!
+
+> [!TIP]
+> **⚡ Start discovering biology right now with only 5 commands!**
+> ```bash
+> conda create -y -n snakemake -c conda-forge -c bioconda snakemake
+> git clone https://github.com/epigen/MrBiomics.git
+> cd MrBiomics
+> conda activate snakemake
+> snakemake --software-deployment-method conda --cores 1
+> ```
+> 🚀 Check the full [[Quickstart]] page to see what you just produced!
+
 Here you find: 
 * A [[quickstart|Quickstart]] guide to see first results within minutes using a pre-configured workflow applied to a real-world dataset.
 * Detailed instructions, including code snippets, on how to use individual MrBiomics [**Modules**](https://github.com/epigen/MrBiomics/blob/main/README.md#-modules).
