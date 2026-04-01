@@ -18,6 +18,9 @@ We start with genomic region `.bed` files resulting from differential analysis o
 
 ## ▶️ Run the Workflow with 5 Commands
 
+> [!IMPORTANT]
+> **Operating System:** This quickstart is currently designed and tested to work out-of-the-box on **Linux** systems, covering the most common use case.
+
 To set everything up from scratch (assuming `conda` is installed) and run the quickstart, just paste these commands into your terminal:
 
 ```bash
